@@ -5,14 +5,31 @@ Archivos:
 - productos.json: la lista de productos.
 - fotos/: las fotos. Opcional: fotos/logo.jpg aparece al lado del nombre.
 
-Cargar un producto nuevo:
+Catálogo desde la planilla de Google (lo recomendado):
+- La web puede leer los productos de la planilla "Vampi Studio 3D - Catálogo web" (pestaña Catálogo). La pestaña "Cómo usar" explica cada columna.
+- Para activarlo: en la planilla, Archivo > Compartir > Publicar en la web, elegir la pestaña Catálogo y "Valores separados por comas (.csv)", Publicar. Copiar ese link y pegarlo en index.html, en CONFIG, como planilla: 'link'. Se sube una sola vez a GitHub.
+- Después se edita solo la planilla: precios, productos nuevos, Mostrar Sí/No, catálogo de temporada. La web se actualiza sola en unos 5 minutos.
+- Si la planilla no se puede leer, la web usa productos.json como respaldo.
+- Ojo: publicar la pestaña la deja visible para cualquiera con el link. No pongas ahí nada privado (pedidos, costos, datos de clientes).
+
+Panel para administrar (sin tocar la planilla):
+- Link "Administrar" al pie de la página. Abre el panel "Panel catálogo Vampi" (Apps Script de la planilla, código en la carpeta admin/).
+- Entra quien tenga permiso de edición en la planilla (Federico y su mamá). La primera vez Google pide autorizar el panel y avisa que la app no está verificada: es nuestra, se acepta con "Configuración avanzada" > "Ir a Panel catálogo Vampi".
+- Desde ahí se agregan, editan, ocultan y borran productos, y se suben fotos desde el celular (quedan en la carpeta de Drive "Vampi Studio 3D - Fotos web").
+
+Cargar un producto nuevo sin planilla:
 1. Sacá o elegí las fotos, achicalas a unos 1000 px y guardalas en fotos/ (ej.: mate-1.jpg).
 2. Abrí la página con #cargar al final de la dirección, completá el formulario y tocá "Copiar bloque".
 3. Pegá el bloque al final de productos.json, antes del ], con una coma después del producto anterior.
 4. Subí productos.json y las fotos nuevas (en GitHub: Add file > Upload files > Commit). En un minuto se actualiza.
 
 Para sacar un producto sin borrarlo: "disponible": false.
-Para un precio con variantes: "precioTexto": "Grande $17.000 · Mini $4.500".
+Tamaños con precio distinto: "variantes": [{"nombre": "Grande", "precio": 17000}, {"nombre": "Mini", "precio": 4500}].
+Opciones que elige el cliente (aparecen como listas en el producto): "opciones": [{"nombre": "Color del árbol", "valores": ["Verde", "Blanco"]}]. Si no ponés opciones y el producto tiene más de un color, se ofrece "Color".
+Producto personalizado: "personalizar": "Nombre para la bolita" (el cliente tiene que escribirlo para agregarlo).
+Precio a confirmar: "precioTexto": "Desde $5.000" (en el pedido figura como "a confirmar").
+
+Pedido por WhatsApp: el cliente agrega productos con "Agregar al pedido", lo ve en "Mi pedido" (abajo a la derecha) y lo manda por WhatsApp con el total estimado. El pedido queda guardado en su celular hasta que lo borre.
 
 Fotos que el catálogo espera y todavía no están (copialas de Drive > Instagram Vampi Studio):
 - set-navideno-manteca.jpg, set-navideno-verde.jpg, set-navideno-blanco.jpg (Post 1 - Set navideño)

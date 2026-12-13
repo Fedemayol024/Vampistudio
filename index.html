@@ -107,6 +107,23 @@ body.ed #catalogo,body.ed .how,body.ed .hero{display:none}
 .form input,.form textarea,.form select{font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .form .w{grid-column:1/-1}
 pre{background:var(--pine2);padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+.opts{display:grid;gap:10px}
+.opts label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.opts select,.opts input,.cart input,.cart textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px}
+.qty span{min-width:2.2ch;text-align:center;font-weight:600}
+.ok{font-size:14px;color:var(--tab);font-weight:600}
+.cartbtn{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cartbtn[hidden]{display:none}
+.cart{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.cart h2{font-size:26px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.li .meta{grid-column:1/-1}
+.rm{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 4px}
+.tot{display:flex;justify-content:space-between;font:800 20px Sora,sans-serif}
+.cart label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -146,7 +163,7 @@ pre{background:var(--pine2);padding:16px;border-radius:12px;overflow-x:auto;font
   <h2 style="font-size:clamp(26px,3vw,34px)">Cómo comprar</h2>
   <div class="steps">
     <div><h3>Elegí tu pieza</h3><p>Mirá el catálogo y anotá el modelo y los colores que te gustan.</p></div>
-    <div><h3>Escribinos</h3><p>Tocá “Consultar” en el producto y te respondemos por WhatsApp con el plazo de entrega.</p></div>
+    <div><h3>Armá tu pedido</h3><p>Agregá los productos que quieras y mandanos el pedido por WhatsApp. Te respondemos con el plazo de entrega.</p></div>
     <div><h3>Lo imprimimos</h3><p>Con la seña empezamos a imprimir tu pedido.</p></div>
     <div><h3>Te lo entregamos</h3><p>Entregas en San Miguel de Tucumán o envío a cargo del comprador.</p></div>
   </div>
@@ -175,17 +192,24 @@ pre{background:var(--pine2);padding:16px;border-radius:12px;overflow-x:auto;font
 <footer id="contacto" class="band"><div class="wrap">
   <div><strong style="font:700 18px Sora,sans-serif;color:#fff">Vampi Studio 3D</strong><br>San Miguel de Tucumán, Argentina</div>
   <div>WhatsApp: <a id="wa-foot" href="#" target="_blank" rel="noopener"></a><br>Instagram: <a href="https://www.instagram.com/vampistudio.3d/" target="_blank" rel="noopener">@vampistudio.3d</a></div>
-  <div><a href="#cargar">Agregar producto</a></div>
+  <div><a id="adm" href="#cargar">Administrar</a></div>
 </div></footer>
 
 <dialog id="dlg"></dialog>
+<dialog id="carro"></dialog>
+<button class="btn cartbtn" id="cartbtn" type="button" hidden>Mi pedido</button>
 
 <script>
 {
 const CONFIG = {
   whatsapp: '5493816904771',
   whatsappTexto: '+54 9 381 690-4771',
-  aviso: 'Vista previa: algunos productos todavía no tienen foto.'
+  aviso: 'Vista previa: algunos productos todavía no tienen foto.',
+  // Link de la planilla publicada como CSV (Archivo > Compartir > Publicar en la web).
+  // Si queda vacío, o no se puede leer, la web usa productos.json.
+  planilla: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRr2eCzkSSZhp-ZczUrPvB-52qCe_iSwIRaTHIzmtHSYLVJS3oMTqzi4L-7rMrHXKiaiNZxNUleNqYj/pub?gid=0&single=true&output=csv',
+  // Link del panel para administrar (aparece chiquito al pie de la página). Vacío = no se muestra.
+  admin: 'https://script.google.com/macros/s/AKfycbyRt3THUTYWgnZHQORq3b03N72f9DlKe7V2ZL_lc8MxYoP0I1f0DWVA6eTLl_rdnIv_/exec'
 };
 
 const $ = s => document.querySelector(s);
@@ -203,7 +227,85 @@ document.addEventListener('error', e => {
   b.textContent = 'Foto pendiente'; s.append(b, i.getAttribute('src')); d.append(s); i.replaceWith(d);
 }, true);
 const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : `<div class="none"><span><b>Foto pendiente</b></span></div>`;
-const precio = p => p.precioTexto ? esc(p.precioTexto) : (p.precio ? peso(p.precio) : 'Consultar');
+const precio = p => p.precioTexto ? esc(p.precioTexto)
+  : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
+  : (p.precio ? peso(p.precio) : 'Consultar'));
+
+// Opciones que el cliente elige: las del producto, o sus colores si tiene más de uno
+const opciones = p => p.opciones && p.opciones.length ? p.opciones
+  : ((p.colores || []).length > 1 ? [{ nombre: 'Color', valores: p.colores }] : []);
+
+// Pedido guardado en este celular o compu
+const KEY = 'vampi-pedido';
+let C = [];
+try { C = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(C)) C = []; } catch { C = []; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(C)); } catch {} badge(); }
+const total = () => C.reduce((t, i) => t + (i.precio || 0) * i.cant, 0);
+const sinPrecio = () => C.some(i => !i.precio);
+function badge() {
+  const n = C.reduce((t, i) => t + i.cant, 0), b = $('#cartbtn');
+  b.hidden = !n;
+  b.textContent = 'Mi pedido (' + n + ')' + (total() ? ' · ' + peso(total()) : '');
+}
+function agregar(it) {
+  const k = [it.id, it.variante, it.detalle, it.texto].join('|');
+  const ya = C.find(i => i.k === k);
+  if (ya) ya.cant += it.cant; else C.push({ ...it, k });
+  save();
+}
+function mensaje() {
+  const nom = $('#c-nom') ? $('#c-nom').value.trim() : '';
+  const ent = $('#c-ent') ? $('#c-ent').value.trim() : '';
+  const l = ['Hola! Quiero hacer este pedido en Vampi Studio 3D:', ''];
+  C.forEach(i => {
+    let t = '• ' + i.cant + ' × ' + i.nombre + (i.variante ? ' (' + i.variante + ')' : '');
+    if (i.detalle) t += ' - ' + i.detalle;
+    if (i.texto) t += ' - ' + i.textoEtiqueta + ': ' + i.texto;
+    t += i.precio ? ' - ' + peso(i.precio * i.cant) : ' - precio a confirmar';
+    l.push(t);
+  });
+  l.push('', 'Total estimado: ' + peso(total()) + (sinPrecio() ? ' (más lo que haya que confirmar)' : ''));
+  if (nom) l.push('Nombre: ' + nom);
+  if (ent) l.push('Entrega: ' + ent);
+  return l.join('\n');
+}
+function verPedido() {
+  const d = $('#carro');
+  d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="ccl">×</button>
+  <div class="cart">
+    <h2>Mi pedido</h2>
+    ${C.length ? `<div>${C.map((i, n) => `
+      <div class="li">
+        <div><strong>${esc(i.nombre)}${i.variante ? ' (' + esc(i.variante) + ')' : ''}</strong></div>
+        <div class="price" style="font-size:18px">${i.precio ? peso(i.precio * i.cant) : 'A confirmar'}</div>
+        ${i.detalle || i.texto ? `<div class="meta">${esc(i.detalle)}${i.detalle && i.texto ? ' · ' : ''}${i.texto ? esc(i.textoEtiqueta) + ': ' + esc(i.texto) : ''}</div>` : ''}
+        <div class="row" style="grid-column:1/-1">
+          <div class="qty"><button type="button" data-m="${n}" aria-label="Uno menos">−</button><span>${i.cant}</span><button type="button" data-p="${n}" aria-label="Uno más">+</button></div>
+          <button class="rm" type="button" data-r="${n}">Quitar</button>
+        </div>
+      </div>`).join('')}</div>
+      <div class="tot"><span>Total estimado</span><span>${peso(total())}</span></div>
+      ${sinPrecio() ? '<p class="meta" style="margin:0">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
+      <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
+      <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
+      <a class="btn" id="c-send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <p class="meta" style="margin:0">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>`
+    : '<p class="empty" style="padding:0">Todavía no agregaste productos.</p>'}
+  </div>`;
+  d.showModal();
+  $('#ccl').onclick = () => d.close();
+  const send = $('#c-send');
+  if (send) {
+    const upd = () => { send.href = wa(mensaje()); };
+    upd(); d.querySelectorAll('input').forEach(x => x.addEventListener('input', upd));
+  }
+  d.onclick = e => {
+    const t = e.target;
+    if (t.dataset.p) { C[+t.dataset.p].cant++; save(); verPedido(); }
+    else if (t.dataset.m) { const i = C[+t.dataset.m]; if (i.cant > 1) i.cant--; else C.splice(+t.dataset.m, 1); save(); verPedido(); }
+    else if (t.dataset.r) { C.splice(+t.dataset.r, 1); save(); verPedido(); }
+  };
+}
 
 function render() {
   const q = $('#q').value.trim().toLowerCase();
@@ -246,14 +348,40 @@ function open(id) {
         ${p.colores && p.colores.length ? `<dt>Colores</dt><dd>${p.colores.map(esc).join(', ')}</dd>` : ''}
         ${p.incluye ? `<dt>Incluye</dt><dd>${esc(p.incluye)}</dd>` : ''}
       </dl>
-      <a class="btn" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en el catálogo de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      ${p.disponible === false ? '<p class="meta" style="margin:0">Sin stock por ahora. Consultanos si lo querés por encargo.</p>' : `
+      <div class="opts">
+        ${p.variantes && p.variantes.length ? `<label>Tamaño<select id="o-var">${p.variantes.map((v, n) => `<option value="${n}">${esc(v.nombre)} · ${peso(v.precio)}</option>`).join('')}</select></label>` : ''}
+        ${opciones(p).map((o, n) => `<label>${esc(o.nombre)}<select data-o="${n}">${o.valores.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}
+        ${p.personalizar ? `<label>${esc(p.personalizar)}<input id="o-txt" maxlength="60" required></label>` : ''}
+      </div>
+      <div class="row">
+        <div class="qty"><button type="button" id="q-m" aria-label="Uno menos">−</button><span id="q-n">1</span><button type="button" id="q-p" aria-label="Uno más">+</button></div>
+        <button class="btn" type="button" id="add">Agregar al pedido</button>
+      </div>
+      <p class="ok" id="added" aria-live="polite" style="margin:0"></p>`}
+      <a class="btn alt" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en el catálogo de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
   </div>`;
   d.showModal();
   const g = $('#gal'), step = k => g.scrollBy({left: k * g.clientWidth, behavior: 'smooth'});
   $('#cl').onclick = () => d.close();
   if ($('#pv')) { $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1); }
-  d.onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+  d.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+  if (!$('#add')) return;
+  let n = 1;
+  const show = () => { $('#q-n').textContent = n; };
+  $('#q-m').onclick = () => { if (n > 1) n--; show(); };
+  $('#q-p').onclick = () => { n++; show(); };
+  $('#add').onclick = () => {
+    const txt = $('#o-txt');
+    if (txt && !txt.value.trim()) { txt.focus(); $('#added').textContent = 'Escribí ' + p.personalizar.toLowerCase() + '.'; return; }
+    const v = p.variantes && p.variantes.length ? p.variantes[+$('#o-var').value] : null;
+    const det = opciones(p).map((o, k) => (opciones(p).length > 1 || o.nombre !== 'Color' ? o.nombre + ': ' : '') + d.querySelector('[data-o="' + k + '"]').value).join(', ');
+    agregar({ id: p.id, nombre: p.nombre, variante: v ? v.nombre : '', precio: v ? v.precio : (p.precioTexto ? 0 : (p.precio || 0)),
+      detalle: det, texto: txt ? txt.value.trim() : '', textoEtiqueta: p.personalizar || '', cant: n });
+    $('#added').textContent = 'Agregado. Lo ves en “Mi pedido”, abajo a la derecha.';
+    n = 1; show(); if (txt) txt.value = '';
+  };
 }
 
 function hero() {
@@ -282,6 +410,7 @@ function route() { document.body.classList.toggle('ed', location.hash === '#carg
 $('#wa-hero').href = wa('Hola! Vi el catálogo de Vampi Studio 3D y quería consultar.');
 $('#wa-foot').href = wa('Hola! Quería consultar por una impresión 3D.');
 $('#wa-foot').textContent = CONFIG.whatsappTexto;
+if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; }
 $('#q').addEventListener('input', render);
 $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; cats(); render(); } });
 $('#grid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
@@ -291,13 +420,80 @@ $('#copy').addEventListener('click', async () => {
   catch { $('#copied').textContent = 'No se pudo copiar: seleccioná el texto y copialo a mano.'; }
 });
 window.addEventListener('hashchange', route);
+$('#cartbtn').addEventListener('click', verPedido);
+badge();
 
-fetch('productos.json').then(r => r.json()).then(d => {
-  P = Array.isArray(d) ? d : [];
+// ---- Catálogo desde la planilla de Google ----
+function csv(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+const norm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const num = v => { const d = String(v || '').replace(/[^\d]/g, ''); return d ? Number(d) : 0; };
+const no = v => ['no', 'n', 'false', '0'].includes(norm(v));
+const slug = v => norm(v).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const lista = v => String(v || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+function fotoUrl(v) {
+  if (/^https?:\/\//i.test(v)) {
+    const m = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/) || v.match(/[?&]id=([\w-]+)/);
+    return m && /google\.com/.test(v) ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : v;
+  }
+  return v.startsWith('fotos/') ? v : 'fotos/' + v;
+}
+function desdePlanilla(t) {
+  const rows = csv(t).filter(r => r.some(c => c.trim()));
+  if (rows.length < 2) return [];
+  const h = rows[0].map(norm);
+  const col = (r, ...n) => { for (const k of n) { const i = h.indexOf(k); if (i >= 0) return (r[i] || '').trim(); } return ''; };
+  const usados = {};
+  return rows.slice(1).map(r => {
+    const nombre = col(r, 'nombre');
+    if (!nombre || no(col(r, 'mostrar'))) return null;
+    let id = slug(nombre) || 'producto'; usados[id] = (usados[id] || 0) + 1; if (usados[id] > 1) id += '-' + usados[id];
+    const variantes = col(r, 'tamanos y precios', 'tamanos').split(';').map(x => x.trim()).filter(Boolean).map(x => {
+      const m = x.match(/^(.*?)[\s:=-]*\$?\s*([\d.,]+)\s*$/);
+      return m ? { nombre: m[1].trim() || x, precio: num(m[2]) } : { nombre: x, precio: 0 };
+    });
+    const opciones = col(r, 'opciones para elegir', 'opciones').split('|').map(x => x.trim()).filter(Boolean).map(x => {
+      const i = x.indexOf(':');
+      return i > 0 ? { nombre: x.slice(0, i).trim(), valores: lista(x.slice(i + 1)) } : { nombre: 'Opción', valores: lista(x) };
+    }).filter(o => o.valores.length);
+    const precioTxt = col(r, 'precio');
+    const p = {
+      id, nombre, categoria: col(r, 'catalogo', 'categoria') || 'Otros',
+      precio: num(precioTxt), medidas: col(r, 'medidas'), descripcion: col(r, 'descripcion'),
+      incluye: col(r, 'incluye'), fotos: lista(col(r, 'fotos')).map(fotoUrl),
+      disponible: !no(col(r, 'hay stock', 'stock'))
+    };
+    if (precioTxt && !p.precio) p.precioTexto = precioTxt;
+    if (variantes.length) p.variantes = variantes;
+    if (opciones.length) p.opciones = opciones;
+    const escribir = col(r, 'pide escribir');
+    if (escribir) p.personalizar = escribir;
+    return p;
+  }).filter(Boolean);
+}
+const leerJson = () => fetch('productos.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => Array.isArray(d) ? d : []);
+const leer = () => !CONFIG.planilla ? leerJson()
+  : fetch(CONFIG.planilla, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); })
+      .then(t => { const d = desdePlanilla(t); if (!d.length) throw 0; return d; })
+      .catch(() => leerJson());
+
+leer().then(d => {
+  P = d;
   $('#aviso').textContent = CONFIG.aviso; $('#aviso').hidden = !CONFIG.aviso;
   cats(); render(); hero(); route();
 }).catch(() => {
-  $('#grid').innerHTML = '<p class="empty">No se pudo leer productos.json. Si abriste el archivo directo desde la compu, probalo subido a internet o con un servidor local.</p>';
+  $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Si abriste el archivo directo desde la compu, probalo subido a internet o con un servidor local.</p>';
 });
 }
 </script>
