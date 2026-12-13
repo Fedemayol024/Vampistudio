@@ -160,6 +160,9 @@ dialog::backdrop{background:rgba(20,22,19,.65)}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--sand);aspect-ratio:4/5}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover}
+.capas{position:absolute;inset:0}
+.capas img{position:absolute;inset:0}
+.combo .n{position:absolute;left:10px;bottom:10px;top:auto;background:rgba(255,255,255,.92);font-size:12px;padding:4px 10px;border-radius:999px;font-weight:500}
 @media(max-width:720px){.gal{aspect-ratio:4/3}}
 .gnav{display:flex;gap:8px;justify-content:center;padding:10px}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:20px}
@@ -345,7 +348,11 @@ document.addEventListener('error', e => {
   if (i.tagName !== 'IMG' || !i.dataset.f) return;
   const d = document.createElement('div'); d.innerHTML = placeholder(); i.replaceWith(d.firstChild);
 }, true);
-const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : placeholder();
+// Si el producto no tiene foto pero sí capas, el catálogo muestra la combinación de los primeros colores.
+const comboInicial = p => { const c = typeof capasDe === 'function' ? capasDe(p, opciones(p).map(o => o.valores[0])) : null;
+  return c && c.completa ? '<div class="capas">' + [c.fondo, ...c.capas].filter(Boolean).map((u, i) => `<img src="${esc(u)}" alt="${i ? '' : esc(p.nombre)}" loading="lazy">`).join('') + '</div>' : ''; };
+const tieneFoto = p => !!((p.fotos && p.fotos.length) || comboInicial(p));
+const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : (comboInicial(p) || placeholder());
 const precio = p => p.precioTexto ? esc(p.precioTexto)
   : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
   : (p.precio ? peso(p.precio) : 'Consultar'));
@@ -487,11 +494,12 @@ function render() {
 function open(id) {
   const p = P.find(x => x.id === id); if (!p) return;
   const fotos = p.fotos && p.fotos.length ? p.fotos : [''];
+  const conCapas = !!capasDe(p, opciones(p).map(o => o.valores[0]));
   const d = $('#dlg');
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="cl">×</button>
   <div class="dg">
-    <div><div class="gal" id="gal">${fotos.map(f => `<div>${f ? foto(f, p.nombre) : placeholder()}</div>`).join('')}</div>
-      ${fotos.length > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
+    <div><div class="gal" id="gal">${conCapas ? '<div class="combo"><div class="capas" id="capas"></div><span class="n" id="combo-n"></span></div>' : ''}${fotos.map(f => `<div>${f ? foto(f, p.nombre) : placeholder()}</div>`).join('')}</div>
+      ${fotos.length + (conCapas ? 1 : 0) > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
     <div class="info">
       <p class="eyebrow" style="margin:0">${esSet(p) ? 'Set' : 'Pieza individual'}</p>
       <h2>${esc(p.nombre)}</h2>
@@ -521,6 +529,23 @@ function open(id) {
   $('#cl').onclick = () => d.close();
   if ($('#pv')) { $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1); }
   d.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+  if (conCapas) {
+    const elegidos = () => opciones(p).map((o, k) => { const s = d.querySelector('[data-o="' + k + '"]'); return s ? s.value : o.valores[0]; });
+    const pintar = () => {
+      const c = capasDe(p, elegidos()), box = $('#capas');
+      if (!c || !box) return;
+      if (!c.completa) {
+        box.innerHTML = fotos[0] ? foto(fotos[0], p.nombre) : placeholder();
+        $('#combo-n').textContent = 'Esta combinación todavía no tiene foto';
+        return;
+      }
+      box.innerHTML = [c.fondo, ...c.capas].filter(Boolean).map((u, i) => `<img src="${esc(u)}" alt="${i ? '' : esc(p.nombre + ' con los colores elegidos')}">`).join('');
+      $('#combo-n').textContent = 'Así queda con los colores elegidos';
+    };
+    precargar(p);
+    pintar();
+    d.querySelectorAll('[data-o]').forEach(s => s.addEventListener('change', () => { pintar(); g.scrollTo({ left: 0, behavior: 'smooth' }); }));
+  }
   if (!$('#add')) return;
   let n = 1;
   const show = () => { $('#q-n').textContent = n; };
@@ -537,6 +562,44 @@ function open(id) {
     n = 1; show(); if (txt) txt.value = '';
   };
 }
+
+// ---- Foto armada por capas: un PNG por pieza y por color, apilados sobre un fondo ----
+// Lista en fotos/capas/capas.json: { "id-del-set": ["fondo.jpg", "bandeja-tabaco.png", ...] }
+// Los archivos van en fotos/capas/id-del-set/. La pieza sale del nombre de la opción ("Color del árbol" = arbol).
+let CAPAS = {};
+const capasListas = fetch(CONFIG.fotosBase + 'capas/capas.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : {}).then(j => { CAPAS = j && typeof j === 'object' && !Array.isArray(j) ? j : {}; }).catch(() => {});
+const piezaDe = n => slug(String(n).replace(/^\s*colou?r\s+(del|de la|de los|de las|de)\s+/i, ''));
+function capasDe(p, elegidos) {
+  const archivos = CAPAS[p.id];
+  if (!Array.isArray(archivos) || !archivos.length) return null;
+  const hay = new Set(archivos), base = CONFIG.fotosBase + 'capas/' + p.id + '/';
+  const fondo = archivos.find(f => /^fondo\.(png|jpe?g|webp)$/i.test(f));
+  const capas = []; let completa = true, piezas = 0;
+  opciones(p).forEach((o, k) => {
+    const pz = piezaDe(o.nombre);
+    if (!archivos.some(f => f.startsWith(pz + '-'))) return;
+    piezas++;
+    const f = pz + '-' + slug(elegidos[k]) + '.png';
+    if (hay.has(f)) capas.push(base + f); else completa = false;
+  });
+  return piezas ? { fondo: fondo ? base + fondo : '', capas, completa } : null;
+}
+function precargar(p) {
+  (CAPAS[p.id] || []).forEach(f => { const i = new Image(); i.src = CONFIG.fotosBase + 'capas/' + p.id + '/' + f; });
+}
+// Set de prueba con dibujos simples, solo si la dirección tiene ?demo-capas
+const demoCapas = /[?&]demo-capas\b/.test(location.search) ? {
+  id: 'demo-capas', nombre: 'Set de prueba: colores por pieza', categoria: 'Sets', precio: 18000,
+  descripcion: 'Dibujo de prueba para ver cómo cambia la foto al elegir el color de cada pieza. Las fotos reales van a ser PNG de cada modelo.',
+  incluye: 'Bandeja, árbol, Sagrada Familia y portavelas', fotos: [],
+  opciones: [
+    { nombre: 'Bandeja', valores: ['Tabaco', 'Manteca'] },
+    { nombre: 'Árbol', valores: ['Manteca', 'Verde', 'Blanco'] },
+    { nombre: 'Sagrada Familia', valores: ['Blanco', 'Dorado'] },
+    { nombre: 'Portavelas', valores: ['Tabaco', 'Manteca'] }
+  ]
+} : null;
 
 function fotosFijas() {
   const busca = n => P.find(x => x.nombre === n && x.fotos && x.fotos.length);
@@ -647,9 +710,10 @@ const leer = () => !CONFIG.planilla ? leerJson()
       .then(t => { const d = desdePlanilla(t); if (!d.length) throw 0; return d; })
       .catch(() => leerJson());
 
-leer().then(d => {
+Promise.all([leer(), capasListas]).then(([d]) => {
   // Primero los que tienen foto
-  P = d.map((p, i) => ({ p, i })).sort((a, b) => (!(a.p.fotos||[]).length - !(b.p.fotos||[]).length) || a.i - b.i).map(x => x.p);
+  P = d.map((p, i) => ({ p, i })).sort((a, b) => (!tieneFoto(a.p) - !tieneFoto(b.p)) || a.i - b.i).map(x => x.p);
+  if (demoCapas) P.unshift(demoCapas);
   render(); fotosFijas();
 }).catch(() => {
   $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Probá de nuevo en un rato.</p>';
