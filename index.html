@@ -308,6 +308,9 @@ dialog::backdrop{background:rgba(20,22,19,.65)}
 const CONFIG = {
   whatsapp: '5493816904771',
   whatsappTexto: '+54 9 381 690-4771',
+  // Segundo WhatsApp que se muestra en Contacto. Vacío = no se muestra.
+  whatsapp2: '5493814909949',
+  whatsapp2Texto: '+54 9 381 490-9949',
   instagram: 'vampistudio.3d',
   email: '',               // mail que se muestra en Contacto. Vacío = no se muestra.
   ciudad: 'San Miguel de Tucumán',
@@ -529,6 +532,7 @@ function fotosFijas() {
 function contactos() {
   const items = [
     { t: 'WhatsApp', v: CONFIG.whatsappTexto, s: 'Pedidos y consultas', h: wa('Hola! Quería consultar por una impresión 3D.') },
+    CONFIG.whatsapp2 ? { t: 'WhatsApp', v: CONFIG.whatsapp2Texto, s: 'Pedidos y consultas', h: 'https://wa.me/' + CONFIG.whatsapp2 + '?text=' + encodeURIComponent('Hola! Quería consultar por una impresión 3D.') } : null,
     { t: 'Instagram', v: '@' + CONFIG.instagram, s: 'Novedades y trabajos', h: 'https://www.instagram.com/' + CONFIG.instagram + '/' },
     CONFIG.email ? { t: 'Mail', v: CONFIG.email, s: 'Presupuestos y ventas por mayor', h: 'mailto:' + CONFIG.email } : null,
     { t: 'Taller', v: CONFIG.ciudad, s: 'Retiro a coordinar · envíos a cargo del comprador' }
