@@ -319,6 +319,11 @@ const CONFIG = {
   nosotros: 'Set navideño',
   // Descuentos por mayor: desde cuánto y qué porcentaje. Se pueden agregar más escalones.
   mayor: [ { desde: 150000, desc: 10 }, { desde: 300000, desc: 15 } ],
+  // Promo de temporada. activa: true para prenderla. hasta: último día (AAAA-MM-DD); después se apaga sola.
+  promo: { activa: false, nombre: 'Promo de Navidad', desc: 10, hasta: '2026-12-24' },
+  // Regla de seguridad: la promo y el descuento por mayor NO se suman (se aplica el más grande)
+  // y ningún descuento pasa de este tope, calculado con los costos de la app de gestión.
+  topeDescuento: 25,
   planilla: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRr2eCzkSSZhp-ZczUrPvB-52qCe_iSwIRaTHIzmtHSYLVJS3oMTqzi4L-7rMrHXKiaiNZxNUleNqYj/pub?gid=0&single=true&output=csv',
   admin: 'https://script.google.com/macros/s/AKfycbyRt3THUTYWgnZHQORq3b03N72f9DlKe7V2ZL_lc8MxYoP0I1f0DWVA6eTLl_rdnIv_/exec',
   fotosBase: 'fotos/'
@@ -349,14 +354,29 @@ const opciones = p => p.opciones && p.opciones.length ? p.opciones
 // ---- Descuento por mayor ----
 const escalaPara = t => escalas.filter(e => t >= e.desde).pop() || null;
 const proxima = t => escalas.find(e => t < e.desde) || null;
+const tope = d => Math.max(0, Math.min(d || 0, CONFIG.topeDescuento || 0));
+function promoActiva() {
+  const pr = CONFIG.promo;
+  if (!pr || !pr.activa || !(pr.desc > 0)) return null;
+  if (pr.hasta) { const h = new Date(pr.hasta + 'T23:59:59-03:00'); if (!(Date.now() <= h.getTime())) return null; }
+  return pr;
+}
+// Elige UN solo descuento: el más grande entre la promo y el de por mayor, nunca más que el tope.
+function descuentoPara(s) {
+  const e = escalaPara(s), pr = promoActiva();
+  const dm = e ? tope(e.desc) : 0, dp = pr ? tope(pr.desc) : 0;
+  if (!dm && !dp) return null;
+  return dp > dm ? { pc: dp, txt: pr.nombre + ' (' + dp + '%)', promo: true, e } : { pc: dm, txt: 'Descuento por mayor (' + dm + '%)', promo: false, e };
+}
 function textosMayor() {
-  const m = escalas[0];
-  $('#bar').innerHTML = 'Compras por mayor desde ' + peso(m.desde) + ' con ' + m.desc + '% de descuento · <a href="#por-mayor">Ver condiciones</a>';
-  $('#dato-mayor').textContent = 'Desde ' + peso(m.desde) + ', hasta ' + escalas[escalas.length - 1].desc + '% off';
+  const m = escalas[0], pr = promoActiva();
+  $('#bar').innerHTML = (pr ? esc(pr.nombre) + ': ' + tope(pr.desc) + '% de descuento' + (pr.hasta ? ' hasta el ' + pr.hasta.slice(8, 10) + '/' + pr.hasta.slice(5, 7) : '') + ' · ' : '')
+    + 'Compras por mayor desde ' + peso(m.desde) + ' con ' + tope(m.desc) + '% de descuento · <a href="#por-mayor">Ver condiciones</a>';
+  $('#dato-mayor').textContent = 'Desde ' + peso(m.desde) + ', hasta ' + tope(escalas[escalas.length - 1].desc) + '% off';
   $('#mayor-txt').textContent = 'La compra por mayor arranca en ' + peso(m.desde) + '. Mientras más grande el pedido, más descuento: se aplica solo cuando armás tu pedido en el catálogo.';
   $('#escalas').innerHTML = escalas.map((e, i) => {
     const sig = escalas[i + 1];
-    return `<div class="escala"><div class="pc">${e.desc}%</div><b>Desde ${peso(e.desde)}</b><span>${sig ? 'Pedidos de ' + peso(e.desde) + ' a ' + peso(sig.desde - 1) : 'Pedidos de ' + peso(e.desde) + ' en adelante'}</span></div>`;
+    return `<div class="escala"><div class="pc">${tope(e.desc)}%</div><b>Desde ${peso(e.desde)}</b><span>${sig ? 'Pedidos de ' + peso(e.desde) + ' a ' + peso(sig.desde - 1) : 'Pedidos de ' + peso(e.desde) + ' en adelante'}</span></div>`;
   }).join('');
 }
 
@@ -367,7 +387,7 @@ try { C = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(C)) 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(C)); } catch {} badge(); }
 const subtotal = () => C.reduce((t, i) => t + (i.precio || 0) * i.cant, 0);
 const sinPrecio = () => C.some(i => !i.precio);
-const cuentas = () => { const s = subtotal(), e = escalaPara(s), d = e ? Math.round(s * e.desc / 100) : 0; return { s, e, d, t: s - d }; };
+const cuentas = () => { const s = subtotal(), x = descuentoPara(s), e = escalaPara(s), d = x ? Math.round(s * x.pc / 100) : 0; return { s, e, x, d, t: s - d }; };
 function badge() {
   const n = C.reduce((t, i) => t + i.cant, 0);
   $('#cuenta').textContent = n;
@@ -392,7 +412,7 @@ function mensaje() {
     l.push(t);
   });
   l.push('', 'Subtotal: ' + peso(k.s));
-  if (k.e) l.push('Descuento por mayor ' + k.e.desc + '%: -' + peso(k.d));
+  if (k.x) l.push(k.x.txt + ': -' + peso(k.d));
   l.push('Total estimado: ' + peso(k.t) + (sinPrecio() ? ' (más lo que haya que confirmar)' : ''));
   if (nom) l.push('Nombre: ' + nom);
   if (ent) l.push('Entrega: ' + ent);
@@ -415,11 +435,12 @@ function verPedido() {
       </div>`).join('')}</div>
       <div class="cuentas">
         <div><span>Subtotal</span><span>${peso(k.s)}</span></div>
-        ${k.e ? `<div class="desc"><span>Descuento por mayor (${k.e.desc}%)</span><span>−${peso(k.d)}</span></div>` : ''}
+        ${k.x ? `<div class="desc"><span>${esc(k.x.txt)}</span><span>−${peso(k.d)}</span></div>` : ''}
         <div class="tot"><span>Total estimado</span><span>${peso(k.t)}</span></div>
       </div>
-      ${sig ? `<div class="aviso">Te faltan ${peso(sig.desde - k.s)} para el ${sig.desc}% de descuento por mayor.<div class="prog"><i style="width:${Math.min(100, Math.round(k.s / sig.desde * 100))}%"></i></div></div>`
-            : `<div class="aviso">Tenés el mayor descuento por mayor: ${k.e.desc}%.</div>`}
+      ${sig && tope(sig.desc) > (k.x ? k.x.pc : 0) ? `<div class="aviso">Te faltan ${peso(sig.desde - k.s)} para el ${tope(sig.desc)}% de descuento por mayor.<div class="prog"><i style="width:${Math.min(100, Math.round(k.s / sig.desde * 100))}%"></i></div></div>`
+            : (!sig && k.e ? `<div class="aviso">Tenés el mayor descuento por mayor: ${tope(k.e.desc)}%.</div>` : '')}
+      ${promoActiva() && k.e ? '<p class="meta">La promo y el descuento por mayor no se suman: se aplica el más grande.</p>' : ''}
       ${sinPrecio() ? '<p class="meta">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
       <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
       <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
