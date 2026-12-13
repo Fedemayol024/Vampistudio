@@ -492,8 +492,8 @@ function render() {
 
 function open(id) {
   const p = P.find(x => x.id === id); if (!p) return;
-  const fotos = p.fotos && p.fotos.length ? p.fotos : [''];
   const conCapas = !!capasDe(p, opciones(p).map(o => o.valores[0]));
+  const fotos = p.fotos && p.fotos.length ? p.fotos : (conCapas ? [] : ['']);
   const d = $('#dlg');
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="cl">×</button>
   <div class="dg">
