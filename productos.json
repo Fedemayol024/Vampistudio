@@ -1,0 +1,75 @@
+[
+  {
+    "id": "porta-botella-dionysus",
+    "nombre": "Porta botella Dionysus",
+    "categoria": "Decoración",
+    "precio": 22000,
+    "medidas": "25,3 × 13,5 × 17,1 cm (largo × prof. × alto)",
+    "colores": ["Blanco", "Mármol"],
+    "descripcion": "Figura de Dionisio que sostiene una botella de vino de 750 ml. Ideal para regalar o para el bar de casa.",
+    "incluye": "",
+    "fotos": ["fotos/dionysus-marmol-1.jpg", "fotos/dionysus-blanco-1.jpg", "fotos/dionysus-marmol-2.jpg", "fotos/dionysus-blanco-2.jpg"],
+    "disponible": true
+  },
+  {
+    "id": "set-navideno",
+    "nombre": "Set navideño",
+    "categoria": "Navidad",
+    "precio": 18000,
+    "medidas": "Bandeja de 20 cm de diámetro · árbol de 15 cm de alto",
+    "colores": ["Árbol manteca", "Árbol verde", "Árbol blanco", "Bandeja tabaco"],
+    "descripcion": "Centro de mesa con pesebre para decorar la mesa de Navidad.",
+    "incluye": "Bandeja redonda, árbol con estrella, Sagrada Familia (11 cm), portavelas acanalado (5 cm) con velita LED",
+    "fotos": ["fotos/set-navideno-manteca.jpg", "fotos/set-navideno-verde.jpg", "fotos/set-navideno-blanco.jpg"],
+    "disponible": true
+  },
+  {
+    "id": "japandi-pino",
+    "nombre": "Set Japandi con pino",
+    "categoria": "Navidad",
+    "precio": 17000,
+    "medidas": "Base 19,7 × 12,3 cm · 15 cm de alto",
+    "colores": ["Árbol verde marino", "Árbol verde oliva", "Árbol blanco", "Bandeja tabaco", "Bandeja manteca"],
+    "descripcion": "Bandeja ovalada acanalada con árbol de pino, estilo japandi.",
+    "incluye": "Bandeja, árbol con estrella, cartel Feliz Navidad y portavelas con velita LED",
+    "fotos": ["fotos/japandi-pino-verde.jpg", "fotos/japandi-pino-blanco.jpg"],
+    "disponible": true
+  },
+  {
+    "id": "japandi-espiral",
+    "nombre": "Set Japandi espiral",
+    "categoria": "Navidad",
+    "precio": 14000,
+    "medidas": "Base 19,7 × 12,3 cm",
+    "colores": ["Bandeja tabaco"],
+    "descripcion": "La bandeja japandi con un arbolito espiral y portavelas.",
+    "incluye": "Bandeja, árbol espiral y portavelas con velita LED",
+    "fotos": ["fotos/japandi-espiral.jpg"],
+    "disponible": true
+  },
+  {
+    "id": "portadulces-papa-noel",
+    "nombre": "Portadulces Papá Noel",
+    "categoria": "Navidad",
+    "precio": 17000,
+    "precioTexto": "Grande $17.000 · Mini $4.500",
+    "medidas": "Grande 16,8 × 12 cm (entra un pan dulce) · Mini 8,2 × 6 cm",
+    "colores": [],
+    "descripcion": "Papá Noel para servir el pan dulce o los dulces de la mesa.",
+    "incluye": "",
+    "fotos": ["fotos/portadulces.jpg"],
+    "disponible": true
+  },
+  {
+    "id": "bolita-con-nombre",
+    "nombre": "Bolita navideña con nombre",
+    "categoria": "Navidad",
+    "precio": 2500,
+    "medidas": "7,6 × 9 cm",
+    "colores": [],
+    "descripcion": "Adorno para el árbol con el nombre que elijas. Hay modelos calados, nórdicos y con borde.",
+    "incluye": "Nombre personalizado",
+    "fotos": ["fotos/bolitas.jpg"],
+    "disponible": true
+  }
+]

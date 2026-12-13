@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Vampi Studio 3D</title>
+<meta name="claude:search" content="Catálogo online de un emprendimiento de impresión 3D, con tarjetas de producto que muestran fotos, precio, medidas y colores. Se filtra por categoría, se abre cada producto en detalle y se consulta por WhatsApp. Incluye un formulario para armar productos nuevos en formato JSON. Parecido a una tienda online simple o a un catálogo de Instagram.">
+<!-- Vista previa al compartir en Facebook y WhatsApp. Si tu dominio no es vampistudio3d.com.ar, cambialo en las dos líneas con https -->
+<meta name="description" content="Decoración e impresiones 3D hechas en Tucumán. Mirá fotos, precios y medidas, y consultanos por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vampi Studio 3D">
+<meta property="og:title" content="Catálogo Vampi Studio 3D">
+<meta property="og:description" content="Decoración e impresiones 3D hechas en Tucumán. Mirá fotos, precios y medidas, y consultanos por WhatsApp.">
+<meta property="og:url" content="https://vampistudio3d.com.ar/">
+<meta property="og:image" content="https://vampistudio3d.com.ar/fotos/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121714);--ink:light-dark(#18201b,#eef1ec);--mut:light-dark(#5a655e,#a9b3ac);
+--pine:#21382b;--pine2:light-dark(#e9efe9,#1b2620);--man:#f1d58c;--tab:#a8642c;--line:light-dark(#e2e7e2,#2a3530);--card:light-dark(#ffffff,#18201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tab);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Sora,sans-serif;margin-right:auto}
+.brand img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+.brand b{color:var(--man)}
+nav a.l{text-decoration:none;opacity:.9;font-weight:500}
+nav a.l:hover{opacity:1;text-decoration:underline}
+
+.hero{background:var(--pine);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:17px;color:#d6e2d9;max-width:36em;margin:16px 0 24px}
+.hero figure{margin:0;border-radius:18px;overflow:hidden;background:#cfcfcf;aspect-ratio:4/3}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{font-size:14px;color:#d6e2d9;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--man);color:#1d2a21;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.tools h2{font-size:clamp(26px,3vw,34px);margin-right:auto}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+#q{min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.note{font-size:14px;color:var(--mut);margin:-12px 0 20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
+.card .ph{aspect-ratio:4/3;background:var(--pine2);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mut);font-size:14px}
+.ph .none b{display:block;font:700 18px Sora,sans-serif;color:var(--ink);margin-bottom:4px}
+.ph .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 9px;border-radius:999px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.price{font:800 22px Sora,sans-serif;color:var(--tab)}
+.meta{font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.dot{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--pine2)}
+.off{opacity:.55}
+.empty{padding:40px 0;color:var(--mut)}
+
+.how{background:var(--pine2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:22px}
+.steps div{border-top:3px solid var(--pine);padding-top:12px}
+.steps h3{font-size:18px;margin-bottom:6px}
+footer{background:var(--pine);color:#dfe8e1;font-size:15px}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,12,.7)}
+.dg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media(max-width:700px){.dg{grid-template-columns:1fr}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--pine2);aspect-ratio:4/3}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gnav{display:flex;gap:8px;justify-content:center;padding:10px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.info{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.info h2{font-size:28px}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.info dt{color:var(--mut)}.info dd{margin:0}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px}
+
+#cargar{display:none}
+body.ed #cargar{display:block}
+body.ed #catalogo,body.ed .how,body.ed .hero{display:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.form input,.form textarea,.form select{font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.form .w{grid-column:1/-1}
+pre{background:var(--pine2);padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap band" style="padding-block:0">
+  <a class="brand" href="#"><img src="fotos/logo.jpg" alt="" onerror="this.remove()"><span>Vampi <b>Studio 3D</b></span></a>
+  <a class="l" href="#catalogo">Catálogo</a>
+  <a class="l" href="#como-comprar">Cómo comprar</a>
+  <a class="l" href="#contacto">Contacto</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Decoración e impresiones 3D hechas en Tucumán</h1>
+    <p>Centros de mesa, regalos y piezas para tu casa. Elegí el modelo y el color, y lo imprimimos para vos.</p>
+    <a class="btn" href="#catalogo">Ver el catálogo</a>
+    <a class="btn alt" id="wa-hero" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+  </div>
+  <div>
+    <figure id="hero-ph"></figure>
+    <figcaption id="hero-cap"></figcaption>
+  </div>
+</div></header>
+
+<main>
+<section id="catalogo" class="band"><div class="wrap">
+  <div class="tools">
+    <h2>Catálogo</h2>
+    <input id="q" type="search" placeholder="Buscar" aria-label="Buscar producto">
+  </div>
+  <div class="tools" id="cats" role="group" aria-label="Categorías"></div>
+  <p class="note" id="aviso">Vista previa: algunos productos todavía no tienen foto.</p>
+  <div class="grid" id="grid"><p class="empty">Cargando productos…</p></div>
+</div></section>
+
+<section id="como-comprar" class="how band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Cómo comprar</h2>
+  <div class="steps">
+    <div><h3>Elegí tu pieza</h3><p>Mirá el catálogo y anotá el modelo y los colores que te gustan.</p></div>
+    <div><h3>Escribinos</h3><p>Tocá “Consultar” en el producto y te respondemos por WhatsApp con el plazo de entrega.</p></div>
+    <div><h3>Lo imprimimos</h3><p>Con la seña empezamos a imprimir tu pedido.</p></div>
+    <div><h3>Te lo entregamos</h3><p>Entregas en San Miguel de Tucumán o envío a cargo del comprador.</p></div>
+  </div>
+</div></section>
+
+<section id="cargar" class="band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Agregar un producto</h2>
+  <p>Completá los datos y copiá el bloque de abajo al final de <code>productos.json</code> (antes del <code>]</code>, con una coma después del producto anterior). Subí las fotos a la carpeta <code>fotos/</code> con el mismo nombre.</p>
+  <form class="form" id="f">
+    <label>Nombre<input id="f-nombre" required></label>
+    <label>Categoría<input id="f-cat" list="catlist" placeholder="Navidad, Decoración…"></label>
+    <label>Precio (solo números)<input id="f-precio" inputmode="numeric" placeholder="15000"></label>
+    <label>Medidas<input id="f-med" placeholder="20 × 12 × 15 cm"></label>
+    <label class="w">Colores (separados por coma)<input id="f-col" placeholder="Blanco, Negro, Mármol"></label>
+    <label class="w">Descripción<textarea id="f-desc" rows="2"></textarea></label>
+    <label class="w">Incluye<input id="f-inc"></label>
+    <label class="w">Fotos (nombres de archivo, separados por coma)<input id="f-fot" placeholder="mate-1.jpg, mate-2.jpg"></label>
+  </form>
+  <datalist id="catlist"></datalist>
+  <p><button class="btn" id="copy" type="button">Copiar bloque</button> <span id="copied" class="meta" aria-live="polite"></span></p>
+  <pre id="out"></pre>
+  <p><a class="btn alt" href="#">Volver al catálogo</a></p>
+</div></section>
+</main>
+
+<footer id="contacto" class="band"><div class="wrap">
+  <div><strong style="font:700 18px Sora,sans-serif;color:#fff">Vampi Studio 3D</strong><br>San Miguel de Tucumán, Argentina</div>
+  <div>WhatsApp: <a id="wa-foot" href="#" target="_blank" rel="noopener"></a><br>Instagram: <a href="https://www.instagram.com/vampistudio.3d/" target="_blank" rel="noopener">@vampistudio.3d</a></div>
+  <div><a href="#cargar">Agregar producto</a></div>
+</div></footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const CONFIG = {
+  whatsapp: '5493816904771',
+  whatsappTexto: '+54 9 381 690-4771',
+  aviso: 'Vista previa: algunos productos todavía no tienen foto.'
+};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso = n => '$' + Number(n).toLocaleString('es-AR');
+const wa = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+let P = [], cat = 'Todos';
+
+const foto = (src, nombre) => `<img src="${esc(src)}" alt="${esc(nombre)}" loading="lazy" data-f="1">`;
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i.tagName !== 'IMG' || !i.dataset.f) return;
+  const d = document.createElement('div'); d.className = 'none';
+  const s = document.createElement('span'), b = document.createElement('b');
+  b.textContent = 'Foto pendiente'; s.append(b, i.getAttribute('src')); d.append(s); i.replaceWith(d);
+}, true);
+const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : `<div class="none"><span><b>Foto pendiente</b></span></div>`;
+const precio = p => p.precioTexto ? esc(p.precioTexto) : (p.precio ? peso(p.precio) : 'Consultar');
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = P.filter(p => (cat === 'Todos' || p.categoria === cat) &&
+    (!q || [p.nombre, p.categoria, p.descripcion, (p.colores||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(p => `
+    <button class="card${p.disponible === false ? ' off' : ''}" data-id="${esc(p.id)}" type="button">
+      <div class="ph">${fotoTile(p)}${p.fotos && p.fotos.length > 1 ? `<span class="n">${p.fotos.length} fotos</span>` : ''}</div>
+      <div class="bd">
+        <h3>${esc(p.nombre)}</h3>
+        <div class="price">${precio(p)}</div>
+        <div class="meta">${esc(p.medidas)}</div>
+        ${p.disponible === false ? '<div class="meta">Sin stock por ahora</div>' : ''}
+        <div class="dots">${(p.colores||[]).map(c => `<span class="dot">${esc(c)}</span>`).join('')}</div>
+      </div>
+    </button>`).join('') : '<p class="empty">No encontramos productos con esa búsqueda.</p>';
+}
+
+function cats() {
+  const all = ['Todos', ...new Set(P.map(p => p.categoria).filter(Boolean))];
+  $('#cats').innerHTML = all.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#catlist').innerHTML = all.slice(1).map(c => `<option value="${esc(c)}">`).join('');
+}
+
+function open(id) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  const fotos = p.fotos && p.fotos.length ? p.fotos : [''];
+  const d = $('#dlg');
+  d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="cl">×</button>
+  <div class="dg">
+    <div><div class="gal" id="gal">${fotos.map(f => `<div>${f ? foto(f, p.nombre) : '<div class="none"><span><b>Foto pendiente</b></span></div>'}</div>`).join('')}</div>
+      ${fotos.length > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
+    <div class="info">
+      <div class="meta">${esc(p.categoria)}</div>
+      <h2>${esc(p.nombre)}</h2>
+      <div class="price">${precio(p)}</div>
+      ${p.descripcion ? `<p style="margin:0">${esc(p.descripcion)}</p>` : ''}
+      <dl>
+        ${p.medidas ? `<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>` : ''}
+        ${p.colores && p.colores.length ? `<dt>Colores</dt><dd>${p.colores.map(esc).join(', ')}</dd>` : ''}
+        ${p.incluye ? `<dt>Incluye</dt><dd>${esc(p.incluye)}</dd>` : ''}
+      </dl>
+      <a class="btn" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en el catálogo de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>`;
+  d.showModal();
+  const g = $('#gal'), step = k => g.scrollBy({left: k * g.clientWidth, behavior: 'smooth'});
+  $('#cl').onclick = () => d.close();
+  if ($('#pv')) { $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1); }
+  d.onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+}
+
+function hero() {
+  const p = P.find(x => x.fotos && x.fotos.length) || P[0]; if (!p) return;
+  $('#hero-ph').innerHTML = fotoTile(p);
+  $('#hero-cap').textContent = p.nombre + ' · ' + (p.precioTexto || (p.precio ? peso(p.precio) : ''));
+  $('#hero-ph').onclick = () => open(p.id);
+  $('#hero-ph').style.cursor = 'pointer';
+}
+
+function build() {
+  const v = id => $('#f-' + id).value.trim();
+  const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
+  const nombre = v('nombre');
+  const o = {
+    id: nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    nombre, categoria: v('cat'), precio: Number(v('precio').replace(/\D/g, '')) || 0,
+    medidas: v('med'), colores: list(v('col')), descripcion: v('desc'), incluye: v('inc'),
+    fotos: list(v('fot')).map(f => f.startsWith('fotos/') ? f : 'fotos/' + f), disponible: true
+  };
+  $('#out').textContent = JSON.stringify(o, null, 2);
+}
+
+function route() { document.body.classList.toggle('ed', location.hash === '#cargar'); if (location.hash === '#cargar') build(); }
+
+$('#wa-hero').href = wa('Hola! Vi el catálogo de Vampi Studio 3D y quería consultar.');
+$('#wa-foot').href = wa('Hola! Quería consultar por una impresión 3D.');
+$('#wa-foot').textContent = CONFIG.whatsappTexto;
+$('#q').addEventListener('input', render);
+$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; cats(); render(); } });
+$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
+$('#f').addEventListener('input', build);
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#out').textContent); $('#copied').textContent = 'Copiado'; }
+  catch { $('#copied').textContent = 'No se pudo copiar: seleccioná el texto y copialo a mano.'; }
+});
+window.addEventListener('hashchange', route);
+
+fetch('productos.json').then(r => r.json()).then(d => {
+  P = Array.isArray(d) ? d : [];
+  $('#aviso').textContent = CONFIG.aviso; $('#aviso').hidden = !CONFIG.aviso;
+  cats(); render(); hero(); route();
+}).catch(() => {
+  $('#grid').innerHTML = '<p class="empty">No se pudo leer productos.json. Si abriste el archivo directo desde la compu, probalo subido a internet o con un servidor local.</p>';
+});
+}
+</script>
+</body>
+</html>
