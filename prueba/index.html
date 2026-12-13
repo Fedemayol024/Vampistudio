@@ -175,6 +175,16 @@ dialog::backdrop{background:rgba(20,22,19,.65)}
 .opts{display:grid;gap:12px}
 .opts label,.cart label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500}
 .opts select,.opts input,.cart input{font-size:16px;min-height:46px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
+.sw{border:0;padding:0;margin:0;min-width:0}
+.sw legend{font-size:14px;font-weight:500;padding:0;margin-bottom:6px}
+.sw legend b{font-weight:400;color:var(--mut)}
+.sw-l{display:flex;flex-wrap:wrap;gap:8px}
+.sw-o{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:14px;cursor:pointer}
+.sw-o.sin{padding-left:14px}
+.sw-o input{position:absolute;opacity:0;pointer-events:none}
+.sw-o .dot{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+.sw-o:has(input:checked){border-color:currentColor;box-shadow:0 0 0 1px currentColor}
+.sw-o:has(input:focus-visible){outline:2px solid currentColor;outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
 .qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
@@ -356,6 +366,26 @@ const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : (
 const precio = p => p.precioTexto ? esc(p.precioTexto)
   : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
   : (p.precio ? peso(p.precio) : 'Consultar'));
+// ---- Colores: puntito al lado de cada opción ----
+// Los colores de esta lista salen solos. Para uno nuevo, en el panel se escribe el nombre y su código, ej. "Verde marino #2a8f7c".
+const PALETA = {
+  'blanco': '#f6f4ee', 'blanco perla': '#efeae0', 'perla': '#efeae0', 'natural': '#ece4d0', 'crema': '#f1e6cc', 'manteca': '#efe0b8', 'beige': '#e2cfa8', 'nude': '#e3c3a8', 'arena': '#d9c39a',
+  'negro': '#1f1f1f', 'gris': '#8d8d8d', 'gris claro': '#c8c8c8', 'gris oscuro': '#4d4d4d', 'plateado': '#c3c6cb', 'plata': '#c3c6cb',
+  'dorado': '#c9a23f', 'oro': '#c9a23f', 'bronce': '#a8743a', 'cobre': '#b5653a', 'tabaco': '#7a4a2b', 'marron': '#6b4226', 'chocolate': '#4a2c1d', 'madera': '#b07a4a', 'caramelo': '#b8743a', 'terracota': '#c0643f',
+  'rojo': '#c0392b', 'bordo': '#6d1a2a', 'rosa': '#f0a7b9', 'rosa pastel': '#f6c9d3', 'rosa viejo': '#c98f95', 'fucsia': '#d1307a', 'naranja': '#e67e22', 'amarillo': '#f2c40f', 'mostaza': '#c9a227',
+  'verde': '#3b7d4a', 'verde marino': '#2a8f7c', 'verde oliva': '#6b7a3a', 'verde agua': '#8fd3c4', 'verde menta': '#a8e0c0', 'menta': '#a8e0c0', 'verde oscuro': '#1f4d2e', 'verde claro': '#8bc34a', 'verde pino': '#24553a', 'verde salvia': '#9caf88', 'salvia': '#9caf88',
+  'celeste': '#8ecae6', 'azul': '#2a5aa8', 'azul marino': '#1d2f5a', 'turquesa': '#2bb3b1', 'violeta': '#7d4fa8', 'lila': '#c3a6dc', 'lavanda': '#c9b8e6'
+};
+const COLOR_EXTRA = {};
+const conCodigo = v => { const m = String(v).match(/^(.*?)\s*\(?\s*(#[0-9a-f]{6}|#[0-9a-f]{3})\s*\)?$/i);
+  if (!m) return v; const n = m[1].trim(); if (n) COLOR_EXTRA[norm(n)] = m[2]; return n; };
+function colorDe(v) {
+  const k = norm(v).replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (COLOR_EXTRA[k]) return COLOR_EXTRA[k];
+  if (PALETA[k]) return PALETA[k];
+  const clave = Object.keys(PALETA).filter(c => (' ' + k + ' ').includes(' ' + c + ' ')).sort((a, b) => b.length - a.length)[0];
+  return clave ? PALETA[clave] : '';
+}
 const opciones = p => p.opciones && p.opciones.length ? p.opciones
   : ((p.colores || []).length > 1 ? [{ nombre: 'Color', valores: p.colores }] : []);
 
@@ -513,7 +543,10 @@ function open(id) {
       ${p.disponible === false ? '<p class="meta">Sin stock por ahora. Consultanos si lo querés por encargo.</p>' : `
       <div class="opts">
         ${p.variantes && p.variantes.length ? `<label>Tamaño<select id="o-var">${p.variantes.map((v, n) => `<option value="${n}">${esc(v.nombre)} · ${peso(v.precio)}</option>`).join('')}</select></label>` : ''}
-        ${opciones(p).map((o, n) => `<label>${esc(o.nombre)}<select data-o="${n}">${o.valores.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}
+        ${opciones(p).map((o, n) => o.valores.length > 10
+          ? `<label>${esc(o.nombre)}<select data-o="${n}">${o.valores.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>`
+          : `<fieldset class="sw"><legend>${esc(o.nombre)}: <b data-ov="${n}">${esc(o.valores[0])}</b></legend><div class="sw-l">${o.valores.map((v, i) => { const c = colorDe(v);
+              return `<label class="sw-o${c ? '' : ' sin'}"><input type="radio" name="o${n}" value="${esc(v)}"${i ? '' : ' checked'}>${c ? `<span class="dot" style="--c:${c}"></span>` : ''}<span>${esc(v)}</span></label>`; }).join('')}</div><input type="hidden" data-o="${n}" value="${esc(o.valores[0])}"></fieldset>`).join('')}
         ${p.personalizar ? `<label>${esc(p.personalizar)}<input id="o-txt" maxlength="60" required></label>` : ''}
       </div>
       <div class="row">
@@ -529,6 +562,11 @@ function open(id) {
   $('#cl').onclick = () => d.close();
   if ($('#pv')) { $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1); }
   d.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+  d.querySelectorAll('.sw input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const k = r.name.slice(1), h = d.querySelector('input[type=hidden][data-o="' + k + '"]');
+    h.value = r.value; d.querySelector('[data-ov="' + k + '"]').textContent = r.value;
+    h.dispatchEvent(new Event('change'));
+  }));
   if (conCapas) {
     const elegidos = () => opciones(p).map((o, k) => { const s = d.querySelector('[data-o="' + k + '"]'); return s ? s.value : o.valores[0]; });
     const pintar = () => {
@@ -687,7 +725,8 @@ function desdePlanilla(t) {
     });
     const opciones = col(r, 'opciones para elegir', 'opciones').split('|').map(x => x.trim()).filter(Boolean).map(x => {
       const i = x.indexOf(':');
-      return i > 0 ? { nombre: x.slice(0, i).trim(), valores: lista(x.slice(i + 1)) } : { nombre: 'Opción', valores: lista(x) };
+      const vals = lista(i > 0 ? x.slice(i + 1) : x).map(conCodigo).filter(Boolean);
+      return i > 0 ? { nombre: x.slice(0, i).trim(), valores: vals } : { nombre: 'Opción', valores: vals };
     }).filter(o => o.valores.length);
     const precioTxt = col(r, 'precio');
     const p = {
