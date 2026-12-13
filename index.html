@@ -3,249 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo Vampi Studio 3D</title>
-<meta name="claude:search" content="Catálogo online de un emprendimiento de impresión 3D, con tarjetas de producto que muestran fotos, precio, medidas y colores. Se filtra por categoría, se abre cada producto en detalle y se consulta por WhatsApp. Incluye un formulario para armar productos nuevos en formato JSON. Parecido a una tienda online simple o a un catálogo de Instagram.">
-<!-- Vista previa al compartir en Facebook y WhatsApp. Si tu dominio no es vampistudio3d.com.ar, cambialo en las dos líneas con https -->
-<meta name="description" content="Decoración e impresiones 3D hechas en Tucumán. Mirá fotos, precios y medidas, y consultanos por WhatsApp.">
+<title>Vampi Studio 3D · Decoración impresa en 3D en Tucumán</title>
+<meta name="description" content="Sets y piezas de decoración impresas en 3D en San Miguel de Tucumán. Precios, medidas y compras por mayor con descuento.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vampi Studio 3D">
-<meta property="og:title" content="Catálogo Vampi Studio 3D">
-<meta property="og:description" content="Decoración e impresiones 3D hechas en Tucumán. Mirá fotos, precios y medidas, y consultanos por WhatsApp.">
+<meta property="og:title" content="Vampi Studio 3D · Decoración impresa en 3D">
+<meta property="og:description" content="Sets y piezas de decoración impresas en 3D en Tucumán. Compras por mayor desde $150.000 con descuento.">
 <meta property="og:url" content="https://vampistudio3d.com.ar/">
 <meta property="og:image" content="https://vampistudio3d.com.ar/fotos/portada.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121714);--ink:light-dark(#18201b,#eef1ec);--mut:light-dark(#5a655e,#a9b3ac);
---pine:#21382b;--pine2:light-dark(#e9efe9,#1b2620);--man:#f1d58c;--tab:#a8642c;--line:light-dark(#e2e7e2,#2a3530);--card:light-dark(#ffffff,#18201b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#f7f5f1;--paper:#ffffff;--ink:#1c1e1b;--mut:#67665f;--line:#e3dfd6;
+--pine:#22372b;--pine-2:#e8ede8;--tab:#8f5527;--sand:#efe9df}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
 a{color:inherit}
 img{max-width:100%;display:block}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-button,input,select,textarea{font:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--tab);outline-offset:2px}
+:focus-visible{outline:2px solid var(--tab);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:14px}
+.h2{font-size:clamp(30px,4vw,44px)}
+.lead{font-size:17px;color:var(--mut);max-width:38em}
 
-nav{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Sora,sans-serif;margin-right:auto}
-.brand img{height:36px;width:36px;border-radius:50%;object-fit:cover}
-.brand b{color:var(--man)}
-nav a.l{text-decoration:none;opacity:.9;font-weight:500}
-nav a.l:hover{opacity:1;text-decoration:underline}
+/* Barra superior y menú */
+.bar{background:var(--pine);color:#e9efe9;font-size:13px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.bar a{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand b{font:500 22px Fraunces,Georgia,serif;letter-spacing:.01em}
+.brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-size:14px;font-weight:500;color:#3a3c37}
+.links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.pedido{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-size:14px;font-weight:600;white-space:nowrap}
+.pedido i{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+.menu{display:none;width:44px;height:44px;border:0;background:none;font-size:22px}
+@media(max-width:900px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}
+  .links a{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  nav.abierto .links{display:flex}
+  .menu{display:inline-grid;place-items:center}
+  nav .wrap{gap:12px}
+}
 
-.hero{background:var(--pine);color:#fff;padding-top:8px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{font-size:17px;color:#d6e2d9;max-width:36em;margin:16px 0 24px}
-.hero figure{margin:0;border-radius:18px;overflow:hidden;background:#cfcfcf;aspect-ratio:4/3}
-.hero figure img{width:100%;height:100%;object-fit:cover}
-.hero figcaption{font-size:14px;color:#d6e2d9;margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--man);color:#1d2a21;font-weight:600;text-decoration:none}
-.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}}
+/* Portada */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:400}
+.hero h1 em{font-style:italic;color:var(--pine)}
+.hero .lead{margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--pine);background:var(--pine);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:#18291f}
+.btn.alt{background:transparent;color:var(--pine)}
+.btn.alt:hover{background:var(--pine-2)}
+.hero figure{margin:0;position:relative}
+.hero .foto{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--sand)}
+.hero .foto img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);padding:10px 14px;border-radius:4px;font-size:13px;line-height:1.35;cursor:pointer}
+.hero figcaption b{display:block;font:500 15px Fraunces,Georgia,serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .foto{aspect-ratio:4/3}}
 
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
-.tools h2{font-size:clamp(26px,3vw,34px);margin-right:auto}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
-.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
-#q{min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
-.note{font-size:14px;color:var(--mut);margin:-12px 0 20px}
+.datos{border-block:1px solid var(--line);background:var(--paper)}
+.datos .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:26px}
+.datos div{font-size:14px;color:var(--mut)}
+.datos b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media(max-width:820px){.datos .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
-.card .ph{aspect-ratio:4/3;background:var(--pine2);position:relative}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mut);font-size:14px}
-.ph .none b{display:block;font:700 18px Sora,sans-serif;color:var(--ink);margin-bottom:4px}
-.ph .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 9px;border-radius:999px}
-.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+/* Catálogo */
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:4px;gap:4px;background:var(--paper)}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:44px;padding:0 22px;font-weight:600;font-size:15px}
+.seg button small{font-weight:500;color:var(--mut);margin-left:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[aria-pressed=true] small{color:#c9c9c2}
+#q{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);width:min(280px,100%);font-size:16px}
+.expl{color:var(--mut);margin:-8px 0 26px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px}
+.card{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px}
+.card .ph{aspect-ratio:4/5;background:var(--sand);overflow:hidden;position:relative;border-radius:4px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a39d90;font:400 15px Fraunces,Georgia,serif;letter-spacing:.02em}
+.ph .none b{display:block;font-size:30px;font-weight:500;color:#c7bfb0;margin-bottom:4px;letter-spacing:.08em}
+.ph .n{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);font-size:12px;padding:3px 9px;border-radius:999px;font-weight:500}
 .card h3{font-size:19px}
-.price{font:800 22px Sora,sans-serif;color:var(--tab)}
-.meta{font-size:14px;color:var(--mut)}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.dot{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--pine2)}
-.off{opacity:.55}
-.empty{padding:40px 0;color:var(--mut)}
+.card .inc{font-size:13px;color:var(--mut);line-height:1.45}
+.card .pr{font-weight:600;font-size:16px}
+.card .sin{font-size:13px;color:var(--tab)}
+.empty{color:var(--mut);padding:30px 0}
 
-.how{background:var(--pine2)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:22px}
-.steps div{border-top:3px solid var(--pine);padding-top:12px}
-.steps h3{font-size:18px;margin-bottom:6px}
-footer{background:var(--pine);color:#dfe8e1;font-size:15px}
-footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+/* Por mayor */
+.mayor{background:var(--pine);color:#eef2ee}
+.mayor .eyebrow{color:#b9c8bd}
+.mayor .lead{color:#cbd6ce}
+.mayor .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:820px){.mayor .wrap{grid-template-columns:1fr}}
+.escalas{display:grid;gap:14px}
+.escala{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:22px 24px;background:rgba(255,255,255,.04)}
+.escala .pc{grid-row:span 2;font:500 46px/1 Fraunces,Georgia,serif;color:#fff}
+.escala b{font-size:17px;color:#fff}
+.escala span{font-size:14px;color:#cbd6ce}
+.mayor .cta{margin-top:28px}
+.mayor .btn{background:#fff;color:var(--pine);border-color:#fff}
+.mayor .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.chico{font-size:13px;color:#b9c8bd;margin-top:18px}
 
-dialog{border:0;border-radius:18px;padding:0;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(10,16,12,.7)}
-.dg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-@media(max-width:700px){.dg{grid-template-columns:1fr}}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--pine2);aspect-ratio:4/3}
+/* Cómo comprar */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;counter-reset:p}
+.pasos div{border-top:1px solid var(--ink);padding-top:18px}
+.pasos div::before{counter-increment:p;content:"0" counter(p);display:block;font:500 14px Fraunces,Georgia,serif;color:var(--tab);margin-bottom:10px}
+.pasos h3{font-size:20px;margin-bottom:8px}
+.pasos p{color:var(--mut);font-size:15px}
+@media(max-width:820px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pasos{grid-template-columns:1fr}}
+
+/* Nosotros */
+.nos{background:var(--paper);border-block:1px solid var(--line)}
+.nos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.nos .foto{aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--sand)}
+.nos .foto img{width:100%;height:100%;object-fit:cover}
+.nos p+p{margin-top:16px}
+.nos .txt p{color:#3d3f3a;font-size:17px}
+@media(max-width:820px){.nos .wrap{grid-template-columns:1fr}.nos .foto{aspect-ratio:4/3}}
+
+/* Contacto */
+.contactos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.contacto{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+a.contacto:hover{border-color:var(--ink)}
+.contacto small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.contacto b{font:500 20px Fraunces,Georgia,serif;word-break:break-word}
+.contacto span{font-size:14px;color:var(--mut)}
+
+footer{background:#191b18;color:#b8b9b2;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-block:32px}
+footer b{color:#fff;font:500 18px Fraunces,Georgia,serif}
+footer a{color:#b8b9b2}
+
+/* Ficha del producto y pedido */
+dialog{border:0;border-radius:6px;padding:0;width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,22,19,.65)}
+.dg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:720px){.dg{grid-template-columns:1fr}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--sand);aspect-ratio:4/5}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){.gal{aspect-ratio:4/3}}
 .gnav{display:flex;gap:8px;justify-content:center;padding:10px}
-.gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
-.info{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px}
-.info h2{font-size:28px}
-.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:20px}
+.info{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
+.info h2{font-size:30px}
+.info .pr{font-size:20px;font-weight:600}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
 .info dt{color:var(--mut)}.info dd{margin:0}
-.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px}
-
-#cargar{display:none}
-body.ed #cargar{display:block}
-body.ed #catalogo,body.ed .how,body.ed .hero{display:none}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
-.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
-.form input,.form textarea,.form select{font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.form .w{grid-column:1/-1}
-pre{background:var(--pine2);padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
-.opts{display:grid;gap:10px}
-.opts label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
-.opts select,.opts input,.cart input,.cart textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px}
+.opts label,.cart label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500}
+.opts select,.opts input,.cart input{font-size:16px;min-height:46px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
-.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
 .qty span{min-width:2.2ch;text-align:center;font-weight:600}
-.ok{font-size:14px;color:var(--tab);font-weight:600}
-.cartbtn{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.cartbtn[hidden]{display:none}
-.cart{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
-.cart h2{font-size:26px}
-.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ok{font-size:14px;color:var(--pine);font-weight:600}
+.meta{font-size:14px;color:var(--mut)}
+.cart{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
+.cart h2{font-size:30px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
 .li .meta{grid-column:1/-1}
 .rm{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 4px}
-.tot{display:flex;justify-content:space-between;font:800 20px Sora,sans-serif}
-.cart label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.cuentas{display:grid;gap:6px;font-size:15px}
+.cuentas div{display:flex;justify-content:space-between;gap:12px}
+.cuentas .desc{color:var(--pine);font-weight:600}
+.cuentas .tot{font:500 22px Fraunces,Georgia,serif;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.aviso{background:var(--pine-2);color:var(--pine);border-radius:4px;padding:12px 14px;font-size:14px}
+.prog{height:6px;background:#dfe5df;border-radius:999px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--pine)}
+.flot{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.flot[hidden]{display:none}
+@media(min-width:901px){.flot{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap band" style="padding-block:0">
-  <a class="brand" href="#"><img src="fotos/logo.jpg" alt="" onerror="this.remove()"><span>Vampi <b>Studio 3D</b></span></a>
-  <a class="l" href="#catalogo">Catálogo</a>
-  <a class="l" href="#como-comprar">Cómo comprar</a>
-  <a class="l" href="#contacto">Contacto</a>
+<div class="bar" id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#"><b>Vampi</b><span>Studio 3D</span></a>
+  <div class="links" id="links">
+    <a href="#catalogo" data-ver="Sets">Sets</a>
+    <a href="#catalogo" data-ver="Individuales">Piezas individuales</a>
+    <a href="#por-mayor">Por mayor</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <button class="pedido" id="cartbtn" type="button">Mi pedido <i id="cuenta">0</i></button>
+  <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
 </div></nav>
 
-<header class="hero band"><div class="wrap">
+<header class="hero"><div class="wrap">
   <div>
-    <h1>Decoración e impresiones 3D hechas en Tucumán</h1>
-    <p>Centros de mesa, regalos y piezas para tu casa. Elegí el modelo y el color, y lo imprimimos para vos.</p>
-    <a class="btn" href="#catalogo">Ver el catálogo</a>
-    <a class="btn alt" id="wa-hero" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    <p class="eyebrow">Impresión 3D · San Miguel de Tucumán</p>
+    <h1>Decoración impresa en 3D, <em>pensada para tu mesa</em></h1>
+    <p class="lead">Sets de mesa y piezas sueltas que imprimimos por encargo en nuestro taller de Tucumán. Elegí el modelo y el color, y te lo hacemos.</p>
+    <div class="cta">
+      <a class="btn" href="#catalogo">Ver el catálogo</a>
+      <a class="btn alt" href="#por-mayor">Comprar por mayor</a>
+    </div>
   </div>
-  <div>
-    <figure id="hero-ph"></figure>
-    <figcaption id="hero-cap"></figcaption>
-  </div>
+  <figure>
+    <div class="foto" id="hero-ph"></div>
+    <figcaption id="hero-cap" hidden></figcaption>
+  </figure>
 </div></header>
 
+<section class="datos"><div class="wrap">
+  <div><b>Hecho en Tucumán</b>Impreso en nuestro taller</div>
+  <div><b>Por encargo</b>En el color que elijas</div>
+  <div><b>Por mayor</b><span id="dato-mayor"></span></div>
+  <div><b>Pedidos por WhatsApp</b>Te respondemos con plazo y seña</div>
+</div></section>
+
 <main>
-<section id="catalogo" class="band"><div class="wrap">
-  <div class="tools">
-    <h2>Catálogo</h2>
-    <input id="q" type="search" placeholder="Buscar" aria-label="Buscar producto">
+<section id="catalogo" class="sec"><div class="wrap">
+  <div class="cab">
+    <div>
+      <p class="eyebrow">Catálogo</p>
+      <h2 class="h2">Elegí cómo comprar</h2>
+    </div>
+    <input id="q" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto">
   </div>
-  <div class="tools" id="cats" role="group" aria-label="Categorías"></div>
-  <p class="note" id="aviso">Vista previa: algunos productos todavía no tienen foto.</p>
+  <div class="cab" style="margin-bottom:18px">
+    <div class="seg" role="group" aria-label="Tipo de producto">
+      <button type="button" data-t="Sets" aria-pressed="true">Sets <small id="n-sets"></small></button>
+      <button type="button" data-t="Individuales" aria-pressed="false">Piezas individuales <small id="n-ind"></small></button>
+    </div>
+  </div>
+  <p class="expl" id="expl"></p>
   <div class="grid" id="grid"><p class="empty">Cargando productos…</p></div>
 </div></section>
 
-<section id="como-comprar" class="how band"><div class="wrap">
-  <h2 style="font-size:clamp(26px,3vw,34px)">Cómo comprar</h2>
-  <div class="steps">
-    <div><h3>Elegí tu pieza</h3><p>Mirá el catálogo y anotá el modelo y los colores que te gustan.</p></div>
-    <div><h3>Armá tu pedido</h3><p>Agregá los productos que quieras y mandanos el pedido por WhatsApp. Te respondemos con el plazo de entrega.</p></div>
-    <div><h3>Lo imprimimos</h3><p>Con la seña empezamos a imprimir tu pedido.</p></div>
-    <div><h3>Te lo entregamos</h3><p>Entregas en San Miguel de Tucumán o envío a cargo del comprador.</p></div>
+<section id="por-mayor" class="mayor sec"><div class="wrap">
+  <div>
+    <p class="eyebrow">Compras por mayor</p>
+    <h2 class="h2">Para locales, regalos empresariales y eventos</h2>
+    <p class="lead" style="margin-top:18px" id="mayor-txt"></p>
+    <div class="cta">
+      <a class="btn" href="#catalogo">Armar un pedido por mayor</a>
+      <a class="btn alt" id="wa-mayor" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+    <p class="chico">El descuento se calcula sobre el total de productos con precio. Lo confirmamos al responder tu pedido.</p>
+  </div>
+  <div class="escalas" id="escalas"></div>
+</div></section>
+
+<section id="como-comprar" class="sec"><div class="wrap">
+  <p class="eyebrow">Cómo comprar</p>
+  <h2 class="h2">De la idea a tu casa en cuatro pasos</h2>
+  <div class="pasos">
+    <div><h3>Elegí</h3><p>Mirá los sets y las piezas individuales, y elegí modelo y color.</p></div>
+    <div><h3>Armá tu pedido</h3><p>Sumalo a tu pedido y mandalo por WhatsApp. Te respondemos con el plazo de entrega.</p></div>
+    <div><h3>Lo imprimimos</h3><p>Con la seña empezamos a imprimir tu pedido en el taller.</p></div>
+    <div><h3>Te lo entregamos</h3><p>Retiro en San Miguel de Tucumán o envío a cargo del comprador.</p></div>
   </div>
 </div></section>
 
-<section id="cargar" class="band"><div class="wrap">
-  <h2 style="font-size:clamp(26px,3vw,34px)">Agregar un producto</h2>
-  <p>Completá los datos y copiá el bloque de abajo al final de <code>productos.json</code> (antes del <code>]</code>, con una coma después del producto anterior). Subí las fotos a la carpeta <code>fotos/</code> con el mismo nombre.</p>
-  <form class="form" id="f">
-    <label>Nombre<input id="f-nombre" required></label>
-    <label>Categoría<input id="f-cat" list="catlist" placeholder="Navidad, Decoración…"></label>
-    <label>Precio (solo números)<input id="f-precio" inputmode="numeric" placeholder="15000"></label>
-    <label>Medidas<input id="f-med" placeholder="20 × 12 × 15 cm"></label>
-    <label class="w">Colores (separados por coma)<input id="f-col" placeholder="Blanco, Negro, Mármol"></label>
-    <label class="w">Descripción<textarea id="f-desc" rows="2"></textarea></label>
-    <label class="w">Incluye<input id="f-inc"></label>
-    <label class="w">Fotos (nombres de archivo, separados por coma)<input id="f-fot" placeholder="mate-1.jpg, mate-2.jpg"></label>
-  </form>
-  <datalist id="catlist"></datalist>
-  <p><button class="btn" id="copy" type="button">Copiar bloque</button> <span id="copied" class="meta" aria-live="polite"></span></p>
-  <pre id="out"></pre>
-  <p><a class="btn alt" href="#">Volver al catálogo</a></p>
+<section id="nosotros" class="nos sec"><div class="wrap">
+  <div class="foto" id="nos-ph"></div>
+  <div class="txt">
+    <p class="eyebrow">Nosotros</p>
+    <h2 class="h2" style="margin-bottom:22px">Vampi Studio 3D</h2>
+    <p>Somos un estudio de impresión 3D de San Miguel de Tucumán. Diseñamos e imprimimos piezas de decoración, centros de mesa y regalos, y cada pedido se hace por encargo en el color que elijas.</p>
+    <p>Trabajamos con particulares y con quienes compran para revender o regalar en cantidad. Si buscás algo que no está en el catálogo, escribinos y lo vemos juntos.</p>
+  </div>
+</div></section>
+
+<section id="contacto" class="sec"><div class="wrap">
+  <p class="eyebrow">Contacto</p>
+  <h2 class="h2">Hablemos</h2>
+  <div class="contactos" id="contactos"></div>
 </div></section>
 </main>
 
-<footer id="contacto" class="band"><div class="wrap">
-  <div><strong style="font:700 18px Sora,sans-serif;color:#fff">Vampi Studio 3D</strong><br>San Miguel de Tucumán, Argentina</div>
-  <div>WhatsApp: <a id="wa-foot" href="#" target="_blank" rel="noopener"></a><br>Instagram: <a href="https://www.instagram.com/vampistudio.3d/" target="_blank" rel="noopener">@vampistudio.3d</a></div>
-  <div><a id="adm" href="#cargar">Administrar</a></div>
+<footer><div class="wrap">
+  <div><b>Vampi Studio 3D</b><br>San Miguel de Tucumán, Argentina</div>
+  <div>© <span id="anio"></span> Vampi Studio 3D · <a id="adm" href="#">Administrar</a></div>
 </div></footer>
 
 <dialog id="dlg"></dialog>
 <dialog id="carro"></dialog>
-<button class="btn cartbtn" id="cartbtn" type="button" hidden>Mi pedido</button>
+<button class="btn flot" id="flot" type="button" hidden>Mi pedido</button>
 
 <script>
 {
 const CONFIG = {
   whatsapp: '5493816904771',
   whatsappTexto: '+54 9 381 690-4771',
-  aviso: 'Vista previa: algunos productos todavía no tienen foto.',
-  // Link de la planilla publicada como CSV (Archivo > Compartir > Publicar en la web).
-  // Si queda vacío, o no se puede leer, la web usa productos.json.
+  instagram: 'vampistudio.3d',
+  email: '',               // mail que se muestra en Contacto. Vacío = no se muestra.
+  ciudad: 'San Miguel de Tucumán',
+  // Producto que se ve grande en la portada (el nombre tal cual está en la planilla).
+  destacado: 'Set Japandi con pino',
+  nosotros: 'Set navideño',
+  // Descuentos por mayor: desde cuánto y qué porcentaje. Se pueden agregar más escalones.
+  mayor: [ { desde: 150000, desc: 10 }, { desde: 300000, desc: 15 } ],
   planilla: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRr2eCzkSSZhp-ZczUrPvB-52qCe_iSwIRaTHIzmtHSYLVJS3oMTqzi4L-7rMrHXKiaiNZxNUleNqYj/pub?gid=0&single=true&output=csv',
-  // Link del panel para administrar (aparece chiquito al pie de la página). Vacío = no se muestra.
-  admin: 'https://script.google.com/macros/s/AKfycbyRt3THUTYWgnZHQORq3b03N72f9DlKe7V2ZL_lc8MxYoP0I1f0DWVA6eTLl_rdnIv_/exec'
+  admin: 'https://script.google.com/macros/s/AKfycbyRt3THUTYWgnZHQORq3b03N72f9DlKe7V2ZL_lc8MxYoP0I1f0DWVA6eTLl_rdnIv_/exec',
+  fotosBase: 'fotos/'
 };
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const peso = n => '$' + Number(n).toLocaleString('es-AR');
+const peso = n => '$' + Math.round(Number(n)).toLocaleString('es-AR');
 const wa = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
-let P = [], cat = 'Todos';
+const escalas = CONFIG.mayor.slice().sort((a, b) => a.desde - b.desde);
+let P = [], tipo = 'Sets';
 
+const esSet = p => /^sets?$/i.test(String(p.categoria || '').trim());
+const placeholder = () => '<div class="none"><span><b>V</b>Foto próximamente</span></div>';
 const foto = (src, nombre) => `<img src="${esc(src)}" alt="${esc(nombre)}" loading="lazy" data-f="1">`;
 document.addEventListener('error', e => {
   const i = e.target;
   if (i.tagName !== 'IMG' || !i.dataset.f) return;
-  const d = document.createElement('div'); d.className = 'none';
-  const s = document.createElement('span'), b = document.createElement('b');
-  b.textContent = 'Foto pendiente'; s.append(b, i.getAttribute('src')); d.append(s); i.replaceWith(d);
+  const d = document.createElement('div'); d.innerHTML = placeholder(); i.replaceWith(d.firstChild);
 }, true);
-const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : `<div class="none"><span><b>Foto pendiente</b></span></div>`;
+const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : placeholder();
 const precio = p => p.precioTexto ? esc(p.precioTexto)
   : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
   : (p.precio ? peso(p.precio) : 'Consultar'));
-
-// Opciones que el cliente elige: las del producto, o sus colores si tiene más de uno
 const opciones = p => p.opciones && p.opciones.length ? p.opciones
   : ((p.colores || []).length > 1 ? [{ nombre: 'Color', valores: p.colores }] : []);
 
-// Pedido guardado en este celular o compu
+// ---- Descuento por mayor ----
+const escalaPara = t => escalas.filter(e => t >= e.desde).pop() || null;
+const proxima = t => escalas.find(e => t < e.desde) || null;
+function textosMayor() {
+  const m = escalas[0];
+  $('#bar').innerHTML = 'Compras por mayor desde ' + peso(m.desde) + ' con ' + m.desc + '% de descuento · <a href="#por-mayor">Ver condiciones</a>';
+  $('#dato-mayor').textContent = 'Desde ' + peso(m.desde) + ', hasta ' + escalas[escalas.length - 1].desc + '% off';
+  $('#mayor-txt').textContent = 'La compra por mayor arranca en ' + peso(m.desde) + '. Mientras más grande el pedido, más descuento: se aplica solo cuando armás tu pedido en el catálogo.';
+  $('#escalas').innerHTML = escalas.map((e, i) => {
+    const sig = escalas[i + 1];
+    return `<div class="escala"><div class="pc">${e.desc}%</div><b>Desde ${peso(e.desde)}</b><span>${sig ? 'Pedidos de ' + peso(e.desde) + ' a ' + peso(sig.desde - 1) : 'Pedidos de ' + peso(e.desde) + ' en adelante'}</span></div>`;
+  }).join('');
+}
+
+// ---- Pedido guardado en este celular o compu ----
 const KEY = 'vampi-pedido';
 let C = [];
 try { C = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(C)) C = []; } catch { C = []; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(C)); } catch {} badge(); }
-const total = () => C.reduce((t, i) => t + (i.precio || 0) * i.cant, 0);
+const subtotal = () => C.reduce((t, i) => t + (i.precio || 0) * i.cant, 0);
 const sinPrecio = () => C.some(i => !i.precio);
+const cuentas = () => { const s = subtotal(), e = escalaPara(s), d = e ? Math.round(s * e.desc / 100) : 0; return { s, e, d, t: s - d }; };
 function badge() {
-  const n = C.reduce((t, i) => t + i.cant, 0), b = $('#cartbtn');
-  b.hidden = !n;
-  b.textContent = 'Mi pedido (' + n + ')' + (total() ? ' · ' + peso(total()) : '');
+  const n = C.reduce((t, i) => t + i.cant, 0);
+  $('#cuenta').textContent = n;
+  const f = $('#flot'); f.hidden = !n; f.textContent = 'Mi pedido (' + n + ') · ' + peso(cuentas().t);
 }
 function agregar(it) {
   const k = [it.id, it.variante, it.detalle, it.texto].join('|');
@@ -256,7 +379,8 @@ function agregar(it) {
 function mensaje() {
   const nom = $('#c-nom') ? $('#c-nom').value.trim() : '';
   const ent = $('#c-ent') ? $('#c-ent').value.trim() : '';
-  const l = ['Hola! Quiero hacer este pedido en Vampi Studio 3D:', ''];
+  const k = cuentas();
+  const l = [k.e ? 'Hola! Quiero hacer este pedido POR MAYOR en Vampi Studio 3D:' : 'Hola! Quiero hacer este pedido en Vampi Studio 3D:', ''];
   C.forEach(i => {
     let t = '• ' + i.cant + ' × ' + i.nombre + (i.variante ? ' (' + i.variante + ')' : '');
     if (i.detalle) t += ' - ' + i.detalle;
@@ -264,41 +388,46 @@ function mensaje() {
     t += i.precio ? ' - ' + peso(i.precio * i.cant) : ' - precio a confirmar';
     l.push(t);
   });
-  l.push('', 'Total estimado: ' + peso(total()) + (sinPrecio() ? ' (más lo que haya que confirmar)' : ''));
+  l.push('', 'Subtotal: ' + peso(k.s));
+  if (k.e) l.push('Descuento por mayor ' + k.e.desc + '%: -' + peso(k.d));
+  l.push('Total estimado: ' + peso(k.t) + (sinPrecio() ? ' (más lo que haya que confirmar)' : ''));
   if (nom) l.push('Nombre: ' + nom);
   if (ent) l.push('Entrega: ' + ent);
   return l.join('\n');
 }
 function verPedido() {
-  const d = $('#carro');
+  const d = $('#carro'), k = cuentas(), sig = proxima(k.s);
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="ccl">×</button>
   <div class="cart">
     <h2>Mi pedido</h2>
     ${C.length ? `<div>${C.map((i, n) => `
       <div class="li">
         <div><strong>${esc(i.nombre)}${i.variante ? ' (' + esc(i.variante) + ')' : ''}</strong></div>
-        <div class="price" style="font-size:18px">${i.precio ? peso(i.precio * i.cant) : 'A confirmar'}</div>
+        <div style="font-weight:600">${i.precio ? peso(i.precio * i.cant) : 'A confirmar'}</div>
         ${i.detalle || i.texto ? `<div class="meta">${esc(i.detalle)}${i.detalle && i.texto ? ' · ' : ''}${i.texto ? esc(i.textoEtiqueta) + ': ' + esc(i.texto) : ''}</div>` : ''}
         <div class="row" style="grid-column:1/-1">
           <div class="qty"><button type="button" data-m="${n}" aria-label="Uno menos">−</button><span>${i.cant}</span><button type="button" data-p="${n}" aria-label="Uno más">+</button></div>
           <button class="rm" type="button" data-r="${n}">Quitar</button>
         </div>
       </div>`).join('')}</div>
-      <div class="tot"><span>Total estimado</span><span>${peso(total())}</span></div>
-      ${sinPrecio() ? '<p class="meta" style="margin:0">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
+      <div class="cuentas">
+        <div><span>Subtotal</span><span>${peso(k.s)}</span></div>
+        ${k.e ? `<div class="desc"><span>Descuento por mayor (${k.e.desc}%)</span><span>−${peso(k.d)}</span></div>` : ''}
+        <div class="tot"><span>Total estimado</span><span>${peso(k.t)}</span></div>
+      </div>
+      ${sig ? `<div class="aviso">Te faltan ${peso(sig.desde - k.s)} para el ${sig.desc}% de descuento por mayor.<div class="prog"><i style="width:${Math.min(100, Math.round(k.s / sig.desde * 100))}%"></i></div></div>`
+            : `<div class="aviso">Tenés el mayor descuento por mayor: ${k.e.desc}%.</div>`}
+      ${sinPrecio() ? '<p class="meta">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
       <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
       <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
       <a class="btn" id="c-send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-      <p class="meta" style="margin:0">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>`
+      <p class="meta">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>`
     : '<p class="empty" style="padding:0">Todavía no agregaste productos.</p>'}
   </div>`;
-  d.showModal();
+  if (!d.open) d.showModal();
   $('#ccl').onclick = () => d.close();
   const send = $('#c-send');
-  if (send) {
-    const upd = () => { send.href = wa(mensaje()); };
-    upd(); d.querySelectorAll('input').forEach(x => x.addEventListener('input', upd));
-  }
+  if (send) { const upd = () => { send.href = wa(mensaje()); }; upd(); d.querySelectorAll('input').forEach(x => x.addEventListener('input', upd)); }
   d.onclick = e => {
     const t = e.target;
     if (t.dataset.p) { C[+t.dataset.p].cant++; save(); verPedido(); }
@@ -307,27 +436,27 @@ function verPedido() {
   };
 }
 
+// ---- Catálogo ----
 function render() {
   const q = $('#q').value.trim().toLowerCase();
-  const list = P.filter(p => (cat === 'Todos' || p.categoria === cat) &&
-    (!q || [p.nombre, p.categoria, p.descripcion, (p.colores||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+  const sets = P.filter(esSet), ind = P.filter(p => !esSet(p));
+  $('#n-sets').textContent = sets.length; $('#n-ind').textContent = ind.length;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
+  $('#expl').textContent = tipo === 'Sets'
+    ? 'Combinaciones listas para la mesa: bandeja, piezas y detalles que van juntos.'
+    : 'Cada pieza por separado, para armar tu propio set o sumar a lo que ya tenés.';
+  const base = q ? P : (tipo === 'Sets' ? sets : ind);
+  const list = base.filter(p => !q || [p.nombre, p.descripcion, p.incluye].join(' ').toLowerCase().includes(q));
   $('#grid').innerHTML = list.length ? list.map(p => `
-    <button class="card${p.disponible === false ? ' off' : ''}" data-id="${esc(p.id)}" type="button">
+    <button class="card" data-id="${esc(p.id)}" type="button">
       <div class="ph">${fotoTile(p)}${p.fotos && p.fotos.length > 1 ? `<span class="n">${p.fotos.length} fotos</span>` : ''}</div>
-      <div class="bd">
+      <div>
         <h3>${esc(p.nombre)}</h3>
-        <div class="price">${precio(p)}</div>
-        <div class="meta">${esc(p.medidas)}</div>
-        ${p.disponible === false ? '<div class="meta">Sin stock por ahora</div>' : ''}
-        <div class="dots">${(p.colores||[]).map(c => `<span class="dot">${esc(c)}</span>`).join('')}</div>
+        ${esSet(p) && p.incluye ? `<div class="inc">${esc(p.incluye)}</div>` : (p.medidas ? `<div class="inc">${esc(p.medidas)}</div>` : '')}
       </div>
+      <div class="pr">${precio(p)}</div>
+      ${p.disponible === false ? '<div class="sin">Sin stock por ahora</div>' : ''}
     </button>`).join('') : '<p class="empty">No encontramos productos con esa búsqueda.</p>';
-}
-
-function cats() {
-  const all = ['Todos', ...new Set(P.map(p => p.categoria).filter(Boolean))];
-  $('#cats').innerHTML = all.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  $('#catlist').innerHTML = all.slice(1).map(c => `<option value="${esc(c)}">`).join('');
 }
 
 function open(id) {
@@ -336,19 +465,19 @@ function open(id) {
   const d = $('#dlg');
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="cl">×</button>
   <div class="dg">
-    <div><div class="gal" id="gal">${fotos.map(f => `<div>${f ? foto(f, p.nombre) : '<div class="none"><span><b>Foto pendiente</b></span></div>'}</div>`).join('')}</div>
+    <div><div class="gal" id="gal">${fotos.map(f => `<div>${f ? foto(f, p.nombre) : placeholder()}</div>`).join('')}</div>
       ${fotos.length > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
     <div class="info">
-      <div class="meta">${esc(p.categoria)}</div>
+      <p class="eyebrow" style="margin:0">${esSet(p) ? 'Set' : 'Pieza individual'}</p>
       <h2>${esc(p.nombre)}</h2>
-      <div class="price">${precio(p)}</div>
-      ${p.descripcion ? `<p style="margin:0">${esc(p.descripcion)}</p>` : ''}
+      <div class="pr">${precio(p)}</div>
+      ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
       <dl>
         ${p.medidas ? `<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>` : ''}
         ${p.colores && p.colores.length ? `<dt>Colores</dt><dd>${p.colores.map(esc).join(', ')}</dd>` : ''}
         ${p.incluye ? `<dt>Incluye</dt><dd>${esc(p.incluye)}</dd>` : ''}
       </dl>
-      ${p.disponible === false ? '<p class="meta" style="margin:0">Sin stock por ahora. Consultanos si lo querés por encargo.</p>' : `
+      ${p.disponible === false ? '<p class="meta">Sin stock por ahora. Consultanos si lo querés por encargo.</p>' : `
       <div class="opts">
         ${p.variantes && p.variantes.length ? `<label>Tamaño<select id="o-var">${p.variantes.map((v, n) => `<option value="${n}">${esc(v.nombre)} · ${peso(v.precio)}</option>`).join('')}</select></label>` : ''}
         ${opciones(p).map((o, n) => `<label>${esc(o.nombre)}<select data-o="${n}">${o.valores.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}
@@ -358,8 +487,8 @@ function open(id) {
         <div class="qty"><button type="button" id="q-m" aria-label="Uno menos">−</button><span id="q-n">1</span><button type="button" id="q-p" aria-label="Uno más">+</button></div>
         <button class="btn" type="button" id="add">Agregar al pedido</button>
       </div>
-      <p class="ok" id="added" aria-live="polite" style="margin:0"></p>`}
-      <a class="btn alt" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en el catálogo de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <p class="ok" id="added" aria-live="polite"></p>`}
+      <a class="btn alt" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en la página de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
   </div>`;
   d.showModal();
@@ -379,51 +508,55 @@ function open(id) {
     const det = opciones(p).map((o, k) => (opciones(p).length > 1 || o.nombre !== 'Color' ? o.nombre + ': ' : '') + d.querySelector('[data-o="' + k + '"]').value).join(', ');
     agregar({ id: p.id, nombre: p.nombre, variante: v ? v.nombre : '', precio: v ? v.precio : (p.precioTexto ? 0 : (p.precio || 0)),
       detalle: det, texto: txt ? txt.value.trim() : '', textoEtiqueta: p.personalizar || '', cant: n });
-    $('#added').textContent = 'Agregado. Lo ves en “Mi pedido”, abajo a la derecha.';
+    $('#added').textContent = 'Agregado a tu pedido.';
     n = 1; show(); if (txt) txt.value = '';
   };
 }
 
-function hero() {
-  const p = P.find(x => x.fotos && x.fotos.length) || P[0]; if (!p) return;
-  $('#hero-ph').innerHTML = fotoTile(p);
-  $('#hero-cap').textContent = p.nombre + ' · ' + (p.precioTexto || (p.precio ? peso(p.precio) : ''));
-  $('#hero-ph').onclick = () => open(p.id);
-  $('#hero-ph').style.cursor = 'pointer';
+function fotosFijas() {
+  const busca = n => P.find(x => x.nombre === n && x.fotos && x.fotos.length);
+  const h = busca(CONFIG.destacado) || P.find(x => esSet(x) && x.fotos && x.fotos.length) || P.find(x => x.fotos && x.fotos.length);
+  if (h) {
+    $('#hero-ph').innerHTML = foto(h.fotos[0], h.nombre);
+    const c = $('#hero-cap'); c.hidden = false;
+    c.innerHTML = `<b>${esc(h.nombre)}</b>${precio(h)}`;
+    c.onclick = () => open(h.id);
+  }
+  const n = busca(CONFIG.nosotros) || P.filter(x => x.fotos && x.fotos.length)[1];
+  if (n) $('#nos-ph').innerHTML = foto(n.fotos[0], n.nombre);
 }
 
-function build() {
-  const v = id => $('#f-' + id).value.trim();
-  const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
-  const nombre = v('nombre');
-  const o = {
-    id: nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-    nombre, categoria: v('cat'), precio: Number(v('precio').replace(/\D/g, '')) || 0,
-    medidas: v('med'), colores: list(v('col')), descripcion: v('desc'), incluye: v('inc'),
-    fotos: list(v('fot')).map(f => f.startsWith('fotos/') ? f : 'fotos/' + f), disponible: true
-  };
-  $('#out').textContent = JSON.stringify(o, null, 2);
+function contactos() {
+  const items = [
+    { t: 'WhatsApp', v: CONFIG.whatsappTexto, s: 'Pedidos y consultas', h: wa('Hola! Quería consultar por una impresión 3D.') },
+    { t: 'Instagram', v: '@' + CONFIG.instagram, s: 'Novedades y trabajos', h: 'https://www.instagram.com/' + CONFIG.instagram + '/' },
+    CONFIG.email ? { t: 'Mail', v: CONFIG.email, s: 'Presupuestos y ventas por mayor', h: 'mailto:' + CONFIG.email } : null,
+    { t: 'Taller', v: CONFIG.ciudad, s: 'Retiro a coordinar · envíos a cargo del comprador' }
+  ].filter(Boolean);
+  $('#contactos').innerHTML = items.map(i => i.h
+    ? `<a class="contacto" href="${esc(i.h)}" target="_blank" rel="noopener"><small>${esc(i.t)}</small><b>${esc(i.v)}</b><span>${esc(i.s)}</span></a>`
+    : `<div class="contacto"><small>${esc(i.t)}</small><b>${esc(i.v)}</b><span>${esc(i.s)}</span></div>`).join('');
 }
 
-function route() { document.body.classList.toggle('ed', location.hash === '#cargar'); if (location.hash === '#cargar') build(); }
-
-$('#wa-hero').href = wa('Hola! Vi el catálogo de Vampi Studio 3D y quería consultar.');
-$('#wa-foot').href = wa('Hola! Quería consultar por una impresión 3D.');
-$('#wa-foot').textContent = CONFIG.whatsappTexto;
-if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; }
+// ---- Arranque ----
+textosMayor(); contactos();
+$('#anio').textContent = new Date().getFullYear();
+$('#wa-mayor').href = wa('Hola! Quería consultar por una compra por mayor en Vampi Studio 3D.');
+if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; } else $('#adm').remove();
 $('#q').addEventListener('input', render);
-$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; cats(); render(); } });
-$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
-$('#f').addEventListener('input', build);
-$('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#out').textContent); $('#copied').textContent = 'Copiado'; }
-  catch { $('#copied').textContent = 'No se pudo copiar: seleccioná el texto y copialo a mano.'; }
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tipo = b.dataset.t; $('#q').value = ''; render(); } });
+$('#links').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.dataset.ver) { tipo = a.dataset.ver; $('#q').value = ''; render(); }
+  $('#nav').classList.remove('abierto'); $('#menu').setAttribute('aria-expanded', 'false');
 });
-window.addEventListener('hashchange', route);
+$('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('abierto'); $('#menu').setAttribute('aria-expanded', o); });
+$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
 $('#cartbtn').addEventListener('click', verPedido);
+$('#flot').addEventListener('click', verPedido);
 badge();
 
-// ---- Catálogo desde la planilla de Google ----
+// ---- Lectura de la planilla de Google ----
 function csv(t) {
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < t.length; i++) {
@@ -447,7 +580,7 @@ function fotoUrl(v) {
     const m = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/) || v.match(/[?&]id=([\w-]+)/);
     return m && /google\.com/.test(v) ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : v;
   }
-  return v.startsWith('fotos/') ? v : 'fotos/' + v;
+  return CONFIG.fotosBase + v.replace(/^fotos\//, '');
 }
 function desdePlanilla(t) {
   const rows = csv(t).filter(r => r.some(c => c.trim()));
@@ -469,7 +602,7 @@ function desdePlanilla(t) {
     }).filter(o => o.valores.length);
     const precioTxt = col(r, 'precio');
     const p = {
-      id, nombre, categoria: col(r, 'catalogo', 'categoria') || 'Otros',
+      id, nombre, categoria: col(r, 'catalogo', 'categoria', 'tipo'),
       precio: num(precioTxt), medidas: col(r, 'medidas'), descripcion: col(r, 'descripcion'),
       incluye: col(r, 'incluye'), fotos: lista(col(r, 'fotos')).map(fotoUrl),
       disponible: !no(col(r, 'hay stock', 'stock'))
@@ -489,11 +622,11 @@ const leer = () => !CONFIG.planilla ? leerJson()
       .catch(() => leerJson());
 
 leer().then(d => {
-  P = d;
-  $('#aviso').textContent = CONFIG.aviso; $('#aviso').hidden = !CONFIG.aviso;
-  cats(); render(); hero(); route();
+  // Primero los que tienen foto
+  P = d.map((p, i) => ({ p, i })).sort((a, b) => (!(b.p.fotos||[]).length - !(a.p.fotos||[]).length) || a.i - b.i).map(x => x.p);
+  render(); fotosFijas();
 }).catch(() => {
-  $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Si abriste el archivo directo desde la compu, probalo subido a internet o con un servidor local.</p>';
+  $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Probá de nuevo en un rato.</p>';
 });
 }
 </script>
