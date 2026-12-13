@@ -100,7 +100,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .ph .n{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);font-size:12px;padding:3px 9px;border-radius:999px;font-weight:500}
 .card h3{font-size:19px}
 .card .inc{font-size:13px;color:var(--mut);line-height:1.45}
-.card .pr{font-weight:600;font-size:16px}
+.card .pr{font-weight:600;font-size:16px;margin-top:auto}
 .card .sin{font-size:13px;color:var(--tab)}
 .empty{color:var(--mut);padding:30px 0}
 
@@ -623,7 +623,7 @@ const leer = () => !CONFIG.planilla ? leerJson()
 
 leer().then(d => {
   // Primero los que tienen foto
-  P = d.map((p, i) => ({ p, i })).sort((a, b) => (!(b.p.fotos||[]).length - !(a.p.fotos||[]).length) || a.i - b.i).map(x => x.p);
+  P = d.map((p, i) => ({ p, i })).sort((a, b) => (!(a.p.fotos||[]).length - !(b.p.fotos||[]).length) || a.i - b.i).map(x => x.p);
   render(); fotosFijas();
 }).catch(() => {
   $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Probá de nuevo en un rato.</p>';
