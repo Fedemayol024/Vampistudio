@@ -454,7 +454,7 @@ const CONFIG = {
   whatsapp2: '5493814909949',
   whatsapp2Texto: '+54 9 381 490-9949',
   instagram: 'vampistudio.3d',
-  email: '',               // mail que se muestra en Contacto. Vacío = no se muestra.
+  email: 'vampistudio3d@gmail.com', // mail para consultas y presupuestos por mayor. Vacío = no se muestra.
   ciudad: 'San Miguel de Tucumán',
   // Producto que se ve grande en la portada (el nombre tal cual está en la planilla).
   destacado: 'Set Japandi con pino',
@@ -643,6 +643,7 @@ function verPedido() {
       ${sig && tope(sig.desc) > (k.x ? k.x.pc : 0) ? `<div class="aviso">Te faltan ${peso(sig.desde - k.s)} para el ${tope(sig.desc)}% de descuento por mayor.<div class="prog"><i style="width:${Math.min(100, Math.round(k.s / sig.desde * 100))}%"></i></div></div>`
             : (!sig && k.e ? `<div class="aviso">Tenés el mayor descuento por mayor: ${tope(k.e.desc)}%.</div>` : '')}
       ${promoActiva() && k.e ? '<p class="meta">La promo y el descuento por mayor no se suman: se aplica el más grande.</p>' : ''}
+      ${k.e && CONFIG.email ? `<p class="meta">Para presupuestos por mayor también podés escribirnos a <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.</p>` : ''}
       ${sinPrecio() ? '<p class="meta">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
       <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
       <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
@@ -896,6 +897,13 @@ addEventListener('scroll', () => $('#nav').classList.toggle('sombra', scrollY > 
 textosMayor(); contactos(); revelar();
 $('#anio').textContent = new Date().getFullYear();
 $('#wa-mayor').href = wa('Hola! Quería consultar por una compra por mayor en Vampi Studio 3D.');
+if (CONFIG.email) {
+  const m = document.createElement('a'); m.className = 'btn alt';
+  m.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Presupuesto por mayor - Vampi Studio 3D')
+    + '&body=' + encodeURIComponent('Hola! Quería pedir un presupuesto por mayor.\n\nProductos y cantidades:\n\nPara cuándo lo necesito:\n\nNombre o local:\n');
+  m.textContent = 'Pedir presupuesto por mail';
+  $('#wa-mayor').after(m);
+}
 if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; } else $('#adm').remove();
 document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tipo = b.dataset.t; render(); } });
 $('#links').addEventListener('click', e => {
