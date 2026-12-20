@@ -21,7 +21,7 @@
 --bg:#f7f5f1;--paper:#ffffff;--ink:#1c1e1b;--mut:#67665f;--line:#e3dfd6;
 --pine:#22372b;--pine-2:#e8ede8;--tab:#8f5527;--sand:#efe9df}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
+html{scroll-padding-top:140px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
 p{margin:0}
@@ -240,6 +240,86 @@ nav.sombra{box-shadow:0 8px 22px -16px rgba(28,30,27,.45)}
 .anim dialog[open]::backdrop{animation:aparecer .3s ease}
 .anim dialog.saliendo{animation:salir .2s ease forwards}
 .anim dialog.saliendo::backdrop{animation:aparecer .2s ease reverse forwards}
+/* Buscador con sugerencias */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav .buscar{background:var(--pine)}
+nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
+.bus{position:relative;display:flex;background:#fff;border-radius:999px;max-width:760px;margin:0 auto}
+.bus:focus-within{box-shadow:0 0 0 3px rgba(201,162,63,.55)}
+.bus select{border:0;background:transparent;padding:0 6px 0 18px;font-size:14px;font-weight:600;border-right:1px solid var(--line);border-radius:999px 0 0 999px;min-height:46px;max-width:42%;cursor:pointer}
+.bus input{flex:1;min-width:0;border:0;background:transparent;padding:0 14px;font-size:16px;min-height:46px;outline:none}
+.bus button[type=submit]{border:0;background:var(--tab);color:#fff;width:56px;border-radius:0 999px 999px 0;display:grid;place-items:center;flex:none}
+.bus button[type=submit]:hover{background:#7a4720}
+.bus svg{width:20px;height:20px}
+@media(max-width:600px){.bus select{display:none}}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 44px -18px rgba(0,0,0,.4);max-height:min(70vh,560px);overflow:auto;z-index:30;text-align:left}
+.sug[hidden]{display:none}
+.anim .sug:not([hidden]){animation:bajar .2s ease both}
+.sug .grp{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sug .grp button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:600}
+.sug .grp button:hover{border-color:var(--ink)}
+.sug .grp small{color:var(--mut);font-weight:500;margin-left:6px}
+.sug .it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.sug .it[aria-selected=true],.sug .it:hover{background:var(--pine-2)}
+.th{position:relative;overflow:hidden;background:var(--sand);border-radius:4px}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .v{position:absolute;inset:0;display:grid;place-items:center;font:500 18px Fraunces,Georgia,serif;color:#c7bfb0}
+.sug .th{grid-row:span 2;width:52px;height:52px}
+.sug .nm{font-weight:600;font-size:15px;line-height:1.3}
+.sug .pr{font-weight:600;font-size:14px;white-space:nowrap}
+.sug .ds{grid-column:2/4;font-size:13px;color:var(--mut);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug mark{background:#f4e3c7;color:inherit;border-radius:2px}
+.sug .todos{display:block;width:100%;min-height:46px;padding:0 14px;border:0;background:none;font-weight:600;color:var(--pine);text-align:left}
+.sug .todos:hover{background:var(--pine-2)}
+.sug .nada{padding:16px 14px;color:var(--mut);font-size:14px}
+.ptot{font-weight:500}
+@media(max-width:600px){.ptot{display:none}}
+
+/* Herramientas del catálogo */
+.seg{max-width:100%;overflow-x:auto}
+@media(max-width:560px){.seg button{padding:0 12px;font-size:14px}}
+.orden{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.orden select{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 14px;font-size:15px;color:var(--ink)}
+.herr{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:-8px 0 24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
+.chip small{color:var(--mut);margin-left:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:#c9c9c2}
+.busca-act{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:var(--pine-2);color:var(--pine);border-radius:6px;padding:8px 14px;margin-bottom:22px;font-size:15px}
+.busca-act[hidden]{display:none}
+.busca-act button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:600;min-height:36px;padding:0}
+
+/* Tarjeta con botones */
+.card-ab{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px;flex:1}
+.acc{display:flex;gap:8px;align-items:center}
+.acc .btn{flex:1;min-height:44px;padding:0 16px;font-size:14px}
+.acc .btn.hecho{background:var(--tab);border-color:var(--tab);color:#fff}
+.wa-i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;flex:none;color:var(--pine)}
+.wa-i:hover{border-color:var(--pine)}
+.wa-i svg{width:20px;height:20px}
+
+/* Aviso al agregar */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:calc(100% - 24px)}
+.toast[hidden]{display:none}
+.toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast button{border:0;background:#fff;color:var(--ink);border-radius:999px;min-height:38px;padding:0 16px;font-weight:600;white-space:nowrap}
+@keyframes tsube{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translateX(-50%)}}
+.anim .toast:not([hidden]){animation:tsube .3s ease both}
+@media(max-width:900px){.toast{bottom:80px}}
+
+/* Pedido como panel lateral */
+#carro{margin:0 0 0 auto;width:min(460px,100%);height:100%;max-height:100%;border-radius:0}
+#carro .cart{min-height:100%;padding-top:26px}
+#carro .cart h2 small{font:500 15px Inter,system-ui,sans-serif;color:var(--mut);margin-left:6px}
+.li{grid-template-columns:56px minmax(0,1fr) auto}
+.li .th{grid-row:1/span 3;align-self:start;width:56px;height:56px}
+.li .meta,.li .ctl{grid-column:2/-1}
+.seguir{align-self:flex-start}
+@keyframes lado{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ladoSale{to{transform:translateX(100%)}}
+.anim dialog#carro[open]{animation:lado .35s cubic-bezier(.2,.7,.2,1)}
+.anim dialog#carro.saliendo{animation:ladoSale .22s ease forwards}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
@@ -255,9 +335,18 @@ nav.sombra{box-shadow:0 8px 22px -16px rgba(28,30,27,.45)}
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
   </div>
-  <button class="pedido" id="cartbtn" type="button">Mi pedido <i id="cuenta">0</i></button>
+  <button class="pedido" id="cartbtn" type="button">Mi pedido <i id="cuenta">0</i><span class="ptot" id="ptot"></span></button>
   <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-</div></nav>
+</div>
+<div class="buscar"><div class="wrap">
+  <form class="bus" id="bform" role="search" autocomplete="off">
+    <label class="vh" for="bq">Buscar en el catálogo</label>
+    <select id="bscope" aria-label="Dónde buscar"><option value="Todo">Todo el catálogo</option><option value="Sets">Sets</option><option value="Individuales">Piezas individuales</option></select>
+    <input id="bq" type="search" placeholder="Buscá sets, piezas o colores" role="combobox" aria-controls="sug" aria-autocomplete="list" aria-expanded="false">
+    <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="sug" id="sug" hidden></div>
+  </form>
+</div></div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
@@ -289,15 +378,18 @@ nav.sombra{box-shadow:0 8px 22px -16px rgba(28,30,27,.45)}
       <p class="eyebrow">Catálogo</p>
       <h2 class="h2">Elegí cómo comprar</h2>
     </div>
-    <input id="q" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto">
+    <label class="orden">Ordenar<select id="orden"><option value="dest">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="az">Nombre (A a Z)</option></select></label>
   </div>
   <div class="cab" style="margin-bottom:18px">
     <div class="seg" role="group" aria-label="Tipo de producto">
+      <button type="button" data-t="Todo" aria-pressed="false">Todo <small id="n-todo"></small></button>
       <button type="button" data-t="Sets" aria-pressed="true">Sets <small id="n-sets"></small></button>
       <button type="button" data-t="Individuales" aria-pressed="false">Piezas individuales <small id="n-ind"></small></button>
     </div>
   </div>
   <p class="expl" id="expl"></p>
+  <div class="herr"><div class="chips" id="chips"></div><span class="meta" id="cuantos" aria-live="polite"></span></div>
+  <div class="busca-act" id="busact" hidden></div>
   <div class="grid" id="grid"><p class="empty">Cargando productos…</p></div>
 </div></section>
 
@@ -351,6 +443,7 @@ nav.sombra{box-shadow:0 8px 22px -16px rgba(28,30,27,.45)}
 <dialog id="dlg"></dialog>
 <dialog id="carro"></dialog>
 <button class="btn flot" id="flot" type="button" hidden>Mi pedido</button>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Ver pedido</button></div>
 
 <script>
 {
@@ -383,7 +476,36 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const peso = n => '$' + Math.round(Number(n)).toLocaleString('es-AR');
 const wa = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
 const escalas = CONFIG.mayor.slice().sort((a, b) => a.desde - b.desde);
-let P = [], tipo = 'Sets';
+let P = [], tipo = 'Sets', busq = '', orden = 'dest';
+const F = new Set();
+// ---- Búsqueda ----
+const fold = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const tokens = q => fold(q).split(/[^a-z0-9]+/).filter(Boolean);
+const pajar = p => p._paj || (p._paj = fold([p.nombre, p.descripcion, p.incluye, p.medidas, esSet(p) ? 'set sets' : 'pieza piezas individual',
+  opciones(p).map(o => o.nombre + ' ' + o.valores.join(' ')).join(' ')].join(' ')));
+const tieneTok = (h, t) => h.includes(t) || (t.length > 4 && t.endsWith('es') && h.includes(t.slice(0, -2))) || (t.length > 3 && t.endsWith('s') && h.includes(t.slice(0, -1)));
+const coincide = (p, toks) => toks.every(t => tieneTok(pajar(p), t));
+const puntaje = (p, toks) => { const n = fold(p.nombre); return toks.reduce((s, t) => s + (n.startsWith(t) ? 3 : (' ' + n).includes(' ' + t) ? 2 : n.includes(t) ? 1 : 0), 0); };
+const buscarEn = q => { const toks = tokens(q); if (!toks.length) return [];
+  return P.filter(p => coincide(p, toks)).map((p, i) => ({ p, s: puntaje(p, toks), i })).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.p); };
+function resaltar(txt, toks) {
+  const ch = [...String(txt || '')];
+  if (!toks.length) return esc(ch.join(''));
+  const f = ch.map(c => { const x = fold(c); return x.length === 1 ? x : '\u0000'; }).join(''), m = ch.map(() => false);
+  toks.forEach(t => { let i = f.indexOf(t); while (i >= 0) { for (let k = i; k < i + t.length; k++) m[k] = true; i = f.indexOf(t, i + t.length); } });
+  let out = '', on = false;
+  ch.forEach((c, i) => { if (m[i] !== on) { out += on ? '</mark>' : '<mark>'; on = m[i]; } out += esc(c); });
+  return out + (on ? '</mark>' : '');
+}
+const precioMin = p => { const v = p.variantes && p.variantes.length ? Math.min(...p.variantes.map(x => x.precio || Infinity)) : (p.precio || Infinity); return isFinite(v) ? v : null; };
+// Se puede agregar directo desde la tarjeta cuando no hay nada para elegir.
+const simple = p => p.disponible !== false && !opciones(p).length && !(p.variantes && p.variantes.length) && !p.personalizar && !p.precioTexto && p.precio > 0;
+const FILTROS = {
+  barato: { t: 'Hasta $10.000', f: p => precioMin(p) !== null && precioMin(p) <= 10000 },
+  colores: { t: 'Elegís los colores', f: p => opciones(p).length > 0 },
+  perso: { t: 'Personalizables', f: p => !!p.personalizar }
+};
+const ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>';
 
 const esSet = p => /^sets?$/i.test(String(p.categoria || '').trim());
 const placeholder = () => '<div class="none"><span><b>V</b>Foto próximamente</span></div>';
@@ -401,6 +523,8 @@ const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : (
 const precio = p => p.precioTexto ? esc(p.precioTexto)
   : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
   : (p.precio ? peso(p.precio) : 'Consultar'));
+const precioCorto = p => p.precioTexto ? esc(p.precioTexto) : (p.variantes && p.variantes.length ? (precioMin(p) !== null ? 'desde ' + peso(precioMin(p)) : 'Consultar') : (p.precio ? peso(p.precio) : 'Consultar'));
+const miniFoto = p => p && p.fotos && p.fotos.length ? `<img src="${esc(p.fotos[0])}" alt="" loading="lazy">` : '<span class="v">V</span>';
 // ---- Colores: puntito al lado de cada opción ----
 // Los colores de esta lista salen solos. Para uno nuevo, en el panel se escribe el nombre y su código, ej. "Verde marino #2a8f7c".
 const PALETA = {
@@ -466,6 +590,7 @@ function badge() {
   const n = C.reduce((t, i) => t + i.cant, 0);
   $('#cuenta').textContent = n;
   const f = $('#flot'); f.hidden = !n; f.textContent = 'Mi pedido (' + n + ') · ' + peso(cuentas().t);
+  $('#ptot').textContent = n ? ' · ' + peso(cuentas().t) : '';
   if (cuentaAntes !== null && n > cuentaAntes) { pop($('#cuenta')); if (!f.hidden) pop(f); }
   cuentaAntes = n;
 }
@@ -495,18 +620,19 @@ function mensaje() {
   return l.join('\n');
 }
 function verPedido() {
-  const d = $('#carro'), k = cuentas(), sig = proxima(k.s);
+  const d = $('#carro'), k = cuentas(), sig = proxima(k.s), n = C.reduce((t, i) => t + i.cant, 0);
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="ccl">×</button>
   <div class="cart">
-    <h2>Mi pedido</h2>
-    ${C.length ? `<div>${C.map((i, n) => `
+    <h2>Mi pedido${n ? `<small>${n} ${n === 1 ? 'producto' : 'productos'}</small>` : ''}</h2>
+    ${C.length ? `<div>${C.map((i, x) => `
       <div class="li">
+        <div class="th">${miniFoto(P.find(p => p.id === i.id))}</div>
         <div><strong>${esc(i.nombre)}${i.variante ? ' (' + esc(i.variante) + ')' : ''}</strong></div>
         <div style="font-weight:600">${i.precio ? peso(i.precio * i.cant) : 'A confirmar'}</div>
         ${i.detalle || i.texto ? `<div class="meta">${esc(i.detalle)}${i.detalle && i.texto ? ' · ' : ''}${i.texto ? esc(i.textoEtiqueta) + ': ' + esc(i.texto) : ''}</div>` : ''}
-        <div class="row" style="grid-column:1/-1">
-          <div class="qty"><button type="button" data-m="${n}" aria-label="Uno menos">−</button><span>${i.cant}</span><button type="button" data-p="${n}" aria-label="Uno más">+</button></div>
-          <button class="rm" type="button" data-r="${n}">Quitar</button>
+        <div class="row ctl">
+          <div class="qty"><button type="button" data-m="${x}" aria-label="Uno menos">−</button><span>${i.cant}</span><button type="button" data-p="${x}" aria-label="Uno más">+</button></div>
+          <button class="rm" type="button" data-r="${x}">Quitar</button>
         </div>
       </div>`).join('')}</div>
       <div class="cuentas">
@@ -521,8 +647,9 @@ function verPedido() {
       <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
       <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
       <a class="btn" id="c-send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-      <p class="meta">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>`
-    : '<p class="empty" style="padding:0">Todavía no agregaste productos.</p>'}
+      <p class="meta">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>
+      <button class="rm seguir" type="button" data-seguir="1">Seguir mirando el catálogo</button>`
+    : '<p class="empty" style="padding:0">Todavía no agregaste productos.</p><button class="btn alt seguir" type="button" data-seguir="1">Ver el catálogo</button>'}
   </div>`;
   if (!d.open) d.showModal();
   $('#ccl').onclick = () => cerrar(d);
@@ -530,6 +657,8 @@ function verPedido() {
   if (send) { const upd = () => { send.href = wa(mensaje()); }; upd(); d.querySelectorAll('input').forEach(x => x.addEventListener('input', upd)); }
   d.onclick = e => {
     const t = e.target;
+    if (t === d) { cerrar(d); return; }
+    if (t.dataset.seguir) { cerrar(d); if (!C.length) setTimeout(() => $('#catalogo').scrollIntoView(), 200); return; }
     if (t.dataset.p) { C[+t.dataset.p].cant++; save(); verPedido(); }
     else if (t.dataset.m) { const i = C[+t.dataset.m]; if (i.cant > 1) i.cant--; else C.splice(+t.dataset.m, 1); save(); verPedido(); }
     else if (t.dataset.r) { C.splice(+t.dataset.r, 1); save(); verPedido(); }
@@ -537,27 +666,53 @@ function verPedido() {
 }
 
 // ---- Catálogo ----
-function render() {
-  const q = $('#q').value.trim().toLowerCase();
-  const sets = P.filter(esSet), ind = P.filter(p => !esSet(p));
-  $('#n-sets').textContent = sets.length; $('#n-ind').textContent = ind.length;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
-  $('#expl').textContent = tipo === 'Sets'
-    ? 'Combinaciones listas para la mesa: bandeja, piezas y detalles que van juntos.'
-    : 'Cada pieza por separado, para armar tu propio set o sumar a lo que ya tenés.';
-  const base = q ? P : (tipo === 'Sets' ? sets : ind);
-  const list = base.filter(p => !q || [p.nombre, p.descripcion, p.incluye].join(' ').toLowerCase().includes(q));
-  $('#grid').innerHTML = list.length ? list.map(p => `
-    <button class="card" data-id="${esc(p.id)}" type="button">
-      <div class="ph">${fotoTile(p)}${p.fotos && p.fotos.length > 1 ? `<span class="n">${p.fotos.length} fotos</span>` : ''}</div>
-      <div>
-        <h3>${esc(p.nombre)}</h3>
-        ${esSet(p) && p.incluye ? `<div class="inc">${esc(p.incluye)}</div>` : (p.medidas ? `<div class="inc">${esc(p.medidas)}</div>` : '')}
+const tarjeta = p => {
+  const elige = opciones(p).length && opciones(p).every(o => /color/i.test(o.nombre)) ? 'Elegir colores' : 'Elegir opciones';
+  return `
+    <article class="card">
+      <button class="card-ab" data-id="${esc(p.id)}" type="button">
+        <div class="ph">${fotoTile(p)}${p.fotos && p.fotos.length > 1 ? `<span class="n">${p.fotos.length} fotos</span>` : ''}</div>
+        <div>
+          <h3>${esc(p.nombre)}</h3>
+          ${esSet(p) && p.incluye ? `<div class="inc">${esc(p.incluye)}</div>` : (p.medidas ? `<div class="inc">${esc(p.medidas)}</div>` : '')}
+        </div>
+        <div class="pr">${precio(p)}</div>
+        ${p.disponible === false ? '<div class="sin">Sin stock por ahora</div>' : ''}
+      </button>
+      <div class="acc">
+        ${p.disponible === false ? `<button class="btn alt" type="button" data-id="${esc(p.id)}">Ver detalle</button>`
+          : simple(p) ? `<button class="btn" type="button" data-add="${esc(p.id)}">Agregar</button>`
+          : `<button class="btn alt" type="button" data-id="${esc(p.id)}">${elige}</button>`}
+        <a class="wa-i" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en la página de Vampi Studio 3D.'))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${ICON_WA}</a>
       </div>
-      <div class="pr">${precio(p)}</div>
-      ${p.disponible === false ? '<div class="sin">Sin stock por ahora</div>' : ''}
-    </button>`).join('') : '<p class="empty">No encontramos productos con esa búsqueda.</p>';
-  revelar($('#grid'), !!q); marcarFotos($('#grid'));
+    </article>`;
+};
+function render() {
+  const toks = tokens(busq);
+  const sets = P.filter(esSet), ind = P.filter(p => !esSet(p));
+  $('#n-todo').textContent = P.length; $('#n-sets').textContent = sets.length; $('#n-ind').textContent = ind.length;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
+  $('#bscope').value = tipo;
+  $('#expl').textContent = tipo === 'Sets' ? 'Combinaciones listas para la mesa: bandeja, piezas y detalles que van juntos.'
+    : tipo === 'Individuales' ? 'Cada pieza por separado, para armar tu propio set o sumar a lo que ya tenés.'
+    : 'Todo lo que imprimimos: sets armados y piezas sueltas.';
+  const base = tipo === 'Sets' ? sets : tipo === 'Individuales' ? ind : P;
+  let list = toks.length ? base.filter(p => coincide(p, toks)) : base.slice();
+  $('#chips').innerHTML = Object.entries(FILTROS).map(([k, f]) => { const n = list.filter(f.f).length;
+    return n || F.has(k) ? `<button type="button" class="chip" data-f="${k}" aria-pressed="${F.has(k)}">${f.t}<small>${n}</small></button>` : ''; }).join('');
+  F.forEach(k => { list = list.filter(FILTROS[k].f); });
+  const pm = p => precioMin(p);
+  if (orden === 'menor') list.sort((a, b) => (pm(a) ?? Infinity) - (pm(b) ?? Infinity));
+  else if (orden === 'mayor') list.sort((a, b) => (pm(b) ?? -1) - (pm(a) ?? -1));
+  else if (orden === 'az') list.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  else if (toks.length) list = list.map((p, i) => ({ p, s: puntaje(p, toks), i })).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.p);
+  $('#cuantos').textContent = list.length + (list.length === 1 ? ' producto' : ' productos');
+  const ba = $('#busact'); ba.hidden = !busq;
+  if (busq) ba.innerHTML = `<span>Resultados para “<b>${esc(busq)}</b>”</span><button type="button" data-clr="1">Borrar búsqueda</button>`;
+  const enTodo = toks.length && tipo !== 'Todo' ? P.filter(p => coincide(p, toks)).length : 0;
+  $('#grid').innerHTML = list.length ? list.map(tarjeta).join('')
+    : `<p class="empty">${toks.length ? 'No encontramos “' + esc(busq) + '” acá.' : 'No hay productos con esos filtros.'}${enTodo ? ` <button class="btn alt" type="button" data-todo="1" style="margin-left:8px">Ver ${enTodo} en todo el catálogo</button>` : ''}</p>`;
+  revelar($('#grid')); marcarFotos($('#grid'));
 }
 
 function open(id) {
@@ -742,15 +897,84 @@ textosMayor(); contactos(); revelar();
 $('#anio').textContent = new Date().getFullYear();
 $('#wa-mayor').href = wa('Hola! Quería consultar por una compra por mayor en Vampi Studio 3D.');
 if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; } else $('#adm').remove();
-$('#q').addEventListener('input', render);
-document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tipo = b.dataset.t; $('#q').value = ''; render(); } });
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tipo = b.dataset.t; render(); } });
 $('#links').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
-  if (a.dataset.ver) { tipo = a.dataset.ver; $('#q').value = ''; render(); }
+  if (a.dataset.ver) { tipo = a.dataset.ver; busq = ''; $('#bq').value = ''; render(); }
   $('#nav').classList.remove('abierto'); $('#menu').setAttribute('aria-expanded', 'false');
 });
 $('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('abierto'); $('#menu').setAttribute('aria-expanded', o); });
-$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
+$('#grid').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) { agregarRapido(a.dataset.add, a); return; }
+  if (e.target.closest('[data-todo]')) { tipo = 'Todo'; render(); return; }
+  const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id);
+});
+$('#chips').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (!c) return; const k = c.dataset.f; F.has(k) ? F.delete(k) : F.add(k); render(); });
+$('#orden').addEventListener('change', e => { orden = e.target.value; render(); });
+$('#busact').addEventListener('click', e => { if (e.target.closest('[data-clr]')) { busq = ''; $('#bq').value = ''; render(); } });
+function agregarRapido(id, btn) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  agregar({ id: p.id, nombre: p.nombre, variante: '', precio: p.precio || 0, detalle: '', texto: '', textoEtiqueta: '', cant: 1 });
+  btn.classList.add('hecho'); btn.textContent = 'Agregado ✓';
+  clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('hecho'); btn.textContent = 'Agregar'; }, 1600);
+  const t = $('#toast'); t.querySelector('span').textContent = 'Agregaste ' + p.nombre;
+  t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 4500);
+}
+$('#toast button').addEventListener('click', () => { $('#toast').hidden = true; verPedido(); });
+
+// ---- Buscador con sugerencias ----
+const bq = $('#bq'), sug = $('#sug');
+let sugList = [], sugAct = -1, tSug;
+function cerrarSug() { sug.hidden = true; sugAct = -1; bq.setAttribute('aria-expanded', 'false'); bq.removeAttribute('aria-activedescendant'); }
+function sugerir() {
+  const q = bq.value.trim(), toks = tokens(q);
+  if (q.length < 2 || !toks.length || !P.length) { cerrarSug(); return; }
+  const r = buscarEn(q), ns = r.filter(esSet).length, ni = r.length - ns;
+  sugList = r.slice(0, 6); sugAct = -1;
+  sug.innerHTML = r.length ? `
+    <div class="grp">${ns ? `<button type="button" data-g="Sets">Sets<small>${ns}</small></button>` : ''}${ni ? `<button type="button" data-g="Individuales">Piezas individuales<small>${ni}</small></button>` : ''}</div>
+    <div role="listbox" aria-label="Productos">${sugList.map((p, i) => `
+      <div class="it" role="option" id="sug-${i}" data-i="${i}" aria-selected="false">
+        <span class="th">${miniFoto(p)}</span>
+        <span class="nm">${resaltar(p.nombre, toks)}</span>
+        <span class="pr">${precioCorto(p)}</span>
+        <span class="ds">${resaltar(esSet(p) && p.incluye ? p.incluye : (p.medidas || p.descripcion || ''), toks)}</span>
+      </div>`).join('')}</div>
+    <button type="button" class="todos" data-g="Todo">Ver ${r.length === 1 ? 'el resultado' : 'los ' + r.length + ' resultados'} en el catálogo →</button>`
+    : `<p class="nada">No encontramos “${esc(q)}”. Probá con otra palabra o escribinos por WhatsApp.</p>`;
+  sug.hidden = false; bq.setAttribute('aria-expanded', 'true');
+}
+function marcar() {
+  sug.querySelectorAll('.it').forEach((el, i) => el.setAttribute('aria-selected', i === sugAct));
+  const el = sugAct >= 0 ? $('#sug-' + sugAct) : null;
+  if (el) { bq.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); } else bq.removeAttribute('aria-activedescendant');
+}
+function aplicar(q, t) {
+  busq = q.trim(); tipo = t || $('#bscope').value; cerrarSug();
+  render(); $('#catalogo').scrollIntoView({ behavior: MOV ? 'smooth' : 'auto' });
+}
+bq.addEventListener('input', () => { clearTimeout(tSug); tSug = setTimeout(sugerir, 110); if (!bq.value.trim() && busq) { busq = ''; render(); } });
+bq.addEventListener('focus', () => { if (bq.value.trim().length >= 2) sugerir(); });
+bq.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!sug.hidden) { e.preventDefault(); cerrarSug(); } return; }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if (sug.hidden) sugerir();
+  const n = sug.querySelectorAll('.it').length; if (!n) return;
+  e.preventDefault();
+  sugAct = e.key === 'ArrowDown' ? Math.min(n - 1, sugAct + 1) : Math.max(-1, sugAct - 1); marcar();
+});
+$('#bform').addEventListener('submit', e => {
+  e.preventDefault();
+  if (sugAct >= 0 && sugList[sugAct]) { const id = sugList[sugAct].id; cerrarSug(); open(id); return; }
+  if (bq.value.trim()) aplicar(bq.value);
+});
+$('#bscope').addEventListener('change', e => { tipo = e.target.value; render(); });
+sug.addEventListener('mousedown', e => e.preventDefault());
+sug.addEventListener('click', e => {
+  const it = e.target.closest('.it'); if (it) { const p = sugList[+it.dataset.i]; cerrarSug(); if (p) open(p.id); return; }
+  const g = e.target.closest('[data-g]'); if (g) aplicar(bq.value, g.dataset.g);
+});
+document.addEventListener('click', e => { if (!sug.hidden && !e.target.closest('.bus')) cerrarSug(); });
 $('#cartbtn').addEventListener('click', verPedido);
 $('#flot').addEventListener('click', verPedido);
 badge();
