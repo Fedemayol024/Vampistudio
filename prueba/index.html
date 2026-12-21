@@ -38,6 +38,9 @@ button{cursor:pointer}
 .lead{font-size:17px;color:var(--mut);max-width:38em}
 
 /* Barra superior y menú */
+.navi{background:var(--tab);color:#fff;font-size:14px;text-align:center;padding:10px 16px;font-weight:600;letter-spacing:.01em}
+.navi a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:500;margin-left:6px}
+.navi.ultimo{background:#9a2f22}
 .bar{background:var(--pine);color:#e9efe9;font-size:13px;text-align:center;padding:9px 16px;letter-spacing:.02em}
 .bar a{color:#fff;font-weight:600}
 nav{position:sticky;top:0;z-index:20;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -326,6 +329,7 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
+<div class="navi" id="navi" hidden></div>
 <div class="bar" id="bar"></div>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#"><b>Vampi</b><span>Studio 3D</span></a>
@@ -463,6 +467,8 @@ const CONFIG = {
   // Descuentos por mayor: desde cuánto y qué porcentaje. Se pueden agregar más escalones.
   mayor: [ { desde: 150000, desc: 10 }, { desde: 300000, desc: 15 } ],
   // Promo de temporada. activa: true para prenderla. hasta: último día (AAAA-MM-DD); después se apaga sola.
+  // Aviso de pedidos para Navidad. hasta: último día que se toman pedidos (AAAA-MM-DD); después se apaga solo.
+  navidad: { hasta: '2026-12-22', diaTexto: 'el martes 22 de diciembre' },
   promo: { activa: false, nombre: 'Promo de Navidad', desc: 10, hasta: '2026-12-24' },
   // Regla de seguridad: la promo y el descuento por mayor NO se suman (se aplica el más grande)
   // y ningún descuento pasa de este tope, calculado con los costos de la app de gestión.
@@ -565,6 +571,18 @@ function descuentoPara(s) {
   const dm = e ? tope(e.desc) : 0, dp = pr ? tope(pr.desc) : 0;
   if (!dm && !dp) return null;
   return dp > dm ? { pc: dp, txt: pr.nombre + ' (' + dp + '%)', promo: true, e } : { pc: dm, txt: 'Descuento por mayor (' + dm + '%)', promo: false, e };
+}
+const hoyAR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+function avisoNavidad() {
+  const n = CONFIG.navidad, el = $('#navi');
+  if (!n || !n.hasta || !el) return;
+  const hoy = hoyAR();
+  if (hoy > n.hasta) { el.hidden = true; return; }
+  const ultimo = hoy === n.hasta;
+  el.classList.toggle('ultimo', ultimo);
+  el.innerHTML = (ultimo ? 'Hoy es el último día para pedir para Navidad' : 'Pedidos para Navidad hasta ' + esc(n.diaTexto))
+    + ' <a href="#catalogo">Ver el catálogo</a>';
+  el.hidden = false;
 }
 function textosMayor() {
   const m = escalas[0], pr = promoActiva();
@@ -895,7 +913,7 @@ function cerrar(d) {
 addEventListener('scroll', () => $('#nav').classList.toggle('sombra', scrollY > 8), { passive: true });
 
 // ---- Arranque ----
-textosMayor(); contactos(); revelar();
+avisoNavidad(); textosMayor(); contactos(); revelar();
 $('#anio').textContent = new Date().getFullYear();
 $('#wa-mayor').href = wa('Hola! Quería consultar por una compra por mayor en Vampi Studio 3D.');
 if (CONFIG.email) {
