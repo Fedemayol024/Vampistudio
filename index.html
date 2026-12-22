@@ -448,11 +448,12 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <script>
 {
 const CONFIG = {
-  whatsapp: '5493816904771',
-  whatsappTexto: '+54 9 381 690-4771',
+  // WhatsApp principal (Yani): acá llegan todos los botones y los pedidos.
+  whatsapp: '5493814909949',
+  whatsappTexto: '+54 9 381 490-9949',
   // Segundo WhatsApp que se muestra en Contacto. Vacío = no se muestra.
-  whatsapp2: '5493814909949',
-  whatsapp2Texto: '+54 9 381 490-9949',
+  whatsapp2: '5493816904771',
+  whatsapp2Texto: '+54 9 381 690-4771',
   instagram: 'vampistudio.3d',
   email: 'vampistudio3d@gmail.com', // mail para consultas y presupuestos por mayor. Vacío = no se muestra.
   ciudad: 'San Miguel de Tucumán',
@@ -523,6 +524,15 @@ const fotoTile = p => p.fotos && p.fotos.length ? foto(p.fotos[0], p.nombre) : (
 const precio = p => p.precioTexto ? esc(p.precioTexto)
   : (p.variantes && p.variantes.length ? p.variantes.map(v => esc(v.nombre) + ' ' + peso(v.precio)).join(' · ')
   : (p.precio ? peso(p.precio) : 'Consultar'));
+// Mensaje de consulta: dice qué producto es, el precio, qué incluye y lo que el cliente ya eligió.
+const consulta = (p, e = {}) => {
+  const v = p.variantes && p.variantes.length ? p.variantes : null;
+  const pr = p.precioTexto || (e.variante ? peso(e.variante.precio) : v ? v.map(x => x.nombre + ' ' + peso(x.precio)).join(' / ') : p.precio ? peso(p.precio) : '');
+  return ['Hola! Quería consultar por ' + (esSet(p) ? 'este set' : 'esta pieza') + ' que vi en la página de Vampi Studio 3D:', '',
+    '*' + p.nombre + '*' + (e.variante ? ' (' + e.variante.nombre + ')' : ''),
+    pr ? 'Precio: ' + pr : '', p.incluye ? 'Incluye: ' + p.incluye : '', e.detalle || '',
+    e.texto ? p.personalizar + ': ' + e.texto : '', e.cant > 1 ? 'Cantidad: ' + e.cant : ''].filter((l, i) => l || i === 1).join('\n');
+};
 const precioCorto = p => p.precioTexto ? esc(p.precioTexto) : (p.variantes && p.variantes.length ? (precioMin(p) !== null ? 'desde ' + peso(precioMin(p)) : 'Consultar') : (p.precio ? peso(p.precio) : 'Consultar'));
 const miniFoto = p => p && p.fotos && p.fotos.length ? `<img src="${esc(p.fotos[0])}" alt="" loading="lazy">` : '<span class="v">V</span>';
 // ---- Colores: puntito al lado de cada opción ----
@@ -684,7 +694,7 @@ const tarjeta = p => {
         ${p.disponible === false ? `<button class="btn alt" type="button" data-id="${esc(p.id)}">Ver detalle</button>`
           : simple(p) ? `<button class="btn" type="button" data-add="${esc(p.id)}">Agregar</button>`
           : `<button class="btn alt" type="button" data-id="${esc(p.id)}">${elige}</button>`}
-        <a class="wa-i" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en la página de Vampi Studio 3D.'))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${ICON_WA}</a>
+        <a class="wa-i" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${ICON_WA}</a>
       </div>
     </article>`;
 };
@@ -749,7 +759,7 @@ function open(id) {
         <button class="btn" type="button" id="add">Agregar al pedido</button>
       </div>
       <p class="ok" id="added" aria-live="polite"></p>`}
-      <a class="btn alt" href="${esc(wa('Hola! Me interesa el ' + p.nombre + ' que vi en la página de Vampi Studio 3D.'))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <a class="btn alt" id="consultar" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
   </div>`;
   d.classList.remove('saliendo'); d.showModal(); marcarFotos(d);
@@ -781,7 +791,13 @@ function open(id) {
   }
   if (!$('#add')) return;
   let n = 1;
-  const show = () => { $('#q-n').textContent = n; };
+  const armarConsulta = () => { $('#consultar').href = wa(consulta(p, {
+    variante: p.variantes && p.variantes.length ? p.variantes[+$('#o-var').value] : null,
+    detalle: opciones(p).map((o, k) => o.nombre + ': ' + d.querySelector('[data-o="' + k + '"]').value).join('\n'),
+    texto: $('#o-txt') ? $('#o-txt').value.trim() : '', cant: n })); };
+  const show = () => { $('#q-n').textContent = n; armarConsulta(); };
+  d.querySelectorAll('.opts input,.opts select').forEach(x => ['change', 'input'].forEach(ev => x.addEventListener(ev, armarConsulta)));
+  armarConsulta();
   $('#q-m').onclick = () => { if (n > 1) n--; show(); };
   $('#q-p').onclick = () => { n++; show(); };
   $('#add').onclick = () => {
