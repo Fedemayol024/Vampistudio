@@ -17,6 +17,12 @@ Panel para administrar (sin tocar la planilla):
 - Entra quien tenga permiso de edición en la planilla (Federico y su mamá). La primera vez Google pide autorizar el panel y avisa que la app no está verificada: es nuestra, se acepta con "Configuración avanzada" > "Ir a Panel catálogo Vampi".
 - Desde ahí se agregan, editan, ocultan y borran productos, y se suben fotos desde el celular (quedan en la carpeta de Drive "Vampi Studio 3D - Fotos web").
 
+Jarras y vasos choperos:
+- En la planilla, Catálogo = "Jarras y Vasos Choperos". Aparecen en su propia sección, con botón de video.
+- Video: poné el .mp4 en la columna Fotos junto con las fotos (ej.: choperos/asa-1.jpg, choperos/asa.mp4). Van en fotos/choperos/.
+- Links para mandar a clientes: vampistudio3d.com.ar/#choperos (todos) o vampistudio3d.com.ar/#chopp-xeneize (uno solo: el nombre en minúscula y con guiones).
+- Los Sets se esconden solos del menú cuando no hay ninguno con Mostrar = Sí.
+
 Cargar un producto nuevo sin planilla:
 1. Sacá o elegí las fotos, achicalas a unos 1000 px y guardalas en fotos/ (ej.: mate-1.jpg).
 2. Abrí la página con #cargar al final de la dirección, completá el formulario y tocá "Copiar bloque".

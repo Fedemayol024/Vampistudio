@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vampi Studio 3D · Decoración impresa en 3D en Tucumán</title>
-<meta name="description" content="Sets y piezas de decoración impresas en 3D en San Miguel de Tucumán. Precios, medidas y compras por mayor con descuento.">
+<title>Vampi Studio 3D · Jarras y vasos choperos impresos en 3D en Tucumán</title>
+<meta name="description" content="Jarras y vasos choperos impresos en 3D con relieve y vaso metálico, más piezas de decoración. Hechos en San Miguel de Tucumán. Fotos, videos, precios y medidas.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vampi Studio 3D">
-<meta property="og:title" content="Vampi Studio 3D · Decoración impresa en 3D">
-<meta property="og:description" content="Sets y piezas de decoración impresas en 3D en Tucumán. Compras por mayor desde $150.000 con descuento.">
+<meta property="og:title" content="Vampi Studio 3D · Jarras y vasos choperos">
+<meta property="og:description" content="Chopps impresos en 3D con relieve y vaso metálico. Mirá los modelos, videos, medidas y precios.">
 <meta property="og:url" content="https://vampistudio3d.com.ar/">
-<meta property="og:image" content="https://vampistudio3d.com.ar/fotos/portada.jpg">
+<meta property="og:image" content="https://vampistudio3d.com.ar/fotos/portada-choperos.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,7 +73,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .hero .foto img{width:100%;height:100%;object-fit:cover}
 .hero figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);padding:10px 14px;border-radius:4px;font-size:13px;line-height:1.35;cursor:pointer}
 .hero figcaption b{display:block;font:500 15px Fraunces,Georgia,serif}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .foto{aspect-ratio:4/3}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .foto{aspect-ratio:4/3}.hero .duo{aspect-ratio:1/1}}
 
 .datos{border-block:1px solid var(--line);background:var(--paper)}
 .datos .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:26px}
@@ -85,6 +85,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:4px;gap:4px;background:var(--paper)}
 .seg button{border:0;background:transparent;border-radius:999px;min-height:44px;padding:0 22px;font-weight:600;font-size:15px}
+.seg button[hidden]{display:none}
 .seg button small{font-weight:500;color:var(--mut);margin-left:6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .seg button[aria-pressed=true] small{color:#c9c9c2}
@@ -103,6 +104,30 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .card .pr{font-weight:600;font-size:16px;margin-top:auto}
 .card .sin{font-size:13px;color:var(--tab)}
 .empty{color:var(--mut);padding:30px 0}
+
+/* Jarras y vasos choperos */
+.chop{background:var(--paper);border-bottom:1px solid var(--line)}
+.chop .lead{margin-top:16px}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 28px;margin-top:40px}
+.ch{display:flex;flex-direction:column;gap:18px}
+.ch .vid{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--sand)}
+.ch .vid>img,.ch .vid>video{width:100%;height:100%;object-fit:cover}
+.ch .vid>video{object-fit:contain;background:#fff}
+.play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 6px 20px -6px rgba(0,0,0,.45)}
+.play svg{width:16px;height:16px;fill:var(--tab)}
+.ch h3{font-size:26px}
+.ch p{color:#3d3f3a;font-size:15px}
+.tam{margin:0;border-top:1px solid var(--line)}
+.tam div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tam dt{font-weight:500}.tam dd{margin:0;font-weight:600;white-space:nowrap}
+.ch .acc{margin-top:auto}
+.ch .med{font-size:13px;color:var(--mut)}
+.gal video{width:100%;height:100%;object-fit:contain;background:#fff}
+.hero .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border-radius:0;overflow:visible}
+.hm{position:relative;border:0;padding:0;border-radius:4px;overflow:hidden;background:var(--sand);text-align:left}
+.hm img{transition:transform .5s ease}.hm:hover img{transform:scale(1.03)}
+.hm>span{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.94);padding:9px 12px;border-radius:4px;font-size:13px;line-height:1.35}
+.hm>span b{display:block;font:500 15px Fraunces,Georgia,serif}
 
 /* Por mayor */
 .mayor{background:var(--pine);color:#eef2ee}
@@ -329,7 +354,8 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#"><b>Vampi</b><span>Studio 3D</span></a>
   <div class="links" id="links">
-    <a href="#catalogo" data-ver="Sets">Sets</a>
+    <a href="#choperos" data-sec="Choperos">Jarras y vasos choperos</a>
+    <a href="#catalogo" data-ver="Sets" data-sec="Sets" hidden>Sets</a>
     <a href="#catalogo" data-ver="Individuales">Piezas individuales</a>
     <a href="#por-mayor">Por mayor</a>
     <a href="#nosotros">Nosotros</a>
@@ -341,8 +367,8 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <div class="buscar"><div class="wrap">
   <form class="bus" id="bform" role="search" autocomplete="off">
     <label class="vh" for="bq">Buscar en el catálogo</label>
-    <select id="bscope" aria-label="Dónde buscar"><option value="Todo">Todo el catálogo</option><option value="Sets">Sets</option><option value="Individuales">Piezas individuales</option></select>
-    <input id="bq" type="search" placeholder="Buscá sets, piezas o colores" role="combobox" aria-controls="sug" aria-autocomplete="list" aria-expanded="false">
+    <select id="bscope" aria-label="Dónde buscar"><option value="Todo">Todo el catálogo</option><option value="Choperos" data-sec="Choperos">Jarras y vasos choperos</option><option value="Sets" data-sec="Sets" hidden>Sets</option><option value="Individuales">Piezas individuales</option></select>
+    <input id="bq" type="search" placeholder="Buscá chopps, piezas o colores" role="combobox" aria-controls="sug" aria-autocomplete="list" aria-expanded="false">
     <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <div class="sug" id="sug" hidden></div>
   </form>
@@ -351,40 +377,47 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <header class="hero"><div class="wrap">
   <div>
     <p class="eyebrow">Impresión 3D · San Miguel de Tucumán</p>
-    <h1>Decoración impresa en 3D, <em>pensada para tu mesa</em></h1>
-    <p class="lead">Sets de mesa y piezas sueltas que imprimimos por encargo en nuestro taller de Tucumán. Elegí el modelo y el color, y te lo hacemos.</p>
+    <h1>Jarras y vasos choperos <em>con los colores de tu pasión</em></h1>
+    <p class="lead">Impresos en 3D, con todos los detalles en relieve y vaso metálico adentro. Los hacemos por encargo en nuestro taller de Tucumán.</p>
     <div class="cta">
-      <a class="btn" href="#catalogo">Ver el catálogo</a>
-      <a class="btn alt" href="#por-mayor">Comprar por mayor</a>
+      <a class="btn" href="#choperos">Ver los chopps</a>
+      <a class="btn alt" href="#catalogo">Ver el resto del catálogo</a>
     </div>
   </div>
   <figure>
     <div class="foto" id="hero-ph"></div>
-    <figcaption id="hero-cap" hidden></figcaption>
   </figure>
 </div></header>
 
 <section class="datos"><div class="wrap">
   <div><b>Hecho en Tucumán</b>Impreso en nuestro taller</div>
-  <div><b>Por encargo</b>En el color que elijas</div>
+  <div><b>Por encargo</b>A tu gusto y con seña</div>
   <div><b>Por mayor</b><span id="dato-mayor"></span></div>
   <div><b>Pedidos por WhatsApp</b>Te respondemos con plazo y seña</div>
 </div></section>
 
 <main>
+<section id="choperos" class="chop sec"><div class="wrap">
+  <p class="eyebrow">Hechos por encargo</p>
+  <h2 class="h2">Jarras y vasos choperos</h2>
+  <p class="lead">Tocá el video y miralos de todos lados. La jarra se imprime en 3D y adentro lleva un vaso metálico, que es donde va la bebida.</p>
+  <div class="chg" id="chg"><p class="empty">Cargando los chopps…</p></div>
+</div></section>
+
 <section id="catalogo" class="sec"><div class="wrap">
   <div class="cab">
     <div>
       <p class="eyebrow">Catálogo</p>
-      <h2 class="h2">Elegí cómo comprar</h2>
+      <h2 class="h2">Todo lo que hacemos</h2>
     </div>
     <label class="orden">Ordenar<select id="orden"><option value="dest">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="az">Nombre (A a Z)</option></select></label>
   </div>
   <div class="cab" style="margin-bottom:18px">
     <div class="seg" role="group" aria-label="Tipo de producto">
       <button type="button" data-t="Todo" aria-pressed="false">Todo <small id="n-todo"></small></button>
-      <button type="button" data-t="Sets" aria-pressed="true">Sets <small id="n-sets"></small></button>
-      <button type="button" data-t="Individuales" aria-pressed="false">Piezas individuales <small id="n-ind"></small></button>
+      <button type="button" data-t="Choperos" data-sec="Choperos" aria-pressed="false">Choperos <small id="n-chop"></small></button>
+      <button type="button" data-t="Sets" data-sec="Sets" aria-pressed="false" hidden>Sets <small id="n-sets"></small></button>
+      <button type="button" data-t="Individuales" aria-pressed="true">Piezas individuales <small id="n-ind"></small></button>
     </div>
   </div>
   <p class="expl" id="expl"></p>
@@ -411,7 +444,7 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
   <p class="eyebrow">Cómo comprar</p>
   <h2 class="h2">De la idea a tu casa en cuatro pasos</h2>
   <div class="pasos">
-    <div><h3>Elegí</h3><p>Mirá los sets y las piezas individuales, y elegí modelo y color.</p></div>
+    <div><h3>Elegí</h3><p>Mirá los modelos, y elegí tamaño, color y si va con tu nombre.</p></div>
     <div><h3>Armá tu pedido</h3><p>Sumalo a tu pedido y mandalo por WhatsApp. Te respondemos con el plazo de entrega.</p></div>
     <div><h3>Lo imprimimos</h3><p>Con la seña empezamos a imprimir tu pedido en el taller.</p></div>
     <div><h3>Te lo entregamos</h3><p>Retiro en San Miguel de Tucumán o envío a cargo del comprador.</p></div>
@@ -423,7 +456,7 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
   <div class="txt">
     <p class="eyebrow">Nosotros</p>
     <h2 class="h2" style="margin-bottom:22px">Vampi Studio 3D</h2>
-    <p>Somos un estudio de impresión 3D de San Miguel de Tucumán. Diseñamos e imprimimos piezas de decoración, centros de mesa y regalos, y cada pedido se hace por encargo en el color que elijas.</p>
+    <p>Somos un estudio de impresión 3D de San Miguel de Tucumán. Diseñamos e imprimimos jarras y vasos choperos, piezas de decoración y regalos, y cada pedido se hace por encargo.</p>
     <p>Trabajamos con particulares y con quienes compran para revender o regalar en cantidad. Si buscás algo que no está en el catálogo, escribinos y lo vemos juntos.</p>
   </div>
 </div></section>
@@ -457,13 +490,13 @@ const CONFIG = {
   instagram: 'vampistudio.3d',
   email: 'vampistudio3d@gmail.com', // mail para consultas y presupuestos por mayor. Vacío = no se muestra.
   ciudad: 'San Miguel de Tucumán',
-  // Producto que se ve grande en la portada (el nombre tal cual está en la planilla).
-  destacado: 'Set Japandi con pino',
-  nosotros: 'Set navideño',
+  // Productos que se ven en la portada, uno o dos (el nombre tal cual está en la planilla).
+  destacados: ['Chopp Millonario 12 copas', 'Chopp Xeneize'],
+  nosotros: 'Chopp Millonario con asa',
   // Descuentos por mayor: desde cuánto y qué porcentaje. Se pueden agregar más escalones.
   mayor: [ { desde: 150000, desc: 10 }, { desde: 300000, desc: 15 } ],
   // Promo de temporada. activa: true para prenderla. hasta: último día (AAAA-MM-DD); después se apaga sola.
-  promo: { activa: false, nombre: 'Promo de Navidad', desc: 10, hasta: '2026-12-24' },
+  promo: { activa: false, nombre: 'Promo', desc: 10, hasta: '' },
   // Regla de seguridad: la promo y el descuento por mayor NO se suman (se aplica el más grande)
   // y ningún descuento pasa de este tope, calculado con los costos de la app de gestión.
   topeDescuento: 25,
@@ -477,12 +510,12 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const peso = n => '$' + Math.round(Number(n)).toLocaleString('es-AR');
 const wa = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
 const escalas = CONFIG.mayor.slice().sort((a, b) => a.desde - b.desde);
-let P = [], tipo = 'Sets', busq = '', orden = 'dest';
+let P = [], tipo = 'Individuales', busq = '', orden = 'dest';
 const F = new Set();
 // ---- Búsqueda ----
 const fold = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const tokens = q => fold(q).split(/[^a-z0-9]+/).filter(Boolean);
-const pajar = p => p._paj || (p._paj = fold([p.nombre, p.descripcion, p.incluye, p.medidas, esSet(p) ? 'set sets' : 'pieza piezas individual',
+const pajar = p => p._paj || (p._paj = fold([p.nombre, p.descripcion, p.incluye, p.medidas, esChop(p) ? 'chopp chopps chopero choperos jarra vaso cerveza cervecero' : esSet(p) ? 'set sets' : 'pieza piezas individual',
   opciones(p).map(o => o.nombre + ' ' + o.valores.join(' ')).join(' ')].join(' ')));
 const tieneTok = (h, t) => h.includes(t) || (t.length > 4 && t.endsWith('es') && h.includes(t.slice(0, -2))) || (t.length > 3 && t.endsWith('s') && h.includes(t.slice(0, -1)));
 const coincide = (p, toks) => toks.every(t => tieneTok(pajar(p), t));
@@ -509,6 +542,9 @@ const FILTROS = {
 const ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>';
 
 const esSet = p => /^sets?$/i.test(String(p.categoria || '').trim());
+// Jarras y vasos choperos: por la columna Catálogo, o porque el nombre empieza con "Chopp".
+const esChop = p => /choper/i.test(p.categoria || '') || /^chopp?\b/i.test(p.nombre || '');
+const esInd = p => !esSet(p) && !esChop(p);
 const placeholder = () => '<div class="none"><span><b>V</b>Foto próximamente</span></div>';
 const foto = (src, nombre) => `<img src="${esc(src)}" alt="${esc(nombre)}" loading="lazy" data-f="1">`;
 document.addEventListener('error', e => {
@@ -528,7 +564,7 @@ const precio = p => p.precioTexto ? esc(p.precioTexto)
 const consulta = (p, e = {}) => {
   const v = p.variantes && p.variantes.length ? p.variantes : null;
   const pr = p.precioTexto || (e.variante ? peso(e.variante.precio) : v ? v.map(x => x.nombre + ' ' + peso(x.precio)).join(' / ') : p.precio ? peso(p.precio) : '');
-  return ['Hola! Quería consultar por ' + (esSet(p) ? 'este set' : 'esta pieza') + ' que vi en la página de Vampi Studio 3D:', '',
+  return ['Hola! Quería consultar por ' + (esChop(p) ? 'este chopp' : esSet(p) ? 'este set' : 'esta pieza') + ' que vi en la página de Vampi Studio 3D:', '',
     '*' + p.nombre + '*' + (e.variante ? ' (' + e.variante.nombre + ')' : ''),
     pr ? 'Precio: ' + pr : '', p.incluye ? 'Incluye: ' + p.incluye : '', e.detalle || '',
     e.texto ? p.personalizar + ': ' + e.texto : '', e.cant > 1 ? 'Cantidad: ' + e.cant : ''].filter((l, i) => l || i === 1).join('\n');
@@ -656,7 +692,7 @@ function verPedido() {
       ${k.e && CONFIG.email ? `<p class="meta">Para presupuestos por mayor también podés escribirnos a <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.</p>` : ''}
       ${sinPrecio() ? '<p class="meta">Algunos productos se cotizan aparte y te confirmamos el precio por WhatsApp.</p>' : ''}
       <label>Tu nombre (opcional)<input id="c-nom" autocomplete="name"></label>
-      <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: antes del 20/12, retiro en San Miguel"></label>
+      <label>¿Para cuándo lo necesitás? (opcional)<input id="c-ent" placeholder="Ej.: para un cumpleaños, retiro en San Miguel"></label>
       <a class="btn" id="c-send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
       <p class="meta">Se abre WhatsApp con el pedido escrito. Lo revisamos y te confirmamos precio final, seña y plazo.</p>
       <button class="rm seguir" type="button" data-seguir="1">Seguir mirando el catálogo</button>`
@@ -700,14 +736,20 @@ const tarjeta = p => {
 };
 function render() {
   const toks = tokens(busq);
-  const sets = P.filter(esSet), ind = P.filter(p => !esSet(p));
+  const sets = P.filter(esSet), ind = P.filter(esInd), chop = P.filter(esChop);
+  // Los sets y los choperos solo aparecen en el menú si hay alguno cargado (los sets vuelven solos en Navidad).
+  const hay = { Sets: sets.length, Choperos: chop.length };
+  if (P.length && hay[tipo] === 0) tipo = 'Todo';
+  document.querySelectorAll('[data-sec]').forEach(e => { e.hidden = e.disabled = !hay[e.dataset.sec]; });
+  $('#n-chop').textContent = chop.length;
   $('#n-todo').textContent = P.length; $('#n-sets').textContent = sets.length; $('#n-ind').textContent = ind.length;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
   $('#bscope').value = tipo;
   $('#expl').textContent = tipo === 'Sets' ? 'Combinaciones listas para la mesa: bandeja, piezas y detalles que van juntos.'
-    : tipo === 'Individuales' ? 'Cada pieza por separado, para armar tu propio set o sumar a lo que ya tenés.'
-    : 'Todo lo que imprimimos: sets armados y piezas sueltas.';
-  const base = tipo === 'Sets' ? sets : tipo === 'Individuales' ? ind : P;
+    : tipo === 'Choperos' ? 'Chopps con relieve en 3D y vaso metálico adentro.'
+    : tipo === 'Individuales' ? 'Piezas de decoración y para la casa, en el color que elijas.'
+    : 'Todo lo que imprimimos.';
+  const base = tipo === 'Sets' ? sets : tipo === 'Choperos' ? chop : tipo === 'Individuales' ? ind : P;
   let list = toks.length ? base.filter(p => coincide(p, toks)) : base.slice();
   $('#chips').innerHTML = Object.entries(FILTROS).map(([k, f]) => { const n = list.filter(f.f).length;
     return n || F.has(k) ? `<button type="button" class="chip" data-f="${k}" aria-pressed="${F.has(k)}">${f.t}<small>${n}</small></button>` : ''; }).join('');
@@ -726,6 +768,47 @@ function render() {
   revelar($('#grid')); marcarFotos($('#grid'));
 }
 
+const video = p => `<video src="${esc(p.video)}" poster="${esc((p.fotos || [])[0] || '')}" controls playsinline preload="none" aria-label="Video de ${esc(p.nombre)}"></video>`;
+// ---- Sección de jarras y vasos choperos ----
+function choperos() {
+  const L = P.filter(esChop); $('#choperos').hidden = !L.length;
+  $('#chg').innerHTML = L.map(p => `
+    <article class="ch" id="ch-${esc(p.id)}">
+      <div class="vid">${fotoTile(p)}${p.video ? `<button class="play" type="button" data-play="${esc(p.id)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Ver video</button>` : ''}</div>
+      <h3>${esc(p.nombre)}</h3>
+      ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
+      <dl class="tam">${(p.variantes && p.variantes.length ? p.variantes : [{ nombre: 'Precio', precio: p.precio }]).map(v => `<div><dt>${esc(v.nombre)}</dt><dd>${v.precio ? peso(v.precio) : 'Consultar'}</dd></div>`).join('')}</dl>
+      ${p.medidas ? `<div class="med">${esc(p.medidas)}</div>` : ''}
+      <div class="acc">
+        <button class="btn" type="button" data-id="${esc(p.id)}">Ver fotos y pedir</button>
+        <button class="wa-i" type="button" data-link="${esc(p.id)}" aria-label="Compartir ${esc(p.nombre)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
+        <a class="wa-i" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${ICON_WA}</a>
+      </div>
+    </article>`).join('');
+  marcarFotos($('#chg'));
+}
+function aviso(txt, boton) {
+  const t = $('#toast'); t.querySelector('span').textContent = txt; t.querySelector('button').hidden = !boton;
+  t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 4500);
+}
+$('#chg').addEventListener('click', async e => {
+  const v = e.target.closest('[data-play]');
+  if (v) { const p = P.find(x => x.id === v.dataset.play); document.querySelectorAll('#chg video').forEach(x => x.pause());
+    const c = v.parentElement; c.innerHTML = video(p); const el = c.firstChild; el.focus(); el.play().catch(() => {}); return; }
+  const l = e.target.closest('[data-link]');
+  if (l) { const p = P.find(x => x.id === l.dataset.link), url = location.origin + location.pathname + '#' + p.id;
+    try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: p.nombre, url }); else { await navigator.clipboard.writeText(url); aviso('Link copiado: ' + p.nombre); } } catch {} return; }
+  const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id);
+});
+// Links directos: .../#choperos lleva a la sección y .../#chopp-xeneize abre ese producto.
+function irAlLink() {
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  if (P.some(p => p.id === h)) { const s = $('#ch-' + CSS.escape(h)); if (s) s.scrollIntoView({ behavior: 'auto' }); open(h); return; }
+  const s = document.getElementById(h); if (s && s.matches('section')) s.scrollIntoView({ behavior: 'auto' });
+}
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (P.some(p => p.id === h)) irAlLink(); });
+$('#dlg').addEventListener('close', () => $('#dlg').querySelectorAll('video').forEach(v => v.pause()));
+
 function open(id) {
   const p = P.find(x => x.id === id); if (!p) return;
   const conCapas = !!capasDe(p, opciones(p).map(o => o.valores[0]));
@@ -733,10 +816,10 @@ function open(id) {
   const d = $('#dlg');
   d.innerHTML = `<button class="x" type="button" aria-label="Cerrar" id="cl">×</button>
   <div class="dg">
-    <div><div class="gal" id="gal">${conCapas ? '<div class="combo"><div class="capas" id="capas"></div><span class="n" id="combo-n"></span></div>' : ''}${fotos.map(f => `<div>${f ? foto(f, p.nombre) : placeholder()}</div>`).join('')}</div>
-      ${fotos.length + (conCapas ? 1 : 0) > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
+    <div><div class="gal" id="gal">${conCapas ? '<div class="combo"><div class="capas" id="capas"></div><span class="n" id="combo-n"></span></div>' : ''}${fotos.map(f => `<div>${f ? foto(f, p.nombre) : placeholder()}</div>`).join('')}${p.video ? `<div>${video(p)}</div>` : ''}</div>
+      ${fotos.length + (conCapas ? 1 : 0) + (p.video ? 1 : 0) > 1 ? '<div class="gnav"><button type="button" id="pv" aria-label="Foto anterior">‹</button><button type="button" id="nx" aria-label="Foto siguiente">›</button></div>' : ''}</div>
     <div class="info">
-      <p class="eyebrow" style="margin:0">${esSet(p) ? 'Set' : 'Pieza individual'}</p>
+      <p class="eyebrow" style="margin:0">${esChop(p) ? 'Jarras y vasos choperos' : esSet(p) ? 'Set' : 'Pieza individual'}</p>
       <h2>${esc(p.nombre)}</h2>
       <div class="pr">${precio(p)}</div>
       ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
@@ -762,7 +845,7 @@ function open(id) {
       <a class="btn alt" id="consultar" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
   </div>`;
-  d.classList.remove('saliendo'); d.showModal(); marcarFotos(d);
+  d.classList.remove('saliendo'); if (!d.open) d.showModal(); marcarFotos(d);
   const g = $('#gal'), step = k => g.scrollBy({left: k * g.clientWidth, behavior: 'smooth'});
   $('#cl').onclick = () => cerrar(d);
   if ($('#pv')) { $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1); }
@@ -852,12 +935,12 @@ const demoCapas = /[?&]demo-capas\b/.test(location.search) ? {
 
 function fotosFijas() {
   const busca = n => P.find(x => x.nombre === n && x.fotos && x.fotos.length);
-  const h = busca(CONFIG.destacado) || P.find(x => esSet(x) && x.fotos && x.fotos.length) || P.find(x => x.fotos && x.fotos.length);
-  if (h) {
-    $('#hero-ph').innerHTML = foto(h.fotos[0], h.nombre);
-    const c = $('#hero-cap'); c.hidden = false;
-    c.innerHTML = `<b>${esc(h.nombre)}</b>${precio(h)}`;
-    c.onclick = () => open(h.id);
+  let hs = (CONFIG.destacados || []).map(busca).filter(Boolean).slice(0, 2);
+  if (!hs.length) hs = P.filter(x => x.fotos && x.fotos.length).slice(0, 1);
+  if (hs.length) {
+    const box = $('#hero-ph'); box.classList.toggle('duo', hs.length > 1);
+    box.innerHTML = hs.map(h => `<button class="hm" type="button" data-id="${esc(h.id)}"${hs.length > 1 ? '' : ' style="width:100%;height:100%"'}>${foto(h.fotos[0], h.nombre)}<span><b>${esc(h.nombre)}</b>${precioCorto(h)}</span></button>`).join('');
+    box.onclick = e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); };
   }
   const n = busca(CONFIG.nosotros) || P.filter(x => x.fotos && x.fotos.length)[1];
   if (n) $('#nos-ph').innerHTML = foto(n.fotos[0], n.nombre);
@@ -879,7 +962,7 @@ function contactos() {
 
 // ---- Animaciones ----
 const MOV = document.documentElement.classList.contains('anim');
-const RV = '#catalogo .cab, .card, .mayor .wrap>div:first-child>*, .escala, #como-comprar .eyebrow, #como-comprar .h2, .pasos>div, .nos .foto, .nos .txt>*, #contacto .eyebrow, #contacto .h2, .contacto, .datos .wrap>div';
+const RV = '#choperos .eyebrow, #choperos .h2, #choperos .lead, #catalogo .cab, .card, .mayor .wrap>div:first-child>*, .escala, #como-comprar .eyebrow, #como-comprar .h2, .pasos>div, .nos .foto, .nos .txt>*, #contacto .eyebrow, #contacto .h2, .contacto, .datos .wrap>div';
 const obs = MOV ? new IntersectionObserver(es => {
   let k = 0;
   es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.style.setProperty('--d', Math.min(k++, 6) * 70 + 'ms'); el.classList.add('in'); obs.unobserve(el); });
@@ -941,8 +1024,7 @@ function agregarRapido(id, btn) {
   agregar({ id: p.id, nombre: p.nombre, variante: '', precio: p.precio || 0, detalle: '', texto: '', textoEtiqueta: '', cant: 1 });
   btn.classList.add('hecho'); btn.textContent = 'Agregado ✓';
   clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('hecho'); btn.textContent = 'Agregar'; }, 1600);
-  const t = $('#toast'); t.querySelector('span').textContent = 'Agregaste ' + p.nombre;
-  t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 4500);
+  aviso('Agregaste ' + p.nombre, true);
 }
 $('#toast button').addEventListener('click', () => { $('#toast').hidden = true; verPedido(); });
 
@@ -953,10 +1035,10 @@ function cerrarSug() { sug.hidden = true; sugAct = -1; bq.setAttribute('aria-exp
 function sugerir() {
   const q = bq.value.trim(), toks = tokens(q);
   if (q.length < 2 || !toks.length || !P.length) { cerrarSug(); return; }
-  const r = buscarEn(q), ns = r.filter(esSet).length, ni = r.length - ns;
+  const r = buscarEn(q), ns = r.filter(esSet).length, nc = r.filter(esChop).length, ni = r.length - ns - nc;
   sugList = r.slice(0, 6); sugAct = -1;
   sug.innerHTML = r.length ? `
-    <div class="grp">${ns ? `<button type="button" data-g="Sets">Sets<small>${ns}</small></button>` : ''}${ni ? `<button type="button" data-g="Individuales">Piezas individuales<small>${ni}</small></button>` : ''}</div>
+    <div class="grp">${nc ? `<button type="button" data-g="Choperos">Choperos<small>${nc}</small></button>` : ''}${ns ? `<button type="button" data-g="Sets">Sets<small>${ns}</small></button>` : ''}${ni ? `<button type="button" data-g="Individuales">Piezas individuales<small>${ni}</small></button>` : ''}</div>
     <div role="listbox" aria-label="Productos">${sugList.map((p, i) => `
       <div class="it" role="option" id="sug-${i}" data-i="${i}" aria-selected="false">
         <span class="th">${miniFoto(p)}</span>
@@ -1048,11 +1130,11 @@ function desdePlanilla(t) {
       const vals = lista(i > 0 ? x.slice(i + 1) : x).map(conCodigo).filter(Boolean);
       return i > 0 ? { nombre: x.slice(0, i).trim(), valores: vals } : { nombre: 'Opción', valores: vals };
     }).filter(o => o.valores.length);
-    const precioTxt = col(r, 'precio');
+    const precioTxt = col(r, 'precio'), archivos = lista(col(r, 'fotos')), esVideo = v => /\.(mp4|webm)$/i.test(v);
     const p = {
       id, nombre, categoria: col(r, 'catalogo', 'categoria', 'tipo'),
       precio: num(precioTxt), medidas: col(r, 'medidas'), descripcion: col(r, 'descripcion'),
-      incluye: col(r, 'incluye'), fotos: lista(col(r, 'fotos')).map(fotoUrl),
+      incluye: col(r, 'incluye'), fotos: archivos.filter(v => !esVideo(v)).map(fotoUrl), video: archivos.filter(esVideo).map(fotoUrl)[0] || '',
       disponible: !no(col(r, 'hay stock', 'stock'))
     };
     if (precioTxt && !p.precio) p.precioTexto = precioTxt;
@@ -1073,7 +1155,7 @@ Promise.all([leer(), capasListas]).then(([d]) => {
   // Primero los que tienen foto
   P = d.map((p, i) => ({ p, i })).sort((a, b) => (!tieneFoto(a.p) - !tieneFoto(b.p)) || a.i - b.i).map(x => x.p);
   if (demoCapas) P.unshift(demoCapas);
-  render(); fotosFijas();
+  render(); choperos(); fotosFijas(); irAlLink();
 }).catch(() => {
   $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Probá de nuevo en un rato.</p>';
 });

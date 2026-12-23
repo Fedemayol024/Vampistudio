@@ -2,74 +2,237 @@
   {
     "id": "porta-botella-dionysus",
     "nombre": "Porta botella Dionysus",
-    "categoria": "Decoración",
+    "categoria": "Individuales",
     "precio": 22000,
     "medidas": "25,3 × 13,5 × 17,1 cm (largo × prof. × alto)",
-    "colores": ["Blanco", "Mármol"],
     "descripcion": "Figura de Dionisio que sostiene una botella de vino de 750 ml. Ideal para regalar o para el bar de casa.",
     "incluye": "",
-    "fotos": ["fotos/dionysus-marmol-1.jpg", "fotos/dionysus-blanco-1.jpg", "fotos/dionysus-marmol-2.jpg", "fotos/dionysus-blanco-2.jpg"],
-    "disponible": true
+    "fotos": [
+      "fotos/dionysus-marmol-1.jpg",
+      "fotos/dionysus-blanco-1.jpg",
+      "fotos/dionysus-marmol-2.jpg",
+      "fotos/dionysus-blanco-2.jpg"
+    ],
+    "video": "",
+    "disponible": true,
+    "opciones": [
+      {
+        "nombre": "Color",
+        "valores": [
+          "Blanco",
+          "Mármol"
+        ]
+      }
+    ]
   },
   {
-    "id": "set-navideno",
-    "nombre": "Set navideño",
-    "categoria": "Navidad",
-    "precio": 18000,
-    "medidas": "Bandeja de 20 cm de diámetro · árbol de 15 cm de alto",
-    "colores": ["Árbol manteca", "Árbol verde", "Árbol blanco", "Bandeja tabaco"],
-    "descripcion": "Centro de mesa con pesebre para decorar la mesa de Navidad.",
-    "incluye": "Bandeja redonda, árbol con estrella, Sagrada Familia (11 cm), portavelas acanalado (5 cm) con velita LED",
-    "fotos": ["fotos/set-navideno-manteca.jpg", "fotos/set-navideno-verde.jpg", "fotos/set-navideno-blanco.jpg"],
-    "disponible": true
-  },
-  {
-    "id": "japandi-pino",
-    "nombre": "Set Japandi con pino",
-    "categoria": "Navidad",
-    "precio": 17000,
-    "medidas": "Base 19,7 × 12,3 cm · 15 cm de alto",
-    "colores": ["Árbol verde marino", "Árbol verde oliva", "Árbol blanco", "Bandeja tabaco", "Bandeja manteca"],
-    "descripcion": "Bandeja ovalada acanalada con árbol de pino, estilo japandi.",
-    "incluye": "Bandeja, árbol con estrella, cartel Feliz Navidad y portavelas con velita LED",
-    "fotos": ["fotos/japandi-pino-verde.jpg", "fotos/japandi-pino-blanco.jpg"],
-    "disponible": true
-  },
-  {
-    "id": "japandi-espiral",
-    "nombre": "Set Japandi espiral",
-    "categoria": "Navidad",
-    "precio": 14000,
-    "medidas": "Base 19,7 × 12,3 cm",
-    "colores": ["Bandeja tabaco"],
-    "descripcion": "La bandeja japandi con un arbolito espiral y portavelas.",
-    "incluye": "Bandeja, árbol espiral y portavelas con velita LED",
-    "fotos": ["fotos/japandi-espiral.jpg"],
-    "disponible": true
-  },
-  {
-    "id": "portadulces-papa-noel",
-    "nombre": "Portadulces Papá Noel",
-    "categoria": "Navidad",
-    "precio": 17000,
-    "precioTexto": "Grande $17.000 · Mini $4.500",
-    "medidas": "Grande 16,8 × 12 cm (entra un pan dulce) · Mini 8,2 × 6 cm",
-    "colores": [],
-    "descripcion": "Papá Noel para servir el pan dulce o los dulces de la mesa.",
+    "id": "bandeja-redonda-20-cm",
+    "nombre": "Bandeja redonda 20 cm",
+    "categoria": "Individuales",
+    "precio": 8500,
+    "medidas": "20 cm de diámetro · 2,4 cm de alto",
+    "descripcion": "",
     "incluye": "",
-    "fotos": ["fotos/portadulces.jpg"],
+    "fotos": [
+      "fotos/bandeja-redonda.jpg"
+    ],
+    "video": "",
     "disponible": true
   },
   {
-    "id": "bolita-con-nombre",
-    "nombre": "Bolita navideña con nombre",
-    "categoria": "Navidad",
-    "precio": 2500,
-    "medidas": "7,6 × 9 cm",
-    "colores": [],
-    "descripcion": "Adorno para el árbol con el nombre que elijas. Hay modelos calados, nórdicos y con borde.",
-    "incluye": "Nombre personalizado",
-    "fotos": ["fotos/bolitas.jpg"],
+    "id": "bandejita-japandi",
+    "nombre": "Bandejita Japandi",
+    "categoria": "Individuales",
+    "precio": 7000,
+    "medidas": "19,7 × 12,3 cm · 1,6 cm de alto",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [
+      "fotos/bandejita-japandi.jpg"
+    ],
+    "video": "",
     "disponible": true
+  },
+  {
+    "id": "bandeja-con-texturizado",
+    "nombre": "Bandeja con texturizado",
+    "categoria": "Individuales",
+    "precio": 8500,
+    "medidas": "19 cm de largo · 2 cm de alto",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "portavelas-con-velita-led",
+    "nombre": "Portavelas con velita LED",
+    "categoria": "Individuales",
+    "precio": 2500,
+    "medidas": "5 cm de diámetro · 2,2 cm de alto",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [
+      "fotos/portavelas.jpg"
+    ],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "hilador-de-patita",
+    "nombre": "Hilador de patita",
+    "categoria": "Individuales",
+    "precio": 12000,
+    "medidas": "15 cm de alto · base de 14 cm",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "hilador-sakura",
+    "nombre": "Hilador Sakura",
+    "categoria": "Individuales",
+    "precio": 13000,
+    "medidas": "15 cm de alto · base de 15 cm",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "hilador-de-corazones",
+    "nombre": "Hilador de corazones",
+    "categoria": "Individuales",
+    "precio": 8000,
+    "medidas": "17 cm de alto · base de 10 cm",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "ovillador-de-oveja",
+    "nombre": "Ovillador de oveja",
+    "categoria": "Individuales",
+    "precio": 13500,
+    "medidas": "9 cm de alto · base de 14 cm",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "tazon-de-hilo",
+    "nombre": "Tazón de hilo",
+    "categoria": "Individuales",
+    "precio": 14500,
+    "medidas": "10 cm de alto · base de 16 cm",
+    "descripcion": "",
+    "incluye": "",
+    "fotos": [],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "chopp-millonario-con-asa",
+    "nombre": "Chopp Millonario con asa",
+    "categoria": "Jarras y Vasos Choperos",
+    "precio": 0,
+    "medidas": "500 mL: 16 cm de alto, base 12 cm · 650 mL: 14 cm de alto, base 12,5 cm · 1 litro: 18 cm de alto, base 12,5 cm",
+    "descripcion": "Escudo y medallón en relieve, uno de cada lado, y detalles hasta en el asa y en la base. El de 1 litro se hace por encargo.",
+    "incluye": "Vaso metálico",
+    "fotos": [
+      "fotos/choperos/asa-1.jpg",
+      "fotos/choperos/asa-2.jpg",
+      "fotos/choperos/asa-3.jpg",
+      "fotos/choperos/asa-4.jpg",
+      "fotos/choperos/asa-5.jpg",
+      "fotos/choperos/asa-6.jpg"
+    ],
+    "video": "fotos/choperos/asa.mp4",
+    "disponible": true,
+    "variantes": [
+      {
+        "nombre": "500 mL",
+        "precio": 22000
+      },
+      {
+        "nombre": "650 mL",
+        "precio": 27000
+      },
+      {
+        "nombre": "1 litro",
+        "precio": 32000
+      }
+    ]
+  },
+  {
+    "id": "chopp-millonario-12-copas",
+    "nombre": "Chopp Millonario 12 copas",
+    "categoria": "Jarras y Vasos Choperos",
+    "precio": 0,
+    "medidas": "500 mL: 16 cm de alto, 9,3 cm de ancho · 1 litro: 17 cm de alto, 11,6 cm de ancho",
+    "descripcion": "Las 12 copas internacionales en relieve alrededor de la base, cada una con su año. En la espalda va el nombre y el número que elijas.",
+    "incluye": "Vaso metálico",
+    "fotos": [
+      "fotos/choperos/copas-1.jpg",
+      "fotos/choperos/copas-2.jpg",
+      "fotos/choperos/copas-3.jpg",
+      "fotos/choperos/copas-4.jpg",
+      "fotos/choperos/copas-5.jpg",
+      "fotos/choperos/copas-6.jpg",
+      "fotos/choperos/copas-7.jpg",
+      "fotos/choperos/copas-8.jpg"
+    ],
+    "video": "fotos/choperos/copas.mp4",
+    "disponible": true,
+    "variantes": [
+      {
+        "nombre": "500 mL",
+        "precio": 20000
+      },
+      {
+        "nombre": "1 litro",
+        "precio": 32000
+      }
+    ],
+    "personalizar": "Nombre y número (y qué letra te gusta)"
+  },
+  {
+    "id": "chopp-xeneize",
+    "nombre": "Chopp Xeneize",
+    "categoria": "Jarras y Vasos Choperos",
+    "precio": 0,
+    "medidas": "500 mL: 16 cm de alto · 1 litro: 17 cm de alto",
+    "descripcion": "Azul y oro, con asa y los parches en relieve: escudo, estrella, copas y el número. Contanos qué parches querés y lo armamos.",
+    "incluye": "Vaso metálico",
+    "fotos": [
+      "fotos/choperos/xeneize-1.jpg",
+      "fotos/choperos/xeneize-2.jpg",
+      "fotos/choperos/xeneize-3.jpg",
+      "fotos/choperos/xeneize-4.jpg",
+      "fotos/choperos/xeneize-5.jpg",
+      "fotos/choperos/xeneize-6.jpg",
+      "fotos/choperos/xeneize-7.jpg",
+      "fotos/choperos/xeneize-8.jpg"
+    ],
+    "video": "fotos/choperos/xeneize.mp4",
+    "disponible": true,
+    "variantes": [
+      {
+        "nombre": "500 mL",
+        "precio": 20000
+      },
+      {
+        "nombre": "1 litro",
+        "precio": 27000
+      }
+    ]
   }
 ]
