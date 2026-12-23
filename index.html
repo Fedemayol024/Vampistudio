@@ -45,12 +45,13 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .brand b{font:500 22px Fraunces,Georgia,serif;letter-spacing:.01em}
 .brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .links{display:flex;gap:26px}
-.links a{text-decoration:none;font-size:14px;font-weight:500;color:#3a3c37}
+.links a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;color:#3a3c37}
 .links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .pedido{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-size:14px;font-weight:600;white-space:nowrap}
 .pedido i{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
 .menu{display:none;width:44px;height:44px;border:0;background:none;font-size:22px}
-@media(max-width:900px){
+@media(max-width:1060px){nav .wrap{gap:18px}.links{gap:16px}}
+@media(max-width:940px){
   .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}
   .links a{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
   nav.abierto .links{display:flex}
@@ -105,23 +106,84 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .card .sin{font-size:13px;color:var(--tab)}
 .empty{color:var(--mut);padding:30px 0}
 
-/* Jarras y vasos choperos */
-.chop{background:var(--paper);border-bottom:1px solid var(--line)}
-.chop .lead{margin-top:16px}
-.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 28px;margin-top:40px}
-.ch{display:flex;flex-direction:column;gap:18px}
-.ch .vid{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--sand)}
-.ch .vid>img,.ch .vid>video{width:100%;height:100%;object-fit:cover}
-.ch .vid>video{object-fit:contain;background:#fff}
-.play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 6px 20px -6px rgba(0,0,0,.45)}
-.play svg{width:16px;height:16px;fill:var(--tab)}
-.ch h3{font-size:26px}
-.ch p{color:#3d3f3a;font-size:15px}
+/* Jarras y vasos choperos: pantalla propia, con el fondo del equipo */
+#choperos{display:none}
+.en-chop #choperos{display:block;min-height:80vh}
+.en-chop .hero,.en-chop .datos,.en-chop .buscar,.en-chop main>section:not(#choperos){display:none}
+.en-chop footer{position:relative}
+.fondos{display:none}
+.en-chop .fondos{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fondos>div{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
+[data-eq=millonario] .f-millonario,[data-eq=xeneize] .f-xeneize{opacity:1}
+.f-millonario{background:radial-gradient(rgba(20,20,20,.055) 1px,transparent 1.4px) 0 0/9px 9px,#fff}
+.f-millonario::before{content:"";position:absolute;left:50%;top:50%;width:clamp(120px,17vw,270px);height:240vmax;margin:-120vmax 0 0 calc(clamp(120px,17vw,270px)/-2);
+background:linear-gradient(90deg,#111 0 5px,#fff 5px 11px,#c4122d 11px calc(100% - 11px),#fff calc(100% - 11px) calc(100% - 5px),#111 calc(100% - 5px));
+transform:rotate(38deg) scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-eq=millonario] .f-millonario::before{transform:rotate(38deg)}
+.f-xeneize{background:radial-gradient(120% 90% at 50% 0,#14479f 0,#0a2c74 48%,#061d50 100%)}
+.f-xeneize i{position:absolute;inset:-120px;background-repeat:repeat}
+.f-xeneize i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23f6c21c'%3E%3Cpath id='e' transform='translate(30 30)' d='M0-9 2.6-3 9-2.5 4.2 1.8 5.7 8.2 0 4.8-5.7 8.2-4.2 1.8-9-2.5-2.6-3z'/%3E%3Cpath transform='translate(90 90)' d='M0-9 2.6-3 9-2.5 4.2 1.8 5.7 8.2 0 4.8-5.7 8.2-4.2 1.8-9-2.5-2.6-3z'/%3E%3C/g%3E%3C/svg%3E");background-size:120px;opacity:.55}
+.f-xeneize i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23ffe27a'%3E%3Cpath transform='translate(90 30) scale(.55)' d='M0-9 2.6-3 9-2.5 4.2 1.8 5.7 8.2 0 4.8-5.7 8.2-4.2 1.8-9-2.5-2.6-3z'/%3E%3Cpath transform='translate(30 90) scale(.55)' d='M0-9 2.6-3 9-2.5 4.2 1.8 5.7 8.2 0 4.8-5.7 8.2-4.2 1.8-9-2.5-2.6-3z'/%3E%3C/g%3E%3C/svg%3E");background-size:120px}
+@keyframes cielo{to{transform:translate(120px,120px)}}
+@keyframes titila{0%,100%{opacity:.25}50%{opacity:.9}}
+.anim [data-eq=xeneize] .f-xeneize i:nth-child(1){animation:cielo 26s linear infinite}
+.anim [data-eq=xeneize] .f-xeneize i:nth-child(2){animation:titila 3.6s ease-in-out infinite}
+.f-xeneize::after{content:"";position:absolute;left:0;right:0;top:66%;height:17vh;background:#f6c21c;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-eq=xeneize] .f-xeneize::after{transform:none}
+/* Los botones toman el color del equipo */
+.en-chop[data-eq=millonario]{--pine:#a80f26;--pine-2:#fbe9ec;--tab:#a80f26;--sand:#f3efec}
+.en-chop[data-eq=xeneize]{--pine:#0b2f7a;--pine-2:#e8eefb;--tab:#0b2f7a;--sand:#e9eefa}
+.en-chop .btn:not(.alt):hover{background:var(--ink)}
+.en-chop .bar{transition:background .5s ease}
+#choperos .wrap{padding-block:clamp(18px,2.4vw,32px) clamp(56px,8vw,96px)}
+#choperos.sec{padding-block:0}
+.chcab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:20px 24px;border-radius:6px;transition:color .4s ease,background .4s ease}
+.chcab .lead{margin-top:12px;transition:color .4s ease}
+[data-eq=millonario] .chcab{background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line)}
+[data-eq=xeneize] .chcab{background:rgba(6,29,80,.88);color:#fff}
+[data-eq=xeneize] .chcab .lead{color:#dbe5ff}
+.eqs{display:flex;flex-wrap:wrap;gap:10px}
+.eqs a{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:0 20px 0 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s ease}
+.eqs a:hover{transform:translateY(-2px)}
+.eqs a[aria-current]{box-shadow:0 0 0 3px var(--ink)}
+[data-eq=xeneize] .eqs a[aria-current]{box-shadow:0 0 0 3px #f6c21c}
+.eqs i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.16);flex:none}
+.eqs .s-todos{background:conic-gradient(#c4122d 0 25%,#fff 0 50%,#0a2c74 0 75%,#f6c21c 0)}
+.eqs .s-millonario{background:linear-gradient(128deg,#fff 0 36%,#c4122d 36% 64%,#fff 64%)}
+.eqs .s-xeneize{background:linear-gradient(#0a2c74 0 34%,#f6c21c 34% 66%,#0a2c74 66%)}
+.chg{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:24px}
+.ch{flex:0 1 calc(50% - 14px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 18px 44px -22px rgba(0,0,0,.5);transition:box-shadow .3s ease}
+.ch[hidden]{display:none}
+.ch.activa{box-shadow:0 0 0 3px var(--pine),0 24px 54px -20px rgba(0,0,0,.6)}
+[data-eq=xeneize] .ch.activa{box-shadow:0 0 0 3px #f6c21c,0 24px 54px -20px rgba(0,0,0,.6)}
+@media(min-width:561px){.chg.uno .ch{flex-basis:min(700px,100%)!important;grid-template-columns:290px minmax(0,1fr)}}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.anim .ch{animation:entra .5s ease both}
+.ch .vid{position:relative;aspect-ratio:9/16;min-height:100%;width:100%;background:#fff;overflow:hidden;cursor:pointer}
+.ch .vid>*{position:absolute}
+.ch .vid>img,.ch .vid>video,.ch .vid>.ph{inset:0;width:100%;height:100%;object-fit:cover}
+.ch .vid>video{object-fit:contain;background:#fff;opacity:0;transition:opacity .3s ease}
+.ch .vid.vio>video{opacity:1}
+.vbt{border:0;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 6px 20px -6px rgba(0,0,0,.5);display:grid;place-items:center;width:46px;height:46px;bottom:12px}
+.vbt svg{width:20px;height:20px;pointer-events:none}
+.vbt.pl{left:12px}.vbt.so{right:12px}
+.vbt.so[hidden]{display:none}
+.vbt .b,.activa .vid.anda .vbt .a{display:none}.activa .vid.anda .vbt .b{display:block}
+.vbt.so .s1,.con-son .vbt.so .s0{display:none}.con-son .vbt.so .s1{display:block}
+.ch .inf{display:flex;flex-direction:column;gap:12px;padding:20px 20px}
+.ch h3{font-size:23px}
+.ch p{color:#3d3f3a;font-size:15px;line-height:1.5}
 .tam{margin:0;border-top:1px solid var(--line)}
-.tam div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.tam dt{font-weight:500}.tam dd{margin:0;font-weight:600;white-space:nowrap}
-.ch .acc{margin-top:auto}
+.tam div{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tam dt{font-weight:600}.tam dd{margin:0;font-weight:600;white-space:nowrap}
+.tam small{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--mut)}
+.ch .acc{margin-top:auto;flex-wrap:wrap}
+.ch .acc .btn{flex:1 1 100%;min-height:48px}
+.ch .acc .btn.wsp{flex:1 1 0;gap:8px}
+.ch .acc .wsp svg{width:18px;height:18px}
 .ch .med{font-size:13px;color:var(--mut)}
+@media(max-width:1020px){.ch,.chg.uno .ch{flex-basis:100%}}
+@media(max-width:560px){.ch{grid-template-columns:1fr}.ch .vid{min-height:0;aspect-ratio:9/16}.chcab{padding:16px 14px}.eqs{gap:7px;flex-wrap:nowrap}.eqs a{min-height:44px;padding:0 10px 0 6px;font-size:13px;gap:6px}.eqs i{width:24px;height:24px}}
 .gal video{width:100%;height:100%;object-fit:contain;background:#fff}
 .hero .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border-radius:0;overflow:visible}
 .hm{position:relative;border:0;padding:0;border-radius:4px;overflow:hidden;background:var(--sand);text-align:left}
@@ -350,11 +412,12 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
+<div class="fondos" aria-hidden="true"><div class="f-millonario"></div><div class="f-xeneize"><i></i><i></i></div></div>
 <div class="bar" id="bar"></div>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#"><b>Vampi</b><span>Studio 3D</span></a>
   <div class="links" id="links">
-    <a href="#choperos" data-sec="Choperos">Jarras y vasos choperos</a>
+    <a href="#choperos" data-sec="Choperos">Jarras y choperos</a>
     <a href="#catalogo" data-ver="Sets" data-sec="Sets" hidden>Sets</a>
     <a href="#catalogo" data-ver="Individuales">Piezas individuales</a>
     <a href="#por-mayor">Por mayor</a>
@@ -397,10 +460,14 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 </div></section>
 
 <main>
-<section id="choperos" class="chop sec"><div class="wrap">
-  <p class="eyebrow">Hechos por encargo</p>
-  <h2 class="h2">Jarras y vasos choperos</h2>
-  <p class="lead">Tocá el video y miralos de todos lados. La jarra se imprime en 3D y adentro lleva un vaso metálico, que es donde va la bebida.</p>
+<section id="choperos" class="sec"><div class="wrap">
+  <div class="chcab">
+    <div>
+      <h2 class="h2">Jarras y vasos choperos</h2>
+      <p class="lead">Impresos en 3D por encargo, con vaso metálico adentro.</p>
+    </div>
+    <div class="eqs" id="eqs" role="group" aria-label="Elegí tu equipo"></div>
+  </div>
   <div class="chg" id="chg"><p class="empty">Cargando los chopps…</p></div>
 </div></section>
 
@@ -705,7 +772,7 @@ function verPedido() {
   d.onclick = e => {
     const t = e.target;
     if (t === d) { cerrar(d); return; }
-    if (t.dataset.seguir) { cerrar(d); if (!C.length) setTimeout(() => $('#catalogo').scrollIntoView(), 200); return; }
+    if (t.dataset.seguir) { cerrar(d); if (!C.length) setTimeout(() => { if (!document.body.classList.contains('en-chop')) $('#catalogo').scrollIntoView(); }, 200); return; }
     if (t.dataset.p) { C[+t.dataset.p].cant++; save(); verPedido(); }
     else if (t.dataset.m) { const i = C[+t.dataset.m]; if (i.cant > 1) i.cant--; else C.splice(+t.dataset.m, 1); save(); verPedido(); }
     else if (t.dataset.r) { C.splice(+t.dataset.r, 1); save(); verPedido(); }
@@ -770,46 +837,137 @@ function render() {
 
 const video = p => `<video src="${esc(p.video)}" poster="${esc((p.fotos || [])[0] || '')}" controls playsinline preload="none" aria-label="Video de ${esc(p.nombre)}"></video>`;
 // ---- Sección de jarras y vasos choperos ----
+// El equipo sale del nombre del producto. El fondo de cada uno está en los estilos (.f-millonario, .f-xeneize).
+const EQUIPOS = {
+  millonario: { nombre: 'Millonario', re: /millonari|river/i, alias: ['river'] },
+  xeneize: { nombre: 'Xeneize', re: /xeneiz|boca|boster/i, alias: ['boca'] }
+};
+const equipoDe = p => Object.keys(EQUIPOS).find(k => EQUIPOS[k].re.test(p.nombre)) || '';
+const SVG = (d, c) => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ALTAVOZ = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>';
+let equipo = 'todos', activa = null, sonido = false;
 function choperos() {
-  const L = P.filter(esChop); $('#choperos').hidden = !L.length;
-  $('#chg').innerHTML = L.map(p => `
-    <article class="ch" id="ch-${esc(p.id)}">
-      <div class="vid">${fotoTile(p)}${p.video ? `<button class="play" type="button" data-play="${esc(p.id)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Ver video</button>` : ''}</div>
-      <h3>${esc(p.nombre)}</h3>
-      ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
-      <dl class="tam">${(p.variantes && p.variantes.length ? p.variantes : [{ nombre: 'Precio', precio: p.precio }]).map(v => `<div><dt>${esc(v.nombre)}</dt><dd>${v.precio ? peso(v.precio) : 'Consultar'}</dd></div>`).join('')}</dl>
-      ${p.medidas ? `<div class="med">${esc(p.medidas)}</div>` : ''}
-      <div class="acc">
-        <button class="btn" type="button" data-id="${esc(p.id)}">Ver fotos y pedir</button>
-        <button class="wa-i" type="button" data-link="${esc(p.id)}" aria-label="Compartir ${esc(p.nombre)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
-        <a class="wa-i" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${ICON_WA}</a>
+  const L = P.filter(esChop), ks = Object.keys(EQUIPOS).filter(k => L.some(p => equipoDe(p) === k));
+  $('#eqs').innerHTML = [['todos', 'Todos', 'choperos'], ...ks.map(k => [k, EQUIPOS[k].nombre, k])].map(([k, n, h]) => `<a href="#${h}" data-eq-ir="${k}"><i class="s-${k}"></i>${n}</a>`).join('');
+  $('#chg').innerHTML = L.map(p => {
+    const med = String(p.medidas || '').split(' · '), vs = p.variantes && p.variantes.length ? p.variantes : [{ nombre: 'Precio', precio: p.precio }];
+    const de = v => { const m = med.find(x => norm(x).startsWith(norm(v.nombre) + ':')); return m ? m.slice(m.indexOf(':') + 1).trim() : ''; };
+    const porFila = p.medidas && vs.every(de);
+    return `
+    <article class="ch" id="ch-${esc(p.id)}" data-e="${equipoDe(p)}">
+      <div class="vid">${fotoTile(p)}${p.video ? `<video src="${esc(p.video)}" muted loop playsinline preload="none" aria-label="Video de ${esc(p.nombre)}"></video>
+        <button class="vbt pl" type="button" aria-label="Reproducir o pausar el video">${SVG('<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>', 'a')}${SVG('<path d="M8 5v14M16 5v14" stroke-width="3.5"/>', 'b')}</button>
+        <button class="vbt so" type="button" aria-label="Activar o silenciar el sonido">${SVG(ALTAVOZ + '<path d="m16 9.5 5 5M21 9.5l-5 5"/>', 's0')}${SVG(ALTAVOZ + '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>', 's1')}</button>` : ''}</div>
+      <div class="inf">
+        <h3>${esc(p.nombre)}</h3>
+        ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
+        <dl class="tam">${vs.map(v => `<div><dt>${esc(v.nombre)}</dt><dd>${v.precio ? peso(v.precio) : 'Consultar'}</dd>${porFila ? `<small>${esc(de(v))}</small>` : ''}</div>`).join('')}</dl>
+        ${p.medidas && !porFila ? `<div class="med">${esc(p.medidas)}</div>` : ''}
+        <div class="acc">
+          <button class="btn" type="button" data-id="${esc(p.id)}">Ver fotos y pedir</button>
+          <a class="btn alt wsp" href="${esc(wa(consulta(p)))}" target="_blank" rel="noopener">${ICON_WA}Consultar</a>
+          <button class="wa-i" type="button" data-link="${esc(p.id)}" aria-label="Compartir ${esc(p.nombre)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
+        </div>
       </div>
-    </article>`).join('');
+    </article>`; }).join('');
   marcarFotos($('#chg'));
+  document.querySelectorAll('#chg video').forEach(v => {
+    const c = v.parentElement; v.muted = true;
+    v.addEventListener('playing', () => c.classList.add('vio', 'anda'));
+    v.addEventListener('pause', () => c.classList.remove('anda'));
+    // Si el video no trae sonido, no mostramos el botón
+    v.addEventListener('timeupdate', function f() { if (v.currentTime < 1) return; v.removeEventListener('timeupdate', f); if (v.webkitAudioDecodedByteCount === 0) c.querySelector('.so').hidden = true; });
+  });
+  mirarCentro();
 }
+// Un solo video a la vez: cuando arranca uno, se pausa cualquier otro (también el de la ficha).
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+function arrancar(v) { v.muted = !sonido; const r = v.play(); if (r) r.catch(() => { if (v.muted || v !== videoDe(activa)) return; v.muted = true; v.play().catch(() => {}); }); }
+const videoDe = c => c && c.querySelector('video');
+function activar(c, tocar = true) {
+  if ($('#dlg').open || $('#carro').open) return;
+  if (c !== activa) {
+    if (activa) { activa.classList.remove('activa'); const a = videoDe(activa); if (a) a.pause(); }
+    activa = c; if (c) c.classList.add('activa');
+    pintar();
+  }
+  const v = videoDe(c); if (v && tocar && v.paused) arrancar(v);
+}
+function soltar() { if (activa) { const v = videoDe(activa); if (v) v.pause(); activa.classList.remove('activa'); activa = null; } }
+// Con "Todos", el fondo sigue al chopp que se está mirando.
+function pintar() { document.body.dataset.eq = !document.body.classList.contains('en-chop') ? '' : equipo !== 'todos' ? equipo : activa ? activa.dataset.e : ''; }
+const tranqui = () => matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+let espera;
+$('#chg').addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const c = e.target.closest('.ch'); clearTimeout(espera); if (!c || c === activa) return;
+  espera = setTimeout(() => activar(c, !tranqui()), 90);
+});
+// En el celular no hay mouse: se reproduce el que queda en el medio de la pantalla. Y si uno sale de la pantalla, se pausa.
+let obsVid;
+function mirarCentro() {
+  if (!('IntersectionObserver' in window)) return;
+  if (obsVid) obsVid.disconnect();
+  obsVid = new IntersectionObserver(es => es.forEach(x => {
+    const c = x.target.closest('.ch');
+    if (!x.isIntersecting) { const v = videoDe(c); if (v) v.pause(); }
+    else if (matchMedia('(hover: none)').matches && x.intersectionRatio >= .6) activar(c, !tranqui());
+  }), { threshold: [0, .6] });
+  document.querySelectorAll('#chg .vid').forEach(v => obsVid.observe(v));
+}
+document.addEventListener('visibilitychange', () => { const v = videoDe(activa); if (document.hidden && v) v.pause(); });
+// La pantalla de choperos se abre con #choperos, #millonario, #xeneize (o #river, #boca) y con el link de cada chopp.
+const linkActual = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } };
+function vista() {
+  const h = linkActual(), p = P.find(x => x.id === h), B = document.body.classList, antes = B.contains('en-chop');
+  let eq = h === 'choperos' ? 'todos' : Object.keys(EQUIPOS).find(k => k === h || EQUIPOS[k].alias.includes(h)) || '';
+  if (p && esChop(p)) eq = equipoDe(p) || 'todos';
+  else if (!P.length && /^chopp-/.test(h)) eq = 'todos';
+  if (P.length && !P.some(esChop)) eq = '';
+  B.toggle('en-chop', !!eq);
+  if (eq !== equipo || !eq) soltar();
+  equipo = eq || 'todos';
+  if (eq) {
+    let n = 0; document.querySelectorAll('#chg .ch').forEach(c => { c.hidden = eq !== 'todos' && c.dataset.e !== eq; if (!c.hidden) n++; });
+    $('#chg').classList.toggle('uno', n === 1);
+    document.querySelectorAll('[data-eq-ir]').forEach(a => a.dataset.eqIr === eq ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }
+  pintar();
+  if (!!eq !== antes) {
+    const s = !eq && h && document.getElementById(h);
+    if (s && s.matches('section')) s.scrollIntoView({ behavior: 'auto' }); else scrollTo({ top: 0, behavior: 'auto' });
+  }
+}
+function salirDeChoperos() { if (document.body.classList.contains('en-chop')) { history.pushState(null, '', '#catalogo'); vista(); } }
+vista();
 function aviso(txt, boton) {
   const t = $('#toast'); t.querySelector('span').textContent = txt; t.querySelector('button').hidden = !boton;
   t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 4500);
 }
 $('#chg').addEventListener('click', async e => {
-  const v = e.target.closest('[data-play]');
-  if (v) { const p = P.find(x => x.id === v.dataset.play); document.querySelectorAll('#chg video').forEach(x => x.pause());
-    const c = v.parentElement; c.innerHTML = video(p); const el = c.firstChild; el.focus(); el.play().catch(() => {}); return; }
+  const marco = e.target.closest('.vid');
+  if (marco) {
+    const c = marco.closest('.ch'), v = videoDe(c); if (!v) return open(c.id.slice(3));
+    if (e.target.closest('.so')) { sonido = !sonido; $('#chg').classList.toggle('con-son', sonido); if (c !== activa || v.paused) activar(c); v.muted = !sonido; return; }
+    if (c === activa && !v.paused) v.pause(); else activar(c);
+    return;
+  }
   const l = e.target.closest('[data-link]');
   if (l) { const p = P.find(x => x.id === l.dataset.link), url = location.origin + location.pathname + '#' + p.id;
     try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: p.nombre, url }); else { await navigator.clipboard.writeText(url); aviso('Link copiado: ' + p.nombre); } } catch {} return; }
   const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id);
 });
-// Links directos: .../#choperos lleva a la sección y .../#chopp-xeneize abre ese producto.
+// Links directos: .../#choperos abre la pantalla de choperos y .../#chopp-xeneize además abre ese producto.
 function irAlLink() {
-  const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
-  if (P.some(p => p.id === h)) { const s = $('#ch-' + CSS.escape(h)); if (s) s.scrollIntoView({ behavior: 'auto' }); open(h); return; }
-  const s = document.getElementById(h); if (s && s.matches('section')) s.scrollIntoView({ behavior: 'auto' });
+  const h = linkActual(); if (!h) return;
+  if (P.some(p => p.id === h)) { open(h); return; }
+  const s = document.getElementById(h); if (s && s.matches('section') && !document.body.classList.contains('en-chop')) s.scrollIntoView({ behavior: 'auto' });
 }
-addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (P.some(p => p.id === h)) irAlLink(); });
+addEventListener('hashchange', () => { vista(); const h = linkActual(); if (P.some(p => p.id === h)) open(h); });
 $('#dlg').addEventListener('close', () => $('#dlg').querySelectorAll('video').forEach(v => v.pause()));
 
 function open(id) {
+  document.querySelectorAll('#chg video').forEach(v => v.pause());
   const p = P.find(x => x.id === id); if (!p) return;
   const conCapas = !!capasDe(p, opciones(p).map(o => o.valores[0]));
   const fotos = p.fotos && p.fotos.length ? p.fotos : (conCapas ? [] : ['']);
@@ -940,7 +1098,7 @@ function fotosFijas() {
   if (hs.length) {
     const box = $('#hero-ph'); box.classList.toggle('duo', hs.length > 1);
     box.innerHTML = hs.map(h => `<button class="hm" type="button" data-id="${esc(h.id)}"${hs.length > 1 ? '' : ' style="width:100%;height:100%"'}>${foto(h.fotos[0], h.nombre)}<span><b>${esc(h.nombre)}</b>${precioCorto(h)}</span></button>`).join('');
-    box.onclick = e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); };
+    box.onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; const p = P.find(x => x.id === b.dataset.id); if (p && esChop(p)) location.hash = equipoDe(p) || 'choperos'; else open(b.dataset.id); };
   }
   const n = busca(CONFIG.nosotros) || P.filter(x => x.fotos && x.fotos.length)[1];
   if (n) $('#nos-ph').innerHTML = foto(n.fotos[0], n.nombre);
@@ -962,7 +1120,7 @@ function contactos() {
 
 // ---- Animaciones ----
 const MOV = document.documentElement.classList.contains('anim');
-const RV = '#choperos .eyebrow, #choperos .h2, #choperos .lead, #catalogo .cab, .card, .mayor .wrap>div:first-child>*, .escala, #como-comprar .eyebrow, #como-comprar .h2, .pasos>div, .nos .foto, .nos .txt>*, #contacto .eyebrow, #contacto .h2, .contacto, .datos .wrap>div';
+const RV = '#catalogo .cab, .card, .mayor .wrap>div:first-child>*, .escala, #como-comprar .eyebrow, #como-comprar .h2, .pasos>div, .nos .foto, .nos .txt>*, #contacto .eyebrow, #contacto .h2, .contacto, .datos .wrap>div';
 const obs = MOV ? new IntersectionObserver(es => {
   let k = 0;
   es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.style.setProperty('--d', Math.min(k++, 6) * 70 + 'ms'); el.classList.add('in'); obs.unobserve(el); });
@@ -1004,7 +1162,7 @@ if (CONFIG.email) {
   $('#wa-mayor').after(m);
 }
 if (CONFIG.admin) { $('#adm').href = CONFIG.admin; $('#adm').target = '_blank'; $('#adm').rel = 'noopener'; } else $('#adm').remove();
-document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tipo = b.dataset.t; render(); } });
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && b.dataset.t === 'Choperos') { location.hash = 'choperos'; return; } if (b) { tipo = b.dataset.t; render(); } });
 $('#links').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   if (a.dataset.ver) { tipo = a.dataset.ver; busq = ''; $('#bq').value = ''; render(); }
@@ -1057,7 +1215,7 @@ function marcar() {
 }
 function aplicar(q, t) {
   busq = q.trim(); tipo = t || $('#bscope').value; cerrarSug();
-  render(); $('#catalogo').scrollIntoView({ behavior: MOV ? 'smooth' : 'auto' });
+  salirDeChoperos(); render(); $('#catalogo').scrollIntoView({ behavior: MOV ? 'smooth' : 'auto' });
 }
 bq.addEventListener('input', () => { clearTimeout(tSug); tSug = setTimeout(sugerir, 110); if (!bq.value.trim() && busq) { busq = ''; render(); } });
 bq.addEventListener('focus', () => { if (bq.value.trim().length >= 2) sugerir(); });
@@ -1155,7 +1313,7 @@ Promise.all([leer(), capasListas]).then(([d]) => {
   // Primero los que tienen foto
   P = d.map((p, i) => ({ p, i })).sort((a, b) => (!tieneFoto(a.p) - !tieneFoto(b.p)) || a.i - b.i).map(x => x.p);
   if (demoCapas) P.unshift(demoCapas);
-  render(); choperos(); fotosFijas(); irAlLink();
+  render(); choperos(); fotosFijas(); vista(); irAlLink();
 }).catch(() => {
   $('#grid').innerHTML = '<p class="empty">No se pudo leer el catálogo. Probá de nuevo en un rato.</p>';
 });

@@ -20,7 +20,8 @@ Panel para administrar (sin tocar la planilla):
 Jarras y vasos choperos:
 - En la planilla, Catálogo = "Jarras y Vasos Choperos". Aparecen en su propia sección, con botón de video.
 - Video: poné el .mp4 en la columna Fotos junto con las fotos (ej.: choperos/asa-1.jpg, choperos/asa.mp4). Van en fotos/choperos/.
-- Links para mandar a clientes: vampistudio3d.com.ar/#choperos (todos) o vampistudio3d.com.ar/#chopp-xeneize (uno solo: el nombre en minúscula y con guiones).
+- Links para mandar a clientes: vampistudio3d.com.ar/#choperos (todos), /#millonario o /#xeneize (un equipo, también andan /#river y /#boca) y /#chopp-xeneize (un producto: el nombre en minúscula y con guiones).
+- El equipo sale del nombre del producto. Para sumar otro: agregarlo en EQUIPOS (index.html) y ponerle su fondo en los estilos (.f-nombre, .s-nombre).
 - Los Sets se esconden solos del menú cuando no hay ninguno con Mostrar = Sí.
 
 Cargar un producto nuevo sin planilla:
