@@ -177,7 +177,7 @@
     "nombre": "Chopp Millonario 12 copas",
     "categoria": "Jarras y Vasos Choperos",
     "precio": 0,
-    "medidas": "500 mL: 16 cm de alto, 9,3 cm de ancho · 1 litro: 17 cm de alto, 11,6 cm de ancho",
+    "medidas": "500 mL: 16 cm de alto, 9,3 cm de ancho · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto, 11,6 cm de ancho",
     "descripcion": "Las 12 copas internacionales en relieve alrededor de la base, cada una con su año. En la espalda va el nombre y el número que elijas.",
     "incluye": "Vaso metálico",
     "fotos": [
@@ -198,6 +198,10 @@
         "precio": 20000
       },
       {
+        "nombre": "650 mL",
+        "precio": 25000
+      },
+      {
         "nombre": "1 litro",
         "precio": 30000
       }
@@ -209,7 +213,7 @@
     "nombre": "Chopp Xeneize",
     "categoria": "Jarras y Vasos Choperos",
     "precio": 0,
-    "medidas": "500 mL: 16 cm de alto · 1 litro: 17 cm de alto",
+    "medidas": "500 mL: 16 cm de alto · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto",
     "descripcion": "Azul y oro, con asa y los parches en relieve: escudo, estrella, copas y el número. Contanos qué parches querés y lo armamos.",
     "incluye": "Vaso metálico",
     "fotos": [
@@ -228,6 +232,10 @@
       {
         "nombre": "500 mL",
         "precio": 20000
+      },
+      {
+        "nombre": "650 mL",
+        "precio": 23500
       },
       {
         "nombre": "1 litro",
