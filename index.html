@@ -106,33 +106,60 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .card .sin{font-size:13px;color:var(--tab)}
 .empty{color:var(--mut);padding:30px 0}
 
-/* Menú de secciones (inicio) */
-.ini{padding-block:clamp(18px,2.1vw,32px) clamp(36px,5vw,64px)}
-.ini h1{font-size:clamp(32px,4.4vw,54px);font-weight:400}
-.ini .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:clamp(18px,2.4vw,30px)}
-.ini .eyebrow{margin-bottom:10px}
-.hero.ini .lead{max-width:26em;margin:0 0 6px}
-.menu-sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(180px,15.2vw,236px);gap:14px;grid-auto-flow:dense}
-.ms{position:relative;overflow:hidden;border-radius:6px;background:var(--pine);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;isolation:isolate}
-.ms.gr{grid-column:span 2;grid-row:span 2}
-.ms>.im{position:absolute;inset:0;z-index:-2;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ms>.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ms>.im img:nth-child(2){clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
-.ms.gr>.im img:nth-child(1){width:56%}.ms.gr>.im img:nth-child(2){left:44%;width:56%;clip-path:polygon(21.5% 0,100% 0,100% 100%,0 100%)}
-.ms::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(12,14,12,.86) 0,rgba(12,14,12,.5) 34%,rgba(12,14,12,0) 68%)}
-a.ms:hover>.im{transform:scale(1.04)}
-.ms b{font:500 clamp(21px,2vw,26px)/1.1 Fraunces,Georgia,serif}
-.ms.gr b{font-size:clamp(28px,3.2vw,42px)}
-.ms span{font-size:14px;line-height:1.4;margin-top:6px;color:#eceae4}
-.ms.gr span{font-size:16px}
-.ms em{position:absolute;right:14px;top:14px;font-style:normal;font-size:12.5px;font-weight:600;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px}
-.ms.off{cursor:default;color:#fff}
-.ms.off>.im{filter:grayscale(1) brightness(.72)}
-.ms.off em{background:rgba(20,20,20,.78);color:#fff}
+/* Menú de secciones (inicio): paneles que se despliegan al entrar y se abren al pasar por encima */
+.ini{padding-block:clamp(16px,2vw,28px) clamp(28px,4vw,52px)}
+.ini h1{font-size:clamp(30px,3.6vw,48px);font-weight:400}
+.ini .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 40px;margin-bottom:clamp(14px,1.6vw,22px)}
+.hero.ini .lead{max-width:none;margin:0;font-size:16px}
+.menu-sec{display:flex;gap:10px;height:clamp(400px,calc(100svh - 298px),660px)}
+.ms{--ancho:min(620px,50vw);position:relative;overflow:hidden;flex:1 1 0;min-width:0;border-radius:8px;background:#1c1512;color:#fff;text-decoration:none;isolation:isolate;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.ms.ab{flex-grow:4.2}
+.ms.off{cursor:default}
+.ms .im{position:absolute;z-index:-2;top:0;bottom:0;left:50%;width:max(100%,var(--ancho));transform:translateX(-50%)}
+.ms .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ms .im.dos img{width:56%}
+.ms .im.dos img:nth-child(2){left:44%;clip-path:polygon(21.5% 0,100% 0,100% 100%,0 100%)}
+.ms::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,13,9,.92) 0,rgba(20,13,9,.55) 30%,rgba(20,13,9,.06) 62%)}
+.ms .tx{position:absolute;left:0;bottom:0;width:100%;padding:16px 14px;display:flex;flex-direction:column;align-items:flex-start}
+.ms b{font:500 clamp(20px,1.7vw,25px)/1.1 Fraunces,Georgia,serif;transition:font-size .45s cubic-bezier(.2,.7,.2,1)}
+.ms.ab b{font-size:clamp(30px,3.2vw,44px)}
+.ms.ab .tx{padding:20px 22px}
+.ms .mas{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.ms .mas>div{overflow:hidden;width:min(400px,38vw)}
+.ms.ab .mas{grid-template-rows:1fr;opacity:1;transition-delay:.12s}
+.ms p{margin:8px 0 0;font-size:16px;line-height:1.4;color:#f1e9dc}
+.ms .ir{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 4px;padding:0 20px;border-radius:999px;background:#fff;color:#1c1512;font-size:15px;font-weight:600}
+.ms small{margin-top:6px;font-size:13.5px;line-height:1.35;color:#ddd2c3}
+.ms.off .im{filter:grayscale(1) brightness(.62)}
+.ms.off small{color:#e4e0da}
+a.ms:focus-visible{outline:3px solid var(--tab);outline-offset:3px}
 .ms .lana{position:absolute;inset:0;background:#8f5527}
-.ms .lana svg{position:absolute;right:-8%;top:-14%;width:86%;height:auto}
-@media(max-width:900px){.menu-sec{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(168px,44vw,260px);gap:10px}.ms.gr{grid-row:span 1;grid-column:1/-1;}.ms{padding:15px}.menu-sec{grid-template-rows:clamp(230px,62vw,380px)}.ms span{font-size:13px}}
-@media(min-width:901px){.menu-sec .ms.solo{grid-column:span 2}}
+.ms .lana svg{position:absolute;left:50%;top:40%;height:88%;width:auto;transform:translate(-50%,-50%)}
+/* Al entrar: se despliegan uno tras otro */
+.anim .hero .menu-sec>.ms{animation:none}
+.anim .hero .menu-sec.desplegar>.ms{animation:desplegar .85s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*95ms)}
+.menu-sec.desplegar .tx{animation:asoma .5s ease-out both;animation-delay:calc(var(--i)*95ms + .42s)}
+@keyframes desplegar{from{clip-path:inset(0 0 100% 0 round 8px);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0 round 8px);transform:none}}
+@keyframes asoma{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Al elegir: el panel elegido ocupa todo y se pasa a la sección */
+.menu-sec.yendo .ms{flex-grow:.0001;opacity:0}
+.menu-sec.yendo .ms.va{flex-grow:1;opacity:1}
+.menu-sec.yendo{gap:0;pointer-events:none}
+@media(max-width:820px){
+  .menu-sec{flex-direction:column;gap:8px;height:clamp(430px,calc(100svh - 306px),640px)}
+  .ms,.ms.ab{flex-grow:1}.ms.off{flex-grow:.7}
+  .ms .im{left:0;width:100%;transform:none}
+  .ms::after{background:linear-gradient(to right,rgba(20,13,9,.88) 0,rgba(20,13,9,.55) 46%,rgba(20,13,9,.05) 82%)}
+  .ms .im img{object-position:var(--pm,50% 50%)!important}
+  .ms .tx,.ms.ab .tx{top:0;justify-content:center;padding:10px 18px}
+  .ms b,.ms.ab b{font-size:clamp(23px,6.6vw,28px)}
+  .ms .mas{display:none}
+  .ms small{margin-top:4px;font-size:14px}
+  a.ms::before{content:"›";position:absolute;right:14px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;background:#fff;color:#1c1512;font:600 22px/33px Inter,sans-serif;text-align:center}
+  .ms .lana svg{left:72%;top:50%;height:190%}
+  @keyframes desplegar{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+}
+@media(prefers-reduced-motion:reduce){.ms,.ms b,.ms .mas{transition:none}}
 /* Pantalla de cada sección */
 #catalogo{display:none}
 .en-cat #catalogo{display:block;padding-top:clamp(26px,3.4vw,46px)}
@@ -486,11 +513,8 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 
 <header class="hero ini"><div class="wrap" style="display:block;padding-block:0">
   <div class="top">
-    <div>
-      <p class="eyebrow">Impresión 3D · San Miguel de Tucumán</p>
-      <h1>¿Qué estás buscando?</h1>
-    </div>
-    <p class="lead">Elegí una sección. Todo lo imprimimos por encargo en nuestro taller.</p>
+    <h1>¿Qué estás buscando?</h1>
+    <p class="lead">Elegí una sección y entrá.</p>
   </div>
   <div class="menu-sec" id="menusec" role="navigation" aria-label="Secciones"></div>
 </div></header>
@@ -597,11 +621,12 @@ const CONFIG = {
   email: 'vampistudio3d@gmail.com', // mail para consultas y presupuestos por mayor. Vacío = no se muestra.
   ciudad: 'San Miguel de Tucumán',
   // Secciones del menú de inicio, en orden. Cada producto entra por la columna Catálogo de la planilla (el mismo nombre).
+  // abierta: true = la que aparece agrandada al entrar (en la compu).
   // Una sección sin productos con Mostrar = Sí no aparece; si tiene "fuera", se ve apagada con ese texto (temporada).
   secciones: [
-    { k: 'choperos', nombre: 'Jarras choperas', texto: 'Chopps en relieve, con vaso metálico adentro', fotos: ['choperos/copas-1.jpg', 'choperos/xeneize-1.jpg'] },
     { k: 'hogar', nombre: 'Hogar', texto: 'Bandejas, portavelas y decoración', fotos: ['bandeja-redonda.jpg'] },
-    { k: 'ano-nuevo', nombre: 'Año Nuevo', texto: 'Para recibir el 2027', fotos: ['ano-nuevo/vincha-2027.jpg'], pos: '50% 0', fuera: 'Fuera de temporada', fondo: 'anonuevo' },
+    { k: 'choperos', nombre: 'Jarras choperas', texto: 'Chopps en relieve, con vaso metálico adentro', fotos: ['choperos/copas-1.jpg', 'choperos/xeneize-1.jpg'], abierta: true },
+    { k: 'ano-nuevo', nombre: 'Año Nuevo', texto: 'Para recibir el 2027', fotos: ['ano-nuevo/vincha-2027.jpg'], pos: '50% 0', posCel: '50% 25%', fuera: 'Fuera de temporada', fondo: 'anonuevo' },
     { k: 'tejido', nombre: 'Tejido', texto: 'Hiladores, ovilladores y tazones de lana', fotos: [] },
     { k: 'navidad', nombre: 'Navidad', texto: 'Vuelve la próxima temporada', fotos: ['japandi-pino.jpg'], fuera: 'Fuera de temporada' }
   ],
@@ -1146,15 +1171,32 @@ const demoCapas = /[?&]demo-capas\b/.test(location.search) ? {
 
 // ---- Menú de secciones ----
 const LANA = '<div class="lana"><svg viewBox="0 0 200 200" fill="none" stroke="#f3dcc2" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="#b9753f"/><path d="M36 74c40-22 92-20 130 6M30 96c42-22 100-20 142 8M32 120c40-20 94-18 134 8M44 144c34-14 74-12 108 4M70 36c34 30 46 88 30 134M98 28c36 34 48 92 32 138M126 34c30 32 38 76 26 116M52 48c30 28 42 80 28 118M150 152c18 20 30 26 46 22"/></svg></div>';
+let menuHecho = '';
 function menuSecciones() {
   const cuenta = k => P.filter(p => seccionDe(p) === k).length, L = CONFIG.secciones.map(z => ({ ...z, n: cuenta(z.k) })).filter(z => z.n || z.fuera);
-  const chicas = L.length - 1;
-  $('#menusec').innerHTML = L.map((z, i) => {
-    const im = `<div class="im">${z.fotos.length ? z.fotos.map(f => `<img src="${esc(fotoUrl(f))}" alt=""${z.pos ? ` style="object-position:${z.pos}"` : ''}>`).join('') : LANA}</div>`, c = i === 0 ? ' gr' : i === chicas && chicas % 2 ? ' solo' : '';
-    return z.n ? `<a class="ms${c}" href="#${z.k}">${im}<em>${z.n} ${z.n === 1 ? 'modelo' : 'modelos'}</em><b>${esc(z.nombre)}</b><span>${esc(z.texto)}</span></a>`
-      : `<div class="ms off${c}" aria-disabled="true">${im}<em>${esc(z.fuera)}</em><b>${esc(z.nombre)}</b><span>${esc(z.k === 'navidad' ? z.texto : 'Vuelve la próxima temporada')}</span></div>`;
+  const m = $('#menusec'), firma = L.map(z => z.k + z.n).join();
+  if (firma === menuHecho) return;
+  const ab = (L.find(z => z.abierta && z.n) || L.find(z => z.n) || {}).k;
+  m.innerHTML = L.map((z, i) => {
+    const im = `<div class="im${z.fotos.length > 1 ? ' dos' : ''}">${z.fotos.length ? z.fotos.map(f => `<img src="${esc(fotoUrl(f))}" alt=""${z.pos ? ` style="object-position:${z.pos};--pm:${z.posCel || z.pos}"` : ''}>`).join('') : LANA}</div>`;
+    return z.n ? `<a class="ms${z.k === ab ? ' ab' : ''}" style="--i:${i}" href="#${z.k}">${im}<div class="tx"><b>${esc(z.nombre)}</b><small>${z.n} ${z.n === 1 ? 'modelo' : 'modelos'}</small><div class="mas"><div><p>${esc(z.texto)}</p><span class="ir">Entrar</span></div></div></div></a>`
+      : `<div class="ms off" style="--i:${i}">${im}<div class="tx"><b>${esc(z.nombre)}</b><small>${esc(z.fuera)}</small></div></div>`;
   }).join('');
+  if (!menuHecho && document.documentElement.classList.contains('anim')) { m.classList.add('desplegar'); setTimeout(() => m.classList.remove('desplegar'), 2200); }
+  menuHecho = firma;
   $('#navsec').innerHTML = L.filter(z => z.n).map(z => `<a href="#${z.k}">${esc(z.nombre)}</a>`).join('');
+}
+{
+  const m = $('#menusec'), abrir = e => { const x = e.target.closest('a.ms'); if (!x || x.classList.contains('ab')) return; m.querySelectorAll('.ab').forEach(y => y.classList.remove('ab')); x.classList.add('ab'); };
+  m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') abrir(e); });
+  m.addEventListener('focusin', abrir);
+  m.addEventListener('click', e => {
+    const x = e.target.closest('a.ms');
+    if (!x || e.ctrlKey || e.metaKey || e.shiftKey || !document.documentElement.classList.contains('anim')) return;
+    e.preventDefault(); if (m.classList.contains('yendo')) return;
+    m.classList.remove('desplegar'); m.classList.add('yendo'); x.classList.add('va');
+    setTimeout(() => { location.hash = x.getAttribute('href'); setTimeout(() => { m.classList.remove('yendo'); x.classList.remove('va'); }, 60); }, 430);
+  });
 }
 function fotosFijas() {
   const busca = n => P.find(x => x.nombre === n && x.fotos && x.fotos.length);

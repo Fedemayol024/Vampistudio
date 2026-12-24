@@ -25,6 +25,7 @@ Jarras y vasos choperos:
 
 Secciones (el menú del inicio):
 - Están en index.html, en CONFIG.secciones: jarras choperas, hogar, año nuevo, tejido y navidad.
+- Al entrar, los paneles se despliegan. En la compu se agranda el que se señala; en el celular son franjas. El orden es el de la lista y abierta: true marca el que arranca agrandado.
 - Cada producto entra por la columna Catálogo de la planilla: Jarras y Vasos Choperos, Hogar, Año Nuevo, Tejido o Navidad. Otra cosa va a Hogar.
 - Temporada: con todos los productos en Mostrar = No, Navidad y Año Nuevo se ven apagadas ("Fuera de temporada"). Al poner uno en Sí se prenden solas. Las demás secciones vacías no aparecen.
 - Links: /#hogar, /#ano-nuevo, /#tejido, /#navidad, /#catalogo (todo).
