@@ -2,7 +2,7 @@
   {
     "id": "porta-botella-dionysus",
     "nombre": "Porta botella Dionysus",
-    "categoria": "Individuales",
+    "categoria": "Hogar",
     "precio": 22000,
     "medidas": "25,3 × 13,5 × 17,1 cm (largo × prof. × alto)",
     "descripcion": "Figura de Dionisio que sostiene una botella de vino de 750 ml. Ideal para regalar o para el bar de casa.",
@@ -28,7 +28,7 @@
   {
     "id": "bandeja-redonda-20-cm",
     "nombre": "Bandeja redonda 20 cm",
-    "categoria": "Individuales",
+    "categoria": "Hogar",
     "precio": 8500,
     "medidas": "20 cm de diámetro · 2,4 cm de alto",
     "descripcion": "",
@@ -42,7 +42,7 @@
   {
     "id": "bandejita-japandi",
     "nombre": "Bandejita Japandi",
-    "categoria": "Individuales",
+    "categoria": "Hogar",
     "precio": 7000,
     "medidas": "19,7 × 12,3 cm · 1,6 cm de alto",
     "descripcion": "",
@@ -56,7 +56,7 @@
   {
     "id": "bandeja-con-texturizado",
     "nombre": "Bandeja con texturizado",
-    "categoria": "Individuales",
+    "categoria": "Hogar",
     "precio": 8500,
     "medidas": "19 cm de largo · 2 cm de alto",
     "descripcion": "",
@@ -68,7 +68,7 @@
   {
     "id": "portavelas-con-velita-led",
     "nombre": "Portavelas con velita LED",
-    "categoria": "Individuales",
+    "categoria": "Hogar",
     "precio": 2500,
     "medidas": "5 cm de diámetro · 2,2 cm de alto",
     "descripcion": "",
@@ -82,7 +82,7 @@
   {
     "id": "hilador-de-patita",
     "nombre": "Hilador de patita",
-    "categoria": "Individuales",
+    "categoria": "Tejido",
     "precio": 12000,
     "medidas": "15 cm de alto · base de 14 cm",
     "descripcion": "",
@@ -94,7 +94,7 @@
   {
     "id": "hilador-sakura",
     "nombre": "Hilador Sakura",
-    "categoria": "Individuales",
+    "categoria": "Tejido",
     "precio": 13000,
     "medidas": "15 cm de alto · base de 15 cm",
     "descripcion": "",
@@ -106,7 +106,7 @@
   {
     "id": "hilador-de-corazones",
     "nombre": "Hilador de corazones",
-    "categoria": "Individuales",
+    "categoria": "Tejido",
     "precio": 8000,
     "medidas": "17 cm de alto · base de 10 cm",
     "descripcion": "",
@@ -118,7 +118,7 @@
   {
     "id": "ovillador-de-oveja",
     "nombre": "Ovillador de oveja",
-    "categoria": "Individuales",
+    "categoria": "Tejido",
     "precio": 13500,
     "medidas": "9 cm de alto · base de 14 cm",
     "descripcion": "",
@@ -130,7 +130,7 @@
   {
     "id": "tazon-de-hilo",
     "nombre": "Tazón de hilo",
-    "categoria": "Individuales",
+    "categoria": "Tejido",
     "precio": 14500,
     "medidas": "10 cm de alto · base de 16 cm",
     "descripcion": "",
@@ -234,5 +234,33 @@
         "precio": 27000
       }
     ]
+  },
+  {
+    "id": "centro-de-mesa-feliz-ano-nuevo-2027",
+    "nombre": "Centro de mesa Feliz Año Nuevo 2027",
+    "categoria": "Año Nuevo",
+    "precio": 0,
+    "medidas": "Cartel: 14 cm de ancho y 10 cm de alto · Farol: 16 cm de alto · Florero: 10,5 cm de alto",
+    "descripcion": "Cartel, farol calado y florero en blanco y dorado para armar el centro de la mesa. La imagen es del diseño en 3D. El farol es solo para velita LED, nunca con fuego. El espejo, las flores y el moño se consultan aparte.",
+    "incluye": "Cartel, farol, florero y gemas doradas",
+    "fotos": [
+      "fotos/ano-nuevo/centro-de-mesa.jpg"
+    ],
+    "video": "",
+    "disponible": true
+  },
+  {
+    "id": "vincha-2027",
+    "nombre": "Vincha 2027",
+    "categoria": "Año Nuevo",
+    "precio": 0,
+    "medidas": "14,6 cm de alto y 16 cm de ancho, talle adulto",
+    "descripcion": "Vincha dorada con el 2027 y dos estrellas para la noche de fin de año. La imagen es del diseño en 3D. No es para chicos.",
+    "incluye": "",
+    "fotos": [
+      "fotos/ano-nuevo/vincha-2027.jpg"
+    ],
+    "video": "",
+    "disponible": true
   }
 ]

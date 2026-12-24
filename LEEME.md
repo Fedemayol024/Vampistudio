@@ -22,7 +22,12 @@ Jarras y vasos choperos:
 - Video: poné el .mp4 en la columna Fotos junto con las fotos (ej.: choperos/asa-1.jpg, choperos/asa.mp4). Van en fotos/choperos/.
 - Links para mandar a clientes: vampistudio3d.com.ar/#choperos (todos), /#millonario o /#xeneize (un equipo, también andan /#river y /#boca) y /#chopp-xeneize (un producto: el nombre en minúscula y con guiones).
 - El equipo sale del nombre del producto. Para sumar otro: agregarlo en EQUIPOS (index.html) y ponerle su fondo en los estilos (.f-nombre, .s-nombre).
-- Los Sets se esconden solos del menú cuando no hay ninguno con Mostrar = Sí.
+
+Secciones (el menú del inicio):
+- Están en index.html, en CONFIG.secciones: jarras choperas, hogar, año nuevo, tejido y navidad.
+- Cada producto entra por la columna Catálogo de la planilla: Jarras y Vasos Choperos, Hogar, Año Nuevo, Tejido o Navidad. Otra cosa va a Hogar.
+- Temporada: con todos los productos en Mostrar = No, Navidad y Año Nuevo se ven apagadas ("Fuera de temporada"). Al poner uno en Sí se prenden solas. Las demás secciones vacías no aparecen.
+- Links: /#hogar, /#ano-nuevo, /#tejido, /#navidad, /#catalogo (todo).
 
 Cargar un producto nuevo sin planilla:
 1. Sacá o elegí las fotos, achicalas a unos 1000 px y guardalas en fotos/ (ej.: mate-1.jpg).
