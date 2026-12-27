@@ -297,7 +297,7 @@
     "precio": 19000,
     "medidas": "Bandeja: 19 cm de largo · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
     "descripcion": "La bandeja Japandi acanalada con el cartel y el florerito, para recibir el Año Nuevo.",
-    "incluye": "Bandeja Japandi, florerito con flores, cartel Feliz Año Nuevo 2027",
+    "incluye": "Bandeja Japandi, florerito con flores, cartel Feliz Año Nuevo 2027, velita LED",
     "opciones": [
       {
         "nombre": "Color de la bandeja",
@@ -326,6 +326,6 @@
       "fotos/ano-nuevo/vincha-2027.jpg"
     ],
     "video": "",
-    "disponible": true
+    "disponible": false
   }
 ]
