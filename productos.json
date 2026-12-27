@@ -235,24 +235,49 @@
       },
       {
         "nombre": "650 mL",
-        "precio": 23500
+        "precio": 24000
       },
       {
         "nombre": "1 litro",
-        "precio": 27000
+        "precio": 28000
       }
     ]
   },
   {
-    "id": "centro-de-mesa-feliz-ano-nuevo-2027",
-    "nombre": "Centro de mesa Feliz Año Nuevo 2027",
+    "id": "centro-de-mesa-2027-con-bandeja-espejada",
+    "nombre": "Centro de mesa 2027 con bandeja espejada",
     "categoria": "Año Nuevo",
-    "precio": 0,
-    "medidas": "Cartel: 14 cm de ancho y 10 cm de alto · Farol: 16 cm de alto · Florero: 10,5 cm de alto",
-    "descripcion": "Cartel, farol calado y florero en blanco y dorado para armar el centro de la mesa. La imagen es del diseño en 3D. El farol es solo para velita LED, nunca con fuego. El espejo, las flores y el moño se consultan aparte.",
-    "incluye": "Cartel, farol, florero y gemas doradas",
+    "precio": 25000,
+    "medidas": "Bandeja: 21 cm de diámetro · Fanal: 15,5 cm de alto y 7 cm de ancho · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
+    "descripcion": "Recibí el Año Nuevo con la mesa lista. El fanal de estrellas se ilumina con una velita LED (nunca con fuego).",
+    "incluye": "Bandeja redonda espejada, fanal de estrellas con velita LED, florerito con flores, cartel Feliz Año Nuevo 2027",
     "fotos": [
-      "fotos/ano-nuevo/centro-de-mesa.jpg"
+      "fotos/ano-nuevo/centro-espejado-1.jpg",
+      "fotos/ano-nuevo/centro-espejado-2.jpg"
+    ],
+    "video": "fotos/ano-nuevo/centro-de-mesa-2027.mp4",
+    "disponible": true
+  },
+  {
+    "id": "centro-de-mesa-2027-con-bandeja-japandi",
+    "nombre": "Centro de mesa 2027 con bandeja Japandi",
+    "categoria": "Año Nuevo",
+    "precio": 19000,
+    "medidas": "Bandeja: 19 cm de largo · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
+    "descripcion": "La bandeja Japandi acanalada con el cartel y el florerito, para recibir el Año Nuevo.",
+    "incluye": "Bandeja Japandi, florerito con flores, cartel Feliz Año Nuevo 2027",
+    "opciones": [
+      {
+        "nombre": "Color de la bandeja",
+        "valores": [
+          "Tabaco",
+          "Manteca"
+        ]
+      }
+    ],
+    "fotos": [
+      "fotos/ano-nuevo/centro-japandi-1.jpg",
+      "fotos/ano-nuevo/centro-japandi-2.jpg"
     ],
     "video": "",
     "disponible": true
