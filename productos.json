@@ -244,6 +244,38 @@
     ]
   },
   {
+    "id": "chopp-xeneize-retro",
+    "nombre": "Chopp Xeneize Retro",
+    "categoria": "Jarras y Vasos Choperos",
+    "precio": 0,
+    "medidas": "500 mL: 16 cm de alto y 14 cm con asa · 650 mL: 14 cm de alto y 15 cm con asa · 1 litro: 17 cm de alto y 16 cm con asa",
+    "descripcion": "La camiseta retro hecha chopp: escudo grande en relieve adelante, el 10 atrás y escudos dorados alrededor de la base. Va con Maradona 10 o con tu nombre y tu número.",
+    "incluye": "Vaso metálico",
+    "fotos": [
+      "fotos/choperos/retro-1.jpg",
+      "fotos/choperos/retro-2.jpg",
+      "fotos/choperos/retro-3.jpg",
+      "fotos/choperos/retro-4.jpg"
+    ],
+    "video": "fotos/choperos/retro.mp4",
+    "disponible": true,
+    "variantes": [
+      {
+        "nombre": "500 mL",
+        "precio": 22000
+      },
+      {
+        "nombre": "650 mL",
+        "precio": 25000
+      },
+      {
+        "nombre": "1 litro",
+        "precio": 30000
+      }
+    ],
+    "personalizar": "Nombre y número (Maradona 10 o el tuyo)"
+  },
+  {
     "id": "centro-de-mesa-2027-con-bandeja-espejada",
     "nombre": "Centro de mesa 2027 con bandeja espejada",
     "categoria": "Año Nuevo",
