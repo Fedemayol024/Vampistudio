@@ -80,6 +80,46 @@
     "disponible": true
   },
   {
+    "id": "calendario-de-escritorio-con-nombre",
+    "nombre": "Calendario de escritorio con nombre",
+    "categoria": "Oficina",
+    "precio": 30000,
+    "medidas": "22 cm de largo · 9 cm de fondo · 11,5 cm de alto",
+    "descripcion": "Calendario con portalapiceras y tu nombre en relieve. Cada día cambiás la tarjeta y te sirve para todos los años. Las imágenes son del diseño en 3D. Las lapiceras no van incluidas.",
+    "incluye": "Base con tu nombre, portalapiceras y tarjetas de meses y números",
+    "fotos": [
+      "fotos/oficina/calendario-rosa-y-fucsia.jpg",
+      "fotos/oficina/calendario-en-el-escritorio.jpg",
+      "fotos/oficina/calendario-medidas.jpg",
+      "fotos/oficina/calendario-lila-y-violeta.jpg",
+      "fotos/oficina/calendario-bordo-y-rosa.jpg",
+      "fotos/oficina/calendario-rosa-y-dorado.jpg",
+      "fotos/oficina/calendario-azul-y-celeste.jpg",
+      "fotos/oficina/calendario-negro-y-rojo.jpg",
+      "fotos/oficina/calendario-verde-y-manteca.jpg",
+      "fotos/oficina/calendario-tabaco-y-manteca.jpg",
+      "fotos/oficina/calendario-frente.jpg"
+    ],
+    "video": "fotos/oficina/calendario.mp4",
+    "disponible": true,
+    "opciones": [
+      {
+        "nombre": "Color",
+        "valores": [
+          "Rosa y fucsia",
+          "Lila y violeta",
+          "Bordó y rosa",
+          "Rosa y dorado",
+          "Azul y celeste",
+          "Negro y rojo",
+          "Verde y manteca",
+          "Tabaco y manteca"
+        ]
+      }
+    ],
+    "personalizar": "Nombre para el calendario"
+  },
+  {
     "id": "hilador-de-patita",
     "nombre": "Hilador de patita",
     "categoria": "Tejido",

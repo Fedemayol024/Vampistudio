@@ -445,6 +445,13 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
 .orden select{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 14px;font-size:15px;color:var(--ink)}
 .herr{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:-8px 0 24px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.aps{display:flex;gap:22px;margin:4px 0 14px;border-bottom:1px solid rgba(0,0,0,.12)}
+.aps[hidden]{display:none}
+.aps button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 2px;min-height:44px;font:inherit;color:inherit;opacity:.65;cursor:pointer}
+.aps button[aria-pressed=true]{opacity:1;border-color:currentColor;font-weight:600}
+.aps small{opacity:.7}
+.apt{grid-column:1/-1;margin:14px 0 0;font-size:24px}
+.apt:first-child{margin-top:0}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
 .chip small{color:var(--mut);margin-left:6px}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -551,6 +558,7 @@ nav .buscar .wrap{display:block;min-height:0;padding-block:10px}
     <div class="seg" role="group" aria-label="Secciones"></div>
   </div>
   <p class="expl" id="expl"></p>
+  <div class="aps" id="aps" role="group" aria-label="Apartados" hidden></div>
   <div class="herr"><div class="chips" id="chips"></div><span class="meta" id="cuantos" aria-live="polite"></span></div>
   <div class="busca-act" id="busact" hidden></div>
   <div class="grid" id="grid"><p class="empty">Cargando productos…</p></div>
@@ -624,7 +632,9 @@ const CONFIG = {
   // abierta: true = la que aparece agrandada al entrar (en la compu).
   // Una sección sin productos con Mostrar = Sí no aparece; si tiene "fuera", se ve apagada con ese texto (temporada).
   secciones: [
-    { k: 'hogar', nombre: 'Hogar', texto: 'Bandejas, portavelas y decoración', fotos: ['bandeja-redonda.jpg'] },
+    { k: 'hogar', nombre: 'Hogar', texto: 'Decoración, escritorio y regalos con nombre', fotos: ['oficina/calendario-azul-y-celeste.jpg'], pos: '40% 50%', posCel: '50% 52%',
+      // Apartados: en la columna Catálogo se escribe el nombre del apartado (ej. Oficina). Lo que diga solo Hogar va al primero.
+      apartados: [ { k: 'decoracion', nombre: 'Decoración' }, { k: 'oficina', nombre: 'Oficina' } ] },
     { k: 'choperos', nombre: 'Jarras choperas', texto: 'Chopps en relieve, con vaso metálico adentro', fotos: ['choperos/copas-1.jpg', 'choperos/xeneize-1.jpg'], abierta: true },
     { k: 'ano-nuevo', nombre: 'Año Nuevo', texto: 'Para recibir el 2027', fotos: ['ano-nuevo/portada.jpg'], pos: '50% 50%', posCel: '50% 55%', fuera: 'Fuera de temporada', fondo: 'anonuevo' },
     { k: 'tejido', nombre: 'Tejido', texto: 'Hiladores, ovilladores y tazones de lana', fotos: [] },
@@ -686,6 +696,10 @@ const esChop = p => /choper/i.test(p.categoria || '') || /^chopp?\b/i.test(p.nom
 const clave = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const seccionDe = p => { if (esChop(p)) return 'choperos'; const c = clave(p.categoria), x = CONFIG.secciones.find(z => c === z.k || c === clave(z.nombre)); return x ? x.k : 'hogar'; };
 const seccion = k => CONFIG.secciones.find(z => z.k === k);
+// Apartado de cada producto dentro de su sección (Hogar: Decoración, Oficina).
+const apartadoDe = p => { const A = (seccion(seccionDe(p)) || {}).apartados; if (!A) return ''; const c = clave(p.categoria); return (A.find(a => c === a.k || c === clave(a.nombre)) || A[0]).k; };
+const seccionDeApartado = k => CONFIG.secciones.find(z => (z.apartados || []).some(a => a.k === k));
+let apar = '';
 const placeholder = () => '<div class="none"><span><b>V</b>Foto próximamente</span></div>';
 const foto = (src, nombre) => `<img src="${esc(src)}" alt="${esc(nombre)}" loading="lazy" data-f="1">`;
 document.addEventListener('error', e => {
@@ -886,7 +900,12 @@ function render() {
   $('#bscope').innerHTML = '<option value="Todo">Todo el catálogo</option>' + vivas.map(z => `<option value="${z.k}">${esc(z.nombre)}</option>`).join(''); $('#bscope').value = tipo;
   $('#sec-t').textContent = sec ? sec.nombre : busq ? 'Buscar en todo el catálogo' : 'Todo lo que hacemos';
   $('#expl').textContent = sec ? sec.texto + '.' : 'Todo lo que imprimimos.';
-  const base = sec ? P.filter(p => seccionDe(p) === tipo) : P;
+  const deSec = sec ? P.filter(p => seccionDe(p) === tipo) : P;
+  const aps = ((sec && sec.apartados) || []).map(a => ({ ...a, n: deSec.filter(p => apartadoDe(p) === a.k).length })).filter(a => a.n);
+  if (!aps.some(a => a.k === apar)) apar = '';
+  $('#aps').hidden = aps.length < 2;
+  $('#aps').innerHTML = aps.length < 2 ? '' : [{ k: '', nombre: 'Todo', n: deSec.length }, ...aps].map(a => `<button type="button" data-ap="${a.k}" aria-pressed="${a.k === apar}">${esc(a.nombre)} <small>${a.n}</small></button>`).join('');
+  const base = apar ? deSec.filter(p => apartadoDe(p) === apar) : deSec;
   let list = toks.length ? base.filter(p => coincide(p, toks)) : base.slice();
   $('#chips').innerHTML = Object.entries(FILTROS).map(([k, f]) => { const n = list.filter(f.f).length;
     return n || F.has(k) ? `<button type="button" class="chip" data-f="${k}" aria-pressed="${F.has(k)}">${f.t}<small>${n}</small></button>` : ''; }).join('');
@@ -900,7 +919,10 @@ function render() {
   const ba = $('#busact'); ba.hidden = !busq;
   if (busq) ba.innerHTML = `<span>Resultados para “<b>${esc(busq)}</b>”</span><button type="button" data-clr="1">Borrar búsqueda</button>`;
   const enTodo = toks.length && tipo !== 'Todo' ? P.filter(p => coincide(p, toks)).length : 0;
-  $('#grid').innerHTML = list.length ? list.map(tarjeta).join('')
+  // Sin filtros, la sección se muestra separada por apartados, con su título.
+  const separar = !apar && aps.length > 1 && !toks.length && !F.size && orden === 'dest';
+  $('#grid').innerHTML = separar ? aps.slice().reverse().map(a => `<h3 class="apt">${esc(a.nombre)}</h3>` + list.filter(p => apartadoDe(p) === a.k).map(tarjeta).join('')).join('')
+    : list.length ? list.map(tarjeta).join('')
     : `<p class="empty">${toks.length ? 'No encontramos “' + esc(busq) + '” acá.' : 'No hay productos con esos filtros.'}${enTodo ? ` <button class="btn alt" type="button" data-todo="1" style="margin-left:8px">Ver ${enTodo} en todo el catálogo</button>` : ''}</p>`;
   revelar($('#grid')); marcarFotos($('#grid'));
 }
@@ -995,10 +1017,11 @@ function vista(buscarEnTipo) {
   if (p && esChop(p)) eq = equipoDe(p) || 'todos';
   else if (!P.length && /^chopp-/.test(h)) eq = 'todos';
   if (P.length && !P.some(esChop)) eq = '';
-  let cat = '';
+  let cat = ''; if (!p) apar = seccionDeApartado(h) ? h : '';
   if (!eq) {
     if (h === 'catalogo') cat = buscarEnTipo || 'Todo';
     else if (p) cat = seccionDe(p);
+    else if (seccionDeApartado(h)) { cat = seccionDeApartado(h).k; }
     else if (seccion(h) && h !== 'choperos' && (!P.length || P.some(x => seccionDe(x) === h))) cat = h;
   }
   B.toggle('en-chop', !!eq); B.toggle('en-cat', !!cat);
@@ -1090,6 +1113,11 @@ function open(id) {
     const k = r.name.slice(1), h = d.querySelector('input[type=hidden][data-o="' + k + '"]');
     h.value = r.value; d.querySelector('[data-ov="' + k + '"]').textContent = r.value;
     h.dispatchEvent(new Event('change'));
+  }));
+  // Si el nombre del archivo de una foto termina con el color elegido (calendario-rosa-y-fucsia.jpg), la galería va a esa foto.
+  if (!conCapas) d.querySelectorAll('[data-o]').forEach(s => s.addEventListener('change', () => {
+    const k = fotos.findIndex(f => f.replace(/\.\w+$/, '').endsWith('-' + slug(s.value)));
+    if (k >= 0) g.scrollTo({ left: k * g.clientWidth, behavior: 'smooth' });
   }));
   if (conCapas) {
     const elegidos = () => opciones(p).map((o, k) => { const s = d.querySelector('[data-o="' + k + '"]'); return s ? s.value : o.valores[0]; });
@@ -1273,6 +1301,7 @@ $('#grid').addEventListener('click', e => {
   if (e.target.closest('[data-todo]')) { tipo = 'Todo'; render(); return; }
   const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id);
 });
+$('#aps').addEventListener('click', e => { const b = e.target.closest('[data-ap]'); if (!b) return; if (busq) { apar = b.dataset.ap; render(); } else location.hash = b.dataset.ap || tipo; });
 $('#chips').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (!c) return; const k = c.dataset.f; F.has(k) ? F.delete(k) : F.add(k); render(); });
 $('#orden').addEventListener('change', e => { orden = e.target.value; render(); });
 $('#busact').addEventListener('click', e => { if (e.target.closest('[data-clr]')) { busq = ''; $('#bq').value = ''; render(); } });
