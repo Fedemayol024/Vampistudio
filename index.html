@@ -568,6 +568,11 @@ nav{transition:box-shadow .3s ease}
 .anim dialog#carro[open]{animation:lado .35s cubic-bezier(.2,.7,.2,1)}
 .anim dialog#carro.saliendo{animation:ladoSale .22s ease forwards}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+dialog.cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--ink);overflow:hidden}
+.ci{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 12px max(16px,env(safe-area-inset-bottom))}
+.ci video{flex:0 1 auto;min-height:0;height:calc(100% - 78px);max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:20px;background:#2b1216}
+.ci .btn{flex:none;min-height:3.4rem;padding:0 1.6em;background:#fff;color:var(--ink);font-size:1.15rem}
+.ci .btn svg{width:1.1em;height:1.1em;margin-right:.45em}
 </style>
 <script>{const h=document.documentElement;if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)h.classList.add('anim');try{if(localStorage.getItem('vampi-letra')==='1')h.classList.add('grande')}catch{}}</script>
 </head>
@@ -707,6 +712,7 @@ nav{transition:box-shadow .3s ease}
   <button id="flot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg>Mi pedido<i id="flotn" hidden>0</i></button>
 </div>
 <dialog id="dlg" aria-label="Producto"></dialog>
+<dialog id="cine" class="cine" aria-label="Video del producto"></dialog>
 <dialog id="carro" aria-label="Mi pedido"></dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button">Ver pedido</button></div>
 
@@ -1315,9 +1321,9 @@ function open(id, enVideo) {
   const alMover = () => { const i = cual(); if ($('#min')) $('#min').querySelectorAll('button').forEach((b, k) => { const on = k === i; if (on && b.getAttribute('aria-current') !== 'true') { const m = $('#min'); m.scrollTo({ left: b.offsetLeft - m.offsetLeft - m.clientWidth / 2 + 34, behavior: 'smooth' }); } b.setAttribute('aria-current', on); }); if ($('#vervid')) $('#vervid').hidden = i === nV; if (i !== nV && dV) dV.firstChild.pause(); };
   g.addEventListener('scroll', () => { clearTimeout(g._t); g._t = setTimeout(alMover, 70); }, { passive: true });
   if ($('#pv')) { const N = g.children.length; $('#pv').onclick = () => irA((cual() - 1 + N) % N); $('#nx').onclick = () => irA((cual() + 1) % N); }
-  if ($('#min')) $('#min').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; irA(+b.dataset.l); if (+b.dataset.l === nV) dV.firstChild.play().catch(() => {}); };
-  if ($('#vervid')) $('#vervid').onclick = () => { irA(nV); dV.firstChild.play().catch(() => {}); };
-  if (enVideo && dV) { g.scrollLeft = nV * g.clientWidth; alMover(); dV.firstChild.play().catch(() => {}); }
+  if ($('#min')) $('#min').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; if (+b.dataset.l === nV) cine(p); else irA(+b.dataset.l); };
+  if ($('#vervid')) $('#vervid').onclick = () => cine(p);
+  if (enVideo && dV) cine(p);
   d.onkeydown = e => { if (e.target.matches('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
   d.querySelectorAll('.sw input[name=vr]').forEach(r => r.addEventListener('change', () => { $('#o-var').value = r.value; const v = p.variantes[+r.value]; d.querySelector('[data-vn]').textContent = v.nombre; const x = $('#d-pr'); x.classList.remove('varios'); x.textContent = v.precio ? peso(v.precio) : 'Consultar'; $('#o-var').dispatchEvent(new Event('change')); }));
   if (p.variantes && p.variantes.length) { const x = $('#d-pr'); x.classList.remove('varios'); x.textContent = p.variantes[0].precio ? peso(p.variantes[0].precio) : 'Consultar'; }
@@ -1436,6 +1442,14 @@ function videosInicio() {
   $('#vids').innerHTML = L.slice(0, 12).map(p => `<button class="vd" type="button" data-v="${esc(p.id)}"><span class="ph">${foto(p.fotos[0], p.nombre)}<span class="tv">${ICON_PLAY}Ver video</span></span><b>${esc(p.nombre)}</b><span class="pr">${precioTarj(p)}</span></button>`).join('');
   revelar($('#vids')); marcarFotos($('#vids'));
 }
+// El video se abre grande, a pantalla completa, con un botón claro para salir.
+function cine(p) {
+  const c = $('#cine'); document.querySelectorAll('video').forEach(v => v.pause());
+  c.innerHTML = `<div class="ci">${video(p).replace('preload="none"', 'preload="auto"')}<button class="btn" type="button">${ICON_X}Cerrar video</button></div>`;
+  c.showModal(); c.querySelector('video').play().catch(() => {});
+}
+$('#cine').addEventListener('click', e => { if (!e.target.closest('video')) $('#cine').close(); });
+$('#cine').addEventListener('close', () => { $('#cine').innerHTML = ''; });
 $('#vids').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) open(b.dataset.v, true); });
 $('#navsec').addEventListener('click', e => { if (e.target.id !== 'ircat') return; e.preventDefault(); if (linkActual()) { history.pushState(null, '', location.pathname); vista(); } $('#categorias').scrollIntoView({ behavior: MOV ? 'smooth' : 'auto' }); });
 
