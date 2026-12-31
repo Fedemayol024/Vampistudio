@@ -1453,7 +1453,9 @@ let gataViva = false, hebraLista = false;
 // La hebra naranja sale de la patita y dibuja el borde del buscador.
 function tenderHebra(anima) {
   const E = $('#escena'), c = $('#bus-inicio .caja'), g = $('#gata'), S = $('#hebra'); if (!c || !E.offsetWidth || !hebraLista && !anima) return;
-  const e = E.getBoundingClientRect(), q = c.getBoundingClientRect(), k = g.offsetWidth / 1060, x0 = g.offsetLeft + 843 * k, y0 = g.offsetTop + 651 * k, x = q.left - e.left + 1.5, y = q.top - e.top + 1.5, w = q.width - 3, h = q.height - 3, R = h / 2, G = Math.max(3.6, 9.6 * k);
+  // Se mide sin contar la animación de entrada, así el trazo cae justo sobre el borde aunque el celular sea lento.
+  let X0 = 0, Y0 = 0; for (let n = c, o; n && n !== E; n = o) { o = n.offsetParent; X0 += n.offsetLeft; Y0 += n.offsetTop; if (o && o !== E) { X0 += o.clientLeft; Y0 += o.clientTop; } }
+  const e = E.getBoundingClientRect(), r = c.getBoundingClientRect(), fr = v => v - Math.round(v), q = { left: e.left + X0 + fr(r.left - e.left - X0), top: e.top + Y0 + fr(r.top - e.top - Y0), width: c.offsetWidth, height: c.offsetHeight }, k = g.offsetWidth / 1060, x0 = g.offsetLeft + 843 * k, y0 = g.offsetTop + 651 * k, x = q.left - e.left + 1.5, y = q.top - e.top + 1.5, w = q.width - 3, h = q.height - 3, R = h / 2, G = Math.max(3.6, 9.6 * k);
   const der = q.left - e.left > x0;   // en la compu el buscador queda al costado; en el celular, abajo
   const xm = Math.min(x + w - R - 4, Math.max(x + w * .8, x0 + 240 * k)), a = (X, Y) => `A${R} ${R} 0 0 1 ${X} ${Y}`;
   const G0 = $('#globo'), yb = Math.min(y - 24, G0.offsetTop + G0.offsetHeight + 22);   // pasa por debajo del globito
