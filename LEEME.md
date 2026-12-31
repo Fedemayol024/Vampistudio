@@ -1,59 +1,58 @@
-# Catálogo Vampi Studio 3D (sitio estático)
+# Vampi Studio 3D · vampistudio3d.com.ar
 
 Archivos:
-- index.html: la página. No hace falta tocarla, salvo el número de WhatsApp (CONFIG, al principio del script) y el texto del aviso (dejalo vacío '' para ocultarlo).
-- productos.json: la lista de productos.
-- fotos/: las fotos. Opcional: fotos/logo.jpg aparece al lado del nombre.
+- index.html: la página. Casi nunca hace falta tocarla.
+- fotos/: fotos y videos, ordenados por categoría (hogar, religion, oficina, escolares, tejido, choperos, ano-nuevo). En fotos/vampi está la gatita y en fotos/categorias los dibujos de la portada.
+- letras/: las tipografías.
+- productos.json: copia de respaldo del catálogo. La web la usa solo si no puede leer la planilla.
 
-Catálogo desde la planilla de Google (lo recomendado):
-- La web puede leer los productos de la planilla "Vampi Studio 3D - Catálogo web" (pestaña Catálogo). La pestaña "Cómo usar" explica cada columna.
-- Para activarlo: en la planilla, Archivo > Compartir > Publicar en la web, elegir la pestaña Catálogo y "Valores separados por comas (.csv)", Publicar. Copiar ese link y pegarlo en index.html, en CONFIG, como planilla: 'link'. Se sube una sola vez a GitHub.
-- Después se edita solo la planilla: precios, productos nuevos, Mostrar Sí/No, catálogo de temporada. La web se actualiza sola en unos 5 minutos.
-- Si la planilla no se puede leer, la web usa productos.json como respaldo.
-- Ojo: publicar la pestaña la deja visible para cualquiera con el link. No pongas ahí nada privado (pedidos, costos, datos de clientes).
+## Cargar o cambiar productos
 
-Panel para administrar (sin tocar la planilla):
-- Link "Administrar" al pie de la página. Abre el panel "Panel catálogo Vampi" (Apps Script de la planilla, código en la carpeta admin/).
-- Entra quien tenga permiso de edición en la planilla (Federico y su mamá). La primera vez Google pide autorizar el panel y avisa que la app no está verificada: es nuestra, se acepta con "Configuración avanzada" > "Ir a Panel catálogo Vampi".
-- Desde ahí se agregan, editan, ocultan y borran productos, y se suben fotos desde el celular (quedan en la carpeta de Drive "Vampi Studio 3D - Fotos web").
+Se hace en la planilla de Google "Vampi Studio 3D - Catálogo web", pestaña Catálogo (la pestaña "Cómo usar" explica cada columna). La web se actualiza sola en unos 5 minutos.
+- También está el link "Administrar" al pie de la página: abre el panel para agregar, editar, ocultar y subir fotos desde el celular. Entran Federico y su mamá.
+- La pestaña Catálogo es pública para cualquiera que tenga el link: no poner ahí costos, pedidos ni datos de clientes.
 
-Jarras y vasos choperos:
-- En la planilla, Catálogo = "Jarras y Vasos Choperos". Aparecen en su propia sección, con botón de video.
-- Video: poné el .mp4 en la columna Fotos junto con las fotos (ej.: choperos/asa-1.jpg, choperos/asa.mp4). Van en fotos/choperos/.
-- Links para mandar a clientes: vampistudio3d.com.ar/#choperos (todos), /#millonario o /#xeneize (un equipo, también andan /#river y /#boca) y /#chopp-xeneize (un producto: el nombre en minúscula y con guiones).
-- El equipo sale del nombre del producto. Para sumar otro: agregarlo en EQUIPOS (index.html) y ponerle su fondo en los estilos (.f-nombre, .s-nombre).
+Categorías (columna Catálogo de la planilla):
+- Hogar, y adentro sus tipos: Bandejas, Arbolitos, Decoración. Se escribe el tipo. Lo que diga solo Hogar va a Decoración.
+- Religión, Oficina, Proyectos escolares, Jarras y Vasos Choperos, Tejido, Año Nuevo, Navidad.
+- Una categoría sin productos con Mostrar = Sí no aparece en la portada. Navidad se prende sola al poner un producto en Sí.
+- Año Nuevo se apaga sola después del 6/1/2027 (hasta, en CONFIG.secciones de index.html). El año que viene hay que cambiar esa fecha.
 
-Secciones (el menú del inicio):
-- Están en index.html, en CONFIG.secciones: jarras choperas, hogar, año nuevo, tejido y navidad.
-- Al entrar, los paneles se despliegan. En la compu se agranda el que se señala; en el celular son franjas. El orden es el de la lista y abierta: true marca el que arranca agrandado.
-- Cada producto entra por la columna Catálogo de la planilla: Jarras y Vasos Choperos, Hogar, Año Nuevo, Tejido o Navidad. Otra cosa va a Hogar.
-- Apartados de Hogar: Decoración y Oficina. En la columna Catálogo se escribe Oficina (lo que dice solo Hogar va a Decoración). Link directo: /#oficina.
-- Fotos por color: si el archivo termina con el color (calendario-negro-y-rojo.jpg) y el producto tiene ese color para elegir, al tocarlo la galería muestra esa foto.
-- Temporada: con todos los productos en Mostrar = No, Navidad y Año Nuevo se ven apagadas ("Fuera de temporada"). Al poner uno en Sí se prenden solas. Las demás secciones vacías no aparecen.
-- Links: /#hogar, /#ano-nuevo, /#tejido, /#navidad, /#catalogo (todo).
+Precio: solo el número. Si se escribe un texto (Precio según el tamaño), se ve ese texto y en el pedido figura a confirmar.
+Colores: nombre y código, por ejemplo Tabaco #8a5a30. Para dos colores: Verde y tabaco #2f7f3b/#8a5a30.
+Foto por color: si el archivo termina con el nombre del color (bandeja-redonda-blanco.webp), al tocar ese color la galería va a esa foto.
+Video: se suma el .mp4 en la columna Fotos. En la ficha aparece el botón "Ver video".
 
-Cargar un producto nuevo sin planilla:
-1. Sacá o elegí las fotos, achicalas a unos 1000 px y guardalas en fotos/ (ej.: mate-1.jpg).
-2. Abrí la página con #cargar al final de la dirección, completá el formulario y tocá "Copiar bloque".
-3. Pegá el bloque al final de productos.json, antes del ], con una coma después del producto anterior.
-4. Subí productos.json y las fotos nuevas (en GitHub: Add file > Upload files > Commit). En un minuto se actualiza.
+## Links para mandar a clientes
 
-Para sacar un producto sin borrarlo: "disponible": false.
-Tamaños con precio distinto: "variantes": [{"nombre": "Grande", "precio": 17000}, {"nombre": "Mini", "precio": 4500}].
-Opciones que elige el cliente (aparecen como listas en el producto): "opciones": [{"nombre": "Color del árbol", "valores": ["Verde", "Blanco"]}]. Si no ponés opciones y el producto tiene más de un color, se ofrece "Color".
-Producto personalizado: "personalizar": "Nombre para la bolita" (el cliente tiene que escribirlo para agregarlo).
-Precio a confirmar: "precioTexto": "Desde $5.000" (en el pedido figura como "a confirmar").
+- Categorías: /#hogar, /#bandejas, /#arbolitos, /#religion, /#oficina, /#proyectos-escolares, /#choperos, /#tejido, /#ano-nuevo, /#catalogo (todo).
+- Equipos: /#millonario (o /#river) y /#xeneize (o /#boca).
+- Un producto: su nombre en minúscula y con guiones, por ejemplo /#sagrada-familia o /#bandeja-redonda-20-cm.
 
-Pedido por WhatsApp: el cliente agrega productos con "Agregar al pedido", lo ve en "Mi pedido" (abajo a la derecha) y lo manda por WhatsApp con el total estimado. El pedido queda guardado en su celular hasta que lo borre.
+## Buscador
 
-Fotos que el catálogo espera y todavía no están (copialas de Drive > Instagram Vampi Studio):
-- set-navideno-manteca.jpg, set-navideno-verde.jpg, set-navideno-blanco.jpg (Post 1 - Set navideño)
-- japandi-pino-verde.jpg, japandi-pino-blanco.jpg, japandi-espiral.jpg (Post 2 - Bandeja Japandi)
-- portadulces.jpg, bolitas.jpg (carpetas de Facebook en la compu)
+Busca por nombre, descripción, medidas, colores y categoría. No le importan los acentos y perdona errores de tipeo (vandeja, maketa). En CONFIG.secciones, "palabras" son otras formas en que la gente puede buscar esos productos: no se ven, se pueden agregar más.
 
-Probarlo en la compu: abrir index.html directo no lee el JSON. Usá `python -m http.server` dentro de la carpeta y entrá a http://localhost:8000
+## La portada
 
-## Publicar con dominio propio (vampistudio3d.com.ar)
+- Vampi sale del dibujo del logo (fotos/vampi/gata.webp). Sigue con la mirada al dedo o al mouse, parpadea y mueve la cola. Si el celular no lo soporta, o la persona pidió menos movimiento, se ve quieta.
+- El orden, el color y el texto de las categorías están en CONFIG.secciones. El dibujo de cada una va en fotos/categorias.
+- "Letra más grande" agranda toda la página y queda guardado en ese celular o compu.
+- El micrófono del buscador aparece solo en los navegadores que lo permiten (Chrome).
+
+## Jarras y vasos choperos
+
+Tienen su propia pantalla, con el fondo del equipo. El equipo sale del nombre del producto. Para sumar otro: agregarlo en EQUIPOS (index.html) y ponerle su fondo en los estilos (.f-nombre, .s-nombre).
+
+## Precios en los videos
+
+Los videos muestran el precio al final. Si cambia un precio, además de la planilla hay que cambiar el video de ese producto. En la carpeta de la compu quedó también cada video sin precio.
+
+## Probar en la compu
+
+Abrir index.html directo no lee el catálogo. Hay que correr `python -m http.server` en la carpeta y entrar a http://localhost:8000
+
+## Dominio propio: cómo se configuró
 
 1. Dominio: buscá si vampistudio3d.com.ar está libre en nic.ar y registralo por Trámites a Distancia (CUIT/CUIL y clave fiscal nivel 2). Si elegís otro nombre, cambialo en las líneas og:url y og:image de index.html.
 2. GitHub: creá la cuenta, un repositorio público llamado tuusuario.github.io, subí todo con Add file > Upload files > Commit changes, y en Settings > Pages elegí Deploy from a branch, main, / (root).
@@ -67,3 +66,5 @@ Probarlo en la compu: abrir index.html directo no lee el JSON. Usá `python -m h
    - CNAME  www  tuusuario.github.io
 6. Esperá (puede tardar hasta 24 h). Cuando aparezca, tildá Enforce HTTPS en Settings > Pages.
 7. Probá la vista previa pegando el link en el depurador de Facebook (Sharing Debugger) o en un chat de WhatsApp.
+
+Cada cambio que se sube a la rama main se publica solo en un minuto o dos.

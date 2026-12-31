@@ -1,371 +1,835 @@
 [
-  {
-    "id": "porta-botella-dionysus",
-    "nombre": "Porta botella Dionysus",
-    "categoria": "Hogar",
-    "precio": 22000,
-    "medidas": "25,3 × 13,5 × 17,1 cm (largo × prof. × alto)",
-    "descripcion": "Figura de Dionisio que sostiene una botella de vino de 750 ml. Ideal para regalar o para el bar de casa.",
-    "incluye": "",
-    "fotos": [
-      "fotos/dionysus-marmol-1.jpg",
-      "fotos/dionysus-blanco-1.jpg",
-      "fotos/dionysus-marmol-2.jpg",
-      "fotos/dionysus-blanco-2.jpg"
-    ],
-    "video": "",
-    "disponible": true,
-    "opciones": [
-      {
-        "nombre": "Color",
-        "valores": [
-          "Blanco",
-          "Mármol"
-        ]
-      }
+ {
+  "id": "porta-botella-dionysus",
+  "nombre": "Porta botella Dionysus",
+  "categoria": "Decoración",
+  "precio": 22000,
+  "medidas": "25,3 cm de largo · 13,5 cm de fondo · 17,1 cm de alto",
+  "descripcion": "Figura de Dionisio que sostiene una botella de vino de 750 ml. Para regalar o para el bar de casa. La botella no está incluida. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/dionysus-blanco.webp",
+   "fotos/hogar/dionysus-en-uso.webp",
+   "fotos/hogar/dionysus-medidas.webp",
+   "fotos/hogar/dionysus-marmol.webp"
+  ],
+  "video": "fotos/hogar/dionysus.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Mármol #eceae4"
     ]
-  },
-  {
-    "id": "bandeja-redonda-20-cm",
-    "nombre": "Bandeja redonda 20 cm",
-    "categoria": "Hogar",
-    "precio": 8500,
-    "medidas": "20 cm de diámetro · 2,4 cm de alto",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [
-      "fotos/bandeja-redonda.jpg"
-    ],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "bandejita-japandi",
-    "nombre": "Bandejita Japandi",
-    "categoria": "Hogar",
-    "precio": 7000,
-    "medidas": "19,7 × 12,3 cm · 1,6 cm de alto",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [
-      "fotos/bandejita-japandi.jpg"
-    ],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "bandeja-con-texturizado",
-    "nombre": "Bandeja con texturizado",
-    "categoria": "Hogar",
-    "precio": 8500,
-    "medidas": "19 cm de largo · 2 cm de alto",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "portavelas-con-velita-led",
-    "nombre": "Portavelas con velita LED",
-    "categoria": "Hogar",
-    "precio": 2500,
-    "medidas": "5 cm de diámetro · 2,2 cm de alto",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [
-      "fotos/portavelas.jpg"
-    ],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "calendario-de-escritorio-con-nombre",
-    "nombre": "Calendario de escritorio con nombre",
-    "categoria": "Oficina",
-    "precio": 30000,
-    "medidas": "22 cm de largo · 9 cm de fondo · 11,5 cm de alto",
-    "descripcion": "Calendario con portalapiceras y tu nombre en relieve. Cada día cambiás la tarjeta y te sirve para todos los años. Las imágenes son del diseño en 3D. Las lapiceras no van incluidas.",
-    "incluye": "Base con tu nombre, portalapiceras y tarjetas de meses y números",
-    "fotos": [
-      "fotos/oficina/calendario-rosa-y-fucsia.jpg",
-      "fotos/oficina/calendario-en-el-escritorio.jpg",
-      "fotos/oficina/calendario-medidas.jpg",
-      "fotos/oficina/calendario-lila-y-violeta.jpg",
-      "fotos/oficina/calendario-bordo-y-rosa.jpg",
-      "fotos/oficina/calendario-rosa-y-dorado.jpg",
-      "fotos/oficina/calendario-azul-y-celeste.jpg",
-      "fotos/oficina/calendario-negro-y-rojo.jpg",
-      "fotos/oficina/calendario-verde-y-manteca.jpg",
-      "fotos/oficina/calendario-tabaco-y-manteca.jpg",
-      "fotos/oficina/calendario-frente.jpg"
-    ],
-    "video": "fotos/oficina/calendario.mp4",
-    "disponible": true,
-    "opciones": [
-      {
-        "nombre": "Color",
-        "valores": [
-          "Rosa y fucsia",
-          "Lila y violeta",
-          "Bordó y rosa",
-          "Rosa y dorado",
-          "Azul y celeste",
-          "Negro y rojo",
-          "Verde y manteca",
-          "Tabaco y manteca"
-        ]
-      }
-    ],
-    "personalizar": "Nombre para el calendario"
-  },
-  {
-    "id": "hilador-de-patita",
-    "nombre": "Hilador de patita",
-    "categoria": "Tejido",
-    "precio": 12000,
-    "medidas": "15 cm de alto · base de 14 cm",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "hilador-sakura",
-    "nombre": "Hilador Sakura",
-    "categoria": "Tejido",
-    "precio": 13000,
-    "medidas": "15 cm de alto · base de 15 cm",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "hilador-de-corazones",
-    "nombre": "Hilador de corazones",
-    "categoria": "Tejido",
-    "precio": 8000,
-    "medidas": "17 cm de alto · base de 10 cm",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "ovillador-de-oveja",
-    "nombre": "Ovillador de oveja",
-    "categoria": "Tejido",
-    "precio": 13500,
-    "medidas": "9 cm de alto · base de 14 cm",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "tazon-de-hilo",
-    "nombre": "Tazón de hilo",
-    "categoria": "Tejido",
-    "precio": 14500,
-    "medidas": "10 cm de alto · base de 16 cm",
-    "descripcion": "",
-    "incluye": "",
-    "fotos": [],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "chopp-millonario-con-asa",
-    "nombre": "Chopp Millonario con asa",
-    "categoria": "Jarras y Vasos Choperos",
-    "precio": 0,
-    "medidas": "500 mL: 16 cm de alto, base 12 cm · 650 mL: 14 cm de alto, base 12,5 cm · 1 litro: 18 cm de alto, base 12,5 cm",
-    "descripcion": "Escudo y medallón en relieve, uno de cada lado, y detalles hasta en el asa y en la base. El de 1 litro se hace por encargo.",
-    "incluye": "Vaso metálico",
-    "fotos": [
-      "fotos/choperos/asa-1.jpg",
-      "fotos/choperos/asa-2.jpg",
-      "fotos/choperos/asa-3.jpg",
-      "fotos/choperos/asa-4.jpg",
-      "fotos/choperos/asa-5.jpg",
-      "fotos/choperos/asa-6.jpg"
-    ],
-    "video": "fotos/choperos/asa.mp4",
-    "disponible": true,
-    "variantes": [
-      {
-        "nombre": "500 mL",
-        "precio": 22000
-      },
-      {
-        "nombre": "650 mL",
-        "precio": 27000
-      },
-      {
-        "nombre": "1 litro",
-        "precio": 32000
-      }
+   }
+  ]
+ },
+ {
+  "id": "arbol-pino-con-estrella",
+  "nombre": "Árbol pino con estrella",
+  "categoria": "Arbolitos",
+  "precio": 9000,
+  "medidas": "15 cm de alto · 10 cm de ancho",
+  "descripcion": "Un pino de cuatro pisos con estrella. Queda lindo todo el año en un estante, un escritorio o una mesa. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/arbol-pino-verde-y-tabaco.webp",
+   "fotos/hogar/arbol-pino-en-uso.webp",
+   "fotos/hogar/arbol-pino-medidas.webp",
+   "fotos/hogar/arbol-pino-blanco-y-dorado.webp",
+   "fotos/hogar/arbol-pino-manteca-y-tabaco.webp",
+   "fotos/hogar/arbol-pino-rosa-y-blanco.webp"
+  ],
+  "video": "fotos/hogar/arbol-pino.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Verde y tabaco #2f7f3b/#8a5a30",
+     "Blanco y dorado #f3f0e8/#c8962c",
+     "Manteca y tabaco #e6d6b2/#8a5a30",
+     "Rosa y blanco #ee9fb6/#f3f0e8"
     ]
-  },
-  {
-    "id": "chopp-millonario-12-copas",
-    "nombre": "Chopp Millonario 12 copas",
-    "categoria": "Jarras y Vasos Choperos",
-    "precio": 0,
-    "medidas": "500 mL: 16 cm de alto, 9,3 cm de ancho · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto, 11,6 cm de ancho",
-    "descripcion": "Las 12 copas internacionales en relieve alrededor de la base, cada una con su año. En la espalda va el nombre y el número que elijas.",
-    "incluye": "Vaso metálico",
-    "fotos": [
-      "fotos/choperos/copas-1.jpg",
-      "fotos/choperos/copas-2.jpg",
-      "fotos/choperos/copas-3.jpg",
-      "fotos/choperos/copas-4.jpg",
-      "fotos/choperos/copas-5.jpg",
-      "fotos/choperos/copas-6.jpg",
-      "fotos/choperos/copas-7.jpg",
-      "fotos/choperos/copas-8.jpg"
-    ],
-    "video": "fotos/choperos/copas.mp4",
-    "disponible": true,
-    "variantes": [
-      {
-        "nombre": "500 mL",
-        "precio": 20000
-      },
-      {
-        "nombre": "650 mL",
-        "precio": 25000
-      },
-      {
-        "nombre": "1 litro",
-        "precio": 30000
-      }
-    ],
-    "personalizar": "Nombre y número (y qué letra te gusta)"
-  },
-  {
-    "id": "chopp-xeneize",
-    "nombre": "Chopp Xeneize",
-    "categoria": "Jarras y Vasos Choperos",
-    "precio": 0,
-    "medidas": "500 mL: 16 cm de alto · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto",
-    "descripcion": "Azul y oro, con asa y los parches en relieve: escudo, estrella, copas y el número. Contanos qué parches querés y lo armamos.",
-    "incluye": "Vaso metálico",
-    "fotos": [
-      "fotos/choperos/xeneize-1.jpg",
-      "fotos/choperos/xeneize-2.jpg",
-      "fotos/choperos/xeneize-3.jpg",
-      "fotos/choperos/xeneize-4.jpg",
-      "fotos/choperos/xeneize-5.jpg",
-      "fotos/choperos/xeneize-6.jpg",
-      "fotos/choperos/xeneize-7.jpg",
-      "fotos/choperos/xeneize-8.jpg"
-    ],
-    "video": "fotos/choperos/xeneize.mp4",
-    "disponible": true,
-    "variantes": [
-      {
-        "nombre": "500 mL",
-        "precio": 20000
-      },
-      {
-        "nombre": "650 mL",
-        "precio": 24000
-      },
-      {
-        "nombre": "1 litro",
-        "precio": 28000
-      }
+   }
+  ]
+ },
+ {
+  "id": "arbolito-espiral-con-estrella",
+  "nombre": "Arbolito espiral con estrella",
+  "categoria": "Arbolitos",
+  "precio": 3000,
+  "medidas": "14,5 cm de alto · 7,3 cm de ancho",
+  "descripcion": "Finito y en espiral, con la estrella en la punta. Solo o en grupo con los otros arbolitos. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/arbolito-espiral-manteca-y-tabaco.webp",
+   "fotos/hogar/arbolito-espiral-medidas.webp",
+   "fotos/hogar/arbolito-espiral-blanco-y-dorado.webp",
+   "fotos/hogar/arbolito-espiral-verde-y-dorado.webp",
+   "fotos/hogar/arbolito-espiral-negro-y-dorado.webp"
+  ],
+  "video": "fotos/hogar/arbolito-espiral.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Manteca y tabaco #e6d6b2/#8a5a30",
+     "Blanco y dorado #f3f0e8/#c8962c",
+     "Verde y dorado #2f7f3b/#c8962c",
+     "Negro y dorado #262626/#c8962c"
     ]
-  },
-  {
-    "id": "chopp-xeneize-retro",
-    "nombre": "Chopp Xeneize Retro",
-    "categoria": "Jarras y Vasos Choperos",
-    "precio": 0,
-    "medidas": "500 mL: 16 cm de alto y 14 cm con asa · 650 mL: 14 cm de alto y 15 cm con asa · 1 litro: 17 cm de alto y 16 cm con asa",
-    "descripcion": "La camiseta retro hecha chopp: escudo grande en relieve adelante, el 10 atrás y escudos dorados alrededor de la base. Va con Maradona 10 o con tu nombre y tu número.",
-    "incluye": "Vaso metálico",
-    "fotos": [
-      "fotos/choperos/retro-1.jpg",
-      "fotos/choperos/retro-2.jpg",
-      "fotos/choperos/retro-3.jpg",
-      "fotos/choperos/retro-4.jpg"
-    ],
-    "video": "fotos/choperos/retro.mp4",
-    "disponible": true,
-    "variantes": [
-      {
-        "nombre": "500 mL",
-        "precio": 22000
-      },
-      {
-        "nombre": "650 mL",
-        "precio": 25000
-      },
-      {
-        "nombre": "1 litro",
-        "precio": 30000
-      }
-    ],
-    "personalizar": "Nombre y número (Maradona 10 o el tuyo)"
-  },
-  {
-    "id": "centro-de-mesa-2027-con-bandeja-espejada",
-    "nombre": "Centro de mesa 2027 con bandeja espejada",
-    "categoria": "Año Nuevo",
-    "precio": 25000,
-    "medidas": "Bandeja: 21 cm de diámetro · Fanal: 15,5 cm de alto y 7 cm de ancho · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
-    "descripcion": "Recibí el Año Nuevo con la mesa lista. El fanal de estrellas se ilumina con una velita LED (nunca con fuego).",
-    "incluye": "Bandeja redonda espejada, fanal de estrellas con velita LED, florerito con flores, cartel Feliz Año Nuevo 2027",
-    "fotos": [
-      "fotos/ano-nuevo/centro-espejado-1.jpg",
-      "fotos/ano-nuevo/centro-espejado-2.jpg"
-    ],
-    "video": "fotos/ano-nuevo/centro-de-mesa-2027.mp4",
-    "disponible": true
-  },
-  {
-    "id": "centro-de-mesa-2027-con-bandeja-japandi",
-    "nombre": "Centro de mesa 2027 con bandeja Japandi",
-    "categoria": "Año Nuevo",
-    "precio": 19000,
-    "medidas": "Bandeja: 19 cm de largo · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
-    "descripcion": "La bandeja Japandi acanalada con el cartel y el florerito, para recibir el Año Nuevo.",
-    "incluye": "Bandeja Japandi, florerito con flores, cartel Feliz Año Nuevo 2027, velita LED",
-    "opciones": [
-      {
-        "nombre": "Color de la bandeja",
-        "valores": [
-          "Tabaco",
-          "Manteca"
-        ]
-      }
-    ],
-    "fotos": [
-      "fotos/ano-nuevo/centro-japandi-1.jpg",
-      "fotos/ano-nuevo/centro-japandi-2.jpg"
-    ],
-    "video": "",
-    "disponible": true
-  },
-  {
-    "id": "vincha-2027",
-    "nombre": "Vincha 2027",
-    "categoria": "Año Nuevo",
-    "precio": 0,
-    "medidas": "14,6 cm de alto y 16 cm de ancho, talle adulto",
-    "descripcion": "Vincha dorada con el 2027 y dos estrellas para la noche de fin de año. La imagen es del diseño en 3D. No es para chicos.",
-    "incluye": "",
-    "fotos": [
-      "fotos/ano-nuevo/vincha-2027.jpg"
-    ],
-    "video": "",
-    "disponible": false
-  }
+   }
+  ]
+ },
+ {
+  "id": "arbolito-con-luz-con-velita-led",
+  "nombre": "Arbolito con luz (con velita LED)",
+  "categoria": "Arbolitos",
+  "precio": 6000,
+  "medidas": "13 cm de alto · 7,1 cm de ancho",
+  "descripcion": "Hueco y con estrellitas caladas: adentro va una velita LED y se ilumina. Nunca con fuego. Las imágenes son del diseño en 3D.",
+  "incluye": "Velita LED",
+  "fotos": [
+   "fotos/hogar/arbolito-luz-blanco.webp",
+   "fotos/hogar/arbolito-luz-medidas.webp",
+   "fotos/hogar/arbolito-luz-manteca.webp",
+   "fotos/hogar/arbolito-luz-verde.webp",
+   "fotos/hogar/arbolito-luz-rosa.webp"
+  ],
+  "video": "fotos/hogar/arbolito-luz.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Manteca #e6d6b2",
+     "Verde #2f7f3b",
+     "Rosa #ee9fb6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bandeja-redonda-20-cm",
+  "nombre": "Bandeja redonda 20 cm",
+  "categoria": "Bandejas",
+  "precio": 8500,
+  "medidas": "20 cm de diámetro · 2,4 cm de alto",
+  "descripcion": "Redonda, con el borde acanalado. Para velas, llaves, el mate o el centro de mesa. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/bandeja-redonda-tabaco.webp",
+   "fotos/hogar/bandeja-redonda-en-uso.webp",
+   "fotos/hogar/bandeja-redonda-medidas.webp",
+   "fotos/hogar/bandeja-redonda-manteca.webp",
+   "fotos/hogar/bandeja-redonda-blanco.webp",
+   "fotos/hogar/bandeja-redonda-marmol.webp"
+  ],
+  "video": "fotos/hogar/bandeja-redonda.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Tabaco #8a5a30",
+     "Manteca #e6d6b2",
+     "Blanco #f3f0e8",
+     "Mármol #eceae4"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bandejita-arbolada",
+  "nombre": "Bandejita arbolada",
+  "categoria": "Bandejas",
+  "precio": 9500,
+  "medidas": "17 cm de diámetro · 3 cm de alto",
+  "descripcion": "Redonda, con arbolitos calados en todo el borde. Para frutas, panes, golosinas o velas. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/bandejita-arbolada-blanco.webp",
+   "fotos/hogar/bandejita-arbolada-en-uso.webp",
+   "fotos/hogar/bandejita-arbolada-medidas.webp",
+   "fotos/hogar/bandejita-arbolada-verde.webp",
+   "fotos/hogar/bandejita-arbolada-tabaco.webp",
+   "fotos/hogar/bandejita-arbolada-manteca.webp"
+  ],
+  "video": "fotos/hogar/bandejita-arbolada.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Verde #2f7f3b",
+     "Tabaco #8a5a30",
+     "Manteca #e6d6b2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bandejita-japandi",
+  "nombre": "Bandejita Japandi",
+  "categoria": "Bandejas",
+  "precio": 7000,
+  "medidas": "19,7 cm de largo · 12,3 cm de ancho · 1,6 cm de alto",
+  "descripcion": "Alargada, con el borde acanalado de estilo japonés y nórdico. Para el café, el baño o la mesa de luz. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/bandejita-japandi-manteca.webp",
+   "fotos/hogar/bandejita-japandi-en-uso.webp",
+   "fotos/hogar/bandejita-japandi-medidas.webp",
+   "fotos/hogar/bandejita-japandi-blanco.webp",
+   "fotos/hogar/bandejita-japandi-tabaco.webp",
+   "fotos/hogar/bandejita-japandi-negro.webp"
+  ],
+  "video": "fotos/hogar/bandejita-japandi.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Manteca #e6d6b2",
+     "Blanco #f3f0e8",
+     "Tabaco #8a5a30",
+     "Negro #262626"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bandeja-con-texturizado",
+  "nombre": "Bandeja con texturizado",
+  "categoria": "Bandejas",
+  "precio": 8500,
+  "medidas": "23,4 cm de largo · 14,2 cm de ancho · 1,9 cm de alto",
+  "descripcion": "De forma ondulada y con el borde rugosito al tacto. Para perfumes, anillos y cremas. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/hogar/bandeja-texturizada-manteca.webp",
+   "fotos/hogar/bandeja-texturizada-en-uso.webp",
+   "fotos/hogar/bandeja-texturizada-medidas.webp",
+   "fotos/hogar/bandeja-texturizada-blanco.webp",
+   "fotos/hogar/bandeja-texturizada-marmol.webp",
+   "fotos/hogar/bandeja-texturizada-rosa.webp"
+  ],
+  "video": "fotos/hogar/bandeja-texturizada.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Manteca #e6d6b2",
+     "Blanco #f3f0e8",
+     "Mármol #eceae4",
+     "Rosa #ee9fb6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "portavelas-con-velita-led",
+  "nombre": "Portavelas con velita LED",
+  "categoria": "Decoración",
+  "precio": 2500,
+  "medidas": "5 cm de diámetro · 2,2 cm de alto",
+  "descripcion": "Chiquito y acanalado, con luz cálida y sin fuego. Quedan muy bien de a tres. Las imágenes son del diseño en 3D.",
+  "incluye": "Velita LED",
+  "fotos": [
+   "fotos/hogar/portavelas-tabaco.webp",
+   "fotos/hogar/portavelas-en-uso.webp",
+   "fotos/hogar/portavelas-medidas.webp",
+   "fotos/hogar/portavelas-blanco.webp",
+   "fotos/hogar/portavelas-manteca.webp",
+   "fotos/hogar/portavelas-negro.webp"
+  ],
+  "video": "fotos/hogar/portavelas.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Tabaco #8a5a30",
+     "Blanco #f3f0e8",
+     "Manteca #e6d6b2",
+     "Negro #262626"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sagrada-familia",
+  "nombre": "Sagrada Familia",
+  "categoria": "Religión",
+  "precio": 5500,
+  "medidas": "11 cm de alto · 10 cm de ancho · 7,1 cm de fondo",
+  "descripcion": "José, María y el Niño en una sola pieza. Para tu casa, para regalar o como centro de mesa de un bautismo o una comunión. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/religion/sagrada-familia-manteca.webp",
+   "fotos/religion/sagrada-familia-en-uso.webp",
+   "fotos/religion/sagrada-familia-medidas.webp",
+   "fotos/religion/sagrada-familia-blanco.webp",
+   "fotos/religion/sagrada-familia-tabaco.webp",
+   "fotos/religion/sagrada-familia-marmol.webp"
+  ],
+  "video": "fotos/religion/sagrada-familia.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Manteca #e6d6b2",
+     "Blanco #f3f0e8",
+     "Tabaco #8a5a30",
+     "Mármol #eceae4"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sagrada-familia-con-cuna",
+  "nombre": "Sagrada Familia con cuna",
+  "categoria": "Religión",
+  "precio": 3000,
+  "medidas": "9,7 cm de alto · 9,4 cm de ancho · 4 cm de fondo",
+  "descripcion": "La Sagrada Familia adentro de una estrella. Chiquita, ideal para dar de recuerdo en bautismos y comuniones. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/religion/sagrada-familia-con-cuna-manteca.webp",
+   "fotos/religion/sagrada-familia-con-cuna-en-uso.webp",
+   "fotos/religion/sagrada-familia-con-cuna-medidas.webp",
+   "fotos/religion/sagrada-familia-con-cuna-blanco.webp",
+   "fotos/religion/sagrada-familia-con-cuna-dorado.webp",
+   "fotos/religion/sagrada-familia-con-cuna-tabaco.webp"
+  ],
+  "video": "fotos/religion/sagrada-familia-con-cuna.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Manteca #e6d6b2",
+     "Blanco #f3f0e8",
+     "Dorado #c8962c",
+     "Tabaco #8a5a30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hilador-de-patita",
+  "nombre": "Hilador de patita",
+  "categoria": "Tejido",
+  "precio": 12000,
+  "medidas": "15 cm de alto · 14 cm de ancho",
+  "descripcion": "Ponés el ovillo en la varilla y la base gira sola mientras tejés, así la lana no se enreda. Con forma de patita de gato. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/tejido/hilador-de-patita-blanco-y-rosa.webp",
+   "fotos/tejido/hilador-de-patita-en-uso.webp",
+   "fotos/tejido/hilador-de-patita-medidas.webp",
+   "fotos/tejido/hilador-de-patita-blanco-y-amarillo.webp",
+   "fotos/tejido/hilador-de-patita-negro-y-rosa.webp"
+  ],
+  "video": "fotos/tejido/hilador-de-patita.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Blanco y rosa #f3f0e8/#ee9fb6",
+     "Blanco y amarillo #f3c332",
+     "Negro y rosa #262626/#ee9fb6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hilador-sakura",
+  "nombre": "Hilador Sakura",
+  "categoria": "Tejido",
+  "precio": 13000,
+  "medidas": "15 cm de alto · 15 cm de ancho",
+  "descripcion": "Ponés el ovillo en la varilla y la flor gira sola mientras tejés, así la lana no se enreda. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/tejido/hilador-sakura-blanco-y-rosa.webp",
+   "fotos/tejido/hilador-sakura-en-uso.webp",
+   "fotos/tejido/hilador-sakura-medidas.webp",
+   "fotos/tejido/hilador-sakura-rosa-y-amarillo.webp",
+   "fotos/tejido/hilador-sakura-rojo-y-blanco.webp"
+  ],
+  "video": "fotos/tejido/hilador-sakura.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Blanco y rosa #f3f0e8/#ee9fb6",
+     "Rosa y amarillo #ee9fb6/#f3c332",
+     "Rojo y blanco #c42b28"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hilador-de-corazones",
+  "nombre": "Hilador de corazones",
+  "categoria": "Tejido",
+  "precio": 8000,
+  "medidas": "17 cm de alto · 10 cm de ancho",
+  "descripcion": "Ponés el ovillo en la varilla y el corazón gira solo mientras tejés, así la lana no se enreda. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/tejido/hilador-de-corazones-blanco.webp",
+   "fotos/tejido/hilador-de-corazones-en-uso.webp",
+   "fotos/tejido/hilador-de-corazones-medidas.webp",
+   "fotos/tejido/hilador-de-corazones-rosa.webp",
+   "fotos/tejido/hilador-de-corazones-rojo.webp"
+  ],
+  "video": "fotos/tejido/hilador-de-corazones.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Rosa #ee9fb6",
+     "Rojo #c42b28"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ovillador-de-oveja",
+  "nombre": "Ovillador de oveja",
+  "categoria": "Tejido",
+  "precio": 13500,
+  "medidas": "9 cm de alto · 14 cm de ancho",
+  "descripcion": "Guarda el ovillo para que no ruede por el piso. La lana sale por el costado y no se enreda. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/tejido/ovillador-de-oveja-blanco.webp",
+   "fotos/tejido/ovillador-de-oveja-en-uso.webp",
+   "fotos/tejido/ovillador-de-oveja-medidas.webp",
+   "fotos/tejido/ovillador-de-oveja-manteca.webp",
+   "fotos/tejido/ovillador-de-oveja-gris.webp"
+  ],
+  "video": "fotos/tejido/ovillador-de-oveja.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Manteca #e6d6b2",
+     "Gris #8f9399"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tazon-de-hilo",
+  "nombre": "Tazón de hilo",
+  "categoria": "Tejido",
+  "precio": 14500,
+  "medidas": "10 cm de alto · 16 cm de ancho",
+  "descripcion": "El ovillo queda adentro y la lana sale por la ranura en espiral, sin enredarse. Sirve para lana y para hilo de crochet. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/tejido/tazon-de-hilo-blanco.webp",
+   "fotos/tejido/tazon-de-hilo-en-uso.webp",
+   "fotos/tejido/tazon-de-hilo-medidas.webp",
+   "fotos/tejido/tazon-de-hilo-rosa.webp",
+   "fotos/tejido/tazon-de-hilo-verde-agua.webp",
+   "fotos/tejido/tazon-de-hilo-tabaco.webp"
+  ],
+  "video": "fotos/tejido/tazon-de-hilo.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Blanco #f3f0e8",
+     "Rosa #ee9fb6",
+     "Verde agua #38b7a1",
+     "Tabaco #8a5a30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chopp-millonario-con-asa",
+  "nombre": "Chopp Millonario con asa",
+  "categoria": "Jarras y Vasos Choperos",
+  "precio": 0,
+  "medidas": "500 mL: 16 cm de alto, base 12 cm · 650 mL: 14 cm de alto, base 12,5 cm · 1 litro: 18 cm de alto, base 12,5 cm",
+  "descripcion": "Escudo y medallón en relieve, uno de cada lado, y detalles hasta en el asa y en la base. El de 1 litro se hace por encargo.",
+  "incluye": "Vaso metálico",
+  "fotos": [
+   "fotos/choperos/asa-1.jpg",
+   "fotos/choperos/asa-2.jpg",
+   "fotos/choperos/asa-3.jpg",
+   "fotos/choperos/asa-4.jpg",
+   "fotos/choperos/asa-5.jpg",
+   "fotos/choperos/asa-6.jpg"
+  ],
+  "video": "fotos/choperos/asa.mp4",
+  "disponible": true,
+  "variantes": [
+   {
+    "nombre": "500 mL",
+    "precio": 22000
+   },
+   {
+    "nombre": "650 mL",
+    "precio": 27000
+   },
+   {
+    "nombre": "1 litro",
+    "precio": 32000
+   }
+  ]
+ },
+ {
+  "id": "chopp-millonario-12-copas",
+  "nombre": "Chopp Millonario 12 copas",
+  "categoria": "Jarras y Vasos Choperos",
+  "precio": 0,
+  "medidas": "500 mL: 16 cm de alto, 9,3 cm de ancho · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto, 11,6 cm de ancho",
+  "descripcion": "Las 12 copas internacionales en relieve alrededor de la base, cada una con su año. En la espalda va el nombre y el número que elijas.",
+  "incluye": "Vaso metálico",
+  "fotos": [
+   "fotos/choperos/copas-1.jpg",
+   "fotos/choperos/copas-2.jpg",
+   "fotos/choperos/copas-3.jpg",
+   "fotos/choperos/copas-4.jpg",
+   "fotos/choperos/copas-5.jpg",
+   "fotos/choperos/copas-6.jpg",
+   "fotos/choperos/copas-7.jpg",
+   "fotos/choperos/copas-8.jpg"
+  ],
+  "video": "fotos/choperos/copas.mp4",
+  "disponible": true,
+  "variantes": [
+   {
+    "nombre": "500 mL",
+    "precio": 20000
+   },
+   {
+    "nombre": "650 mL",
+    "precio": 25000
+   },
+   {
+    "nombre": "1 litro",
+    "precio": 30000
+   }
+  ],
+  "personalizar": "Nombre y número (y qué letra te gusta)"
+ },
+ {
+  "id": "chopp-xeneize",
+  "nombre": "Chopp Xeneize",
+  "categoria": "Jarras y Vasos Choperos",
+  "precio": 0,
+  "medidas": "500 mL: 16 cm de alto · 650 mL: 14 cm de alto, más corto pero más ancho que el de 500 mL · 1 litro: 17 cm de alto",
+  "descripcion": "Azul y oro, con asa y los parches en relieve: escudo, estrella, copas y el número. Contanos qué parches querés y lo armamos.",
+  "incluye": "Vaso metálico",
+  "fotos": [
+   "fotos/choperos/xeneize-1.jpg",
+   "fotos/choperos/xeneize-2.jpg",
+   "fotos/choperos/xeneize-3.jpg",
+   "fotos/choperos/xeneize-4.jpg",
+   "fotos/choperos/xeneize-5.jpg",
+   "fotos/choperos/xeneize-6.jpg",
+   "fotos/choperos/xeneize-7.jpg",
+   "fotos/choperos/xeneize-8.jpg"
+  ],
+  "video": "fotos/choperos/xeneize.mp4",
+  "disponible": true,
+  "variantes": [
+   {
+    "nombre": "500 mL",
+    "precio": 20000
+   },
+   {
+    "nombre": "650 mL",
+    "precio": 24000
+   },
+   {
+    "nombre": "1 litro",
+    "precio": 28000
+   }
+  ]
+ },
+ {
+  "id": "centro-de-mesa-2027-con-bandeja-espejada",
+  "nombre": "Centro de mesa 2027 con bandeja espejada",
+  "categoria": "Año Nuevo",
+  "precio": 25000,
+  "medidas": "Bandeja: 21 cm de diámetro · Fanal: 15,5 cm de alto y 7 cm de ancho · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
+  "descripcion": "Recibí el Año Nuevo con la mesa lista. El fanal de estrellas se ilumina con una velita LED (nunca con fuego).",
+  "incluye": "Bandeja redonda espejada, fanal de estrellas con velita LED, florerito con flores, cartel Feliz Año Nuevo 2027",
+  "fotos": [
+   "fotos/ano-nuevo/centro-espejado-1.jpg",
+   "fotos/ano-nuevo/centro-espejado-2.jpg"
+  ],
+  "video": "fotos/ano-nuevo/centro-de-mesa-2027.mp4",
+  "disponible": true
+ },
+ {
+  "id": "centro-de-mesa-2027-con-bandeja-japandi",
+  "nombre": "Centro de mesa 2027 con bandeja Japandi",
+  "categoria": "Año Nuevo",
+  "precio": 19000,
+  "medidas": "Bandeja: 19 cm de largo · Florerito: 7,5 cm de alto · Cartel: 14 cm de ancho y 10 cm de alto",
+  "descripcion": "La bandeja Japandi acanalada con el cartel y el florerito, para recibir el Año Nuevo.",
+  "incluye": "Bandeja Japandi, florerito con flores, cartel Feliz Año Nuevo 2027, velita LED",
+  "fotos": [
+   "fotos/ano-nuevo/centro-japandi-1.jpg",
+   "fotos/ano-nuevo/centro-japandi-2.jpg"
+  ],
+  "video": "",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color de la bandeja",
+    "valores": [
+     "Tabaco",
+     "Manteca"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chopp-xeneize-retro",
+  "nombre": "Chopp Xeneize Retro",
+  "categoria": "Jarras y Vasos Choperos",
+  "precio": 0,
+  "medidas": "500 mL: 16 cm de alto y 14 cm con asa · 650 mL: 14 cm de alto y 15 cm con asa · 1 litro: 17 cm de alto y 16 cm con asa",
+  "descripcion": "La camiseta retro hecha chopp: escudo grande en relieve adelante, el 10 atrás y escudos dorados alrededor de la base. Va con Maradona 10 o con tu nombre y tu número.",
+  "incluye": "Vaso metálico",
+  "fotos": [
+   "fotos/choperos/retro-1.jpg",
+   "fotos/choperos/retro-2.jpg",
+   "fotos/choperos/retro-3.jpg",
+   "fotos/choperos/retro-4.jpg"
+  ],
+  "video": "fotos/choperos/retro.mp4",
+  "disponible": true,
+  "variantes": [
+   {
+    "nombre": "500 mL",
+    "precio": 22000
+   },
+   {
+    "nombre": "650 mL",
+    "precio": 25000
+   },
+   {
+    "nombre": "1 litro",
+    "precio": 30000
+   }
+  ],
+  "personalizar": "Nombre y número (Maradona 10 o el tuyo)"
+ },
+ {
+  "id": "calendario-de-escritorio-con-nombre",
+  "nombre": "Calendario de escritorio con nombre",
+  "categoria": "Oficina",
+  "precio": 30000,
+  "medidas": "22 cm de largo · 9 cm de fondo · 11,5 cm de alto",
+  "descripcion": "Calendario con portalapiceras y tu nombre en relieve. Cada día cambiás la tarjeta y te sirve para todos los años. Las imágenes son del diseño en 3D. Las lapiceras no van incluidas.",
+  "incluye": "Base con tu nombre, portalapiceras y tarjetas de meses y números",
+  "fotos": [
+   "fotos/oficina/calendario-rosa-y-fucsia.jpg",
+   "fotos/oficina/calendario-en-el-escritorio.jpg",
+   "fotos/oficina/calendario-medidas.jpg",
+   "fotos/oficina/calendario-lila-y-violeta.jpg",
+   "fotos/oficina/calendario-bordo-y-rosa.jpg",
+   "fotos/oficina/calendario-rosa-y-dorado.jpg",
+   "fotos/oficina/calendario-azul-y-celeste.jpg",
+   "fotos/oficina/calendario-negro-y-rojo.jpg",
+   "fotos/oficina/calendario-verde-y-manteca.jpg",
+   "fotos/oficina/calendario-tabaco-y-manteca.jpg",
+   "fotos/oficina/calendario-frente.jpg"
+  ],
+  "video": "fotos/oficina/calendario.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Color",
+    "valores": [
+     "Rosa y fucsia #F0A3BE",
+     "Lila y violeta #B9A0DC",
+     "Bordó y rosa #7E0F2E",
+     "Rosa y dorado #E88CAB",
+     "Azul y celeste #1F3F86",
+     "Negro y rojo #1D1D1F",
+     "Verde y manteca #7E9A74",
+     "Tabaco y manteca #74482B"
+    ]
+   }
+  ],
+  "personalizar": "Nombre para el calendario"
+ },
+ {
+  "id": "portalapices-con-inicial",
+  "nombre": "Portalápices con inicial",
+  "categoria": "Oficina",
+  "precio": 9500,
+  "medidas": "12 cm de alto · 9,5 cm de ancho",
+  "descripcion": "De seis lados, calado y con tu letra en relieve. Para lápices, biromes, pinceles o maquillaje. Los lápices no van incluidos. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/oficina/portalapices-negro-y-blanco.webp",
+   "fotos/oficina/portalapices-en-uso.webp",
+   "fotos/oficina/portalapices-medidas.webp",
+   "fotos/oficina/portalapices-blanco-y-rojo.webp",
+   "fotos/oficina/portalapices-azul-y-blanco.webp",
+   "fotos/oficina/portalapices-rosa-y-blanco.webp"
+  ],
+  "video": "fotos/oficina/portalapices.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Negro y blanco #262626/#f3f0e8",
+     "Blanco y rojo #f3f0e8/#c42b28",
+     "Azul y blanco #1f58ab/#f3f0e8",
+     "Rosa y blanco #ee9fb6/#f3f0e8"
+    ]
+   }
+  ],
+  "personalizar": "Letra que querés"
+ },
+ {
+  "id": "tachito-de-escritorio",
+  "nombre": "Tachito de escritorio",
+  "categoria": "Oficina",
+  "precio": 11500,
+  "medidas": "14 cm de alto · 10 cm de diámetro",
+  "descripcion": "Un tachito chico para tener a mano los papelitos, las virutas del sacapuntas o los piolines. Las imágenes son del diseño en 3D.",
+  "incluye": "",
+  "fotos": [
+   "fotos/oficina/tachito-blanco-y-verde.webp",
+   "fotos/oficina/tachito-en-uso.webp",
+   "fotos/oficina/tachito-medidas.webp",
+   "fotos/oficina/tachito-negro-y-verde.webp",
+   "fotos/oficina/tachito-azul-y-blanco.webp",
+   "fotos/oficina/tachito-rosa-y-blanco.webp"
+  ],
+  "video": "fotos/oficina/tachito.mp4",
+  "disponible": true,
+  "opciones": [
+   {
+    "nombre": "Colores",
+    "valores": [
+     "Blanco y verde #f3f0e8/#2f7f3b",
+     "Negro y verde #262626/#2f7f3b",
+     "Azul y blanco #1f58ab/#f3f0e8",
+     "Rosa y blanco #ee9fb6/#f3f0e8"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maquetas-a-pedido",
+  "nombre": "Maquetas a pedido",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "El tamaño lo elegís vos",
+  "descripcion": "Hacemos la maqueta que te pidan en la escuela o en la facultad: ciencias, geografía, tecnología, arte. Mandanos la consigna o una foto por WhatsApp y te pasamos el precio y el plazo.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maquetas.webp"
+  ],
+  "video": "fotos/escolares/maquetas.mp4",
+  "disponible": true,
+  "precioTexto": "Precio según el proyecto",
+  "personalizar": "Qué maqueta necesitás y para cuándo"
+ },
+ {
+  "id": "maqueta-de-adn",
+  "nombre": "Maqueta de ADN",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "Ejemplo: 21 cm de alto",
+  "descripcion": "La doble hélice con las bases de distintos colores, sobre una base para apoyar. Es un ejemplo: la hacemos del tamaño que necesites.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maqueta-adn.webp"
+  ],
+  "video": "",
+  "disponible": true,
+  "precioTexto": "Precio según el tamaño"
+ },
+ {
+  "id": "maqueta-del-sistema-solar",
+  "nombre": "Maqueta del sistema solar",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "Ejemplo: 36 cm de ancho",
+  "descripcion": "El Sol y los ocho planetas, cada uno en su brazo. Es un ejemplo: la hacemos del tamaño que necesites.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maqueta-sistema-solar.webp"
+  ],
+  "video": "",
+  "disponible": true,
+  "precioTexto": "Precio según el tamaño"
+ },
+ {
+  "id": "maqueta-de-volcan",
+  "nombre": "Maqueta de volcán",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "Ejemplo: 21 cm de ancho · 13 cm de alto",
+  "descripcion": "El volcán con la lava que baja por las laderas. También se puede hacer en corte, con las partes marcadas. Es un ejemplo.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maqueta-volcan.webp"
+  ],
+  "video": "",
+  "disponible": true,
+  "precioTexto": "Precio según el tamaño"
+ },
+ {
+  "id": "engranajes-que-giran",
+  "nombre": "Engranajes que giran",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "Ejemplo: 19 cm de ancho · 15 cm de alto",
+  "descripcion": "Tres engranajes que se mueven juntos, para explicar cómo se transmite el movimiento. Es un ejemplo.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maqueta-engranajes.webp"
+  ],
+  "video": "",
+  "disponible": true,
+  "precioTexto": "Precio según el tamaño"
+ },
+ {
+  "id": "maquetas-tecnicas-para-la-facultad",
+  "nombre": "Maquetas técnicas para la facultad",
+  "categoria": "Proyectos escolares",
+  "precio": 0,
+  "medidas": "A escala, según lo que necesites",
+  "descripcion": "Tableros, equipos, piezas y mecanismos a escala para exposiciones y trabajos finales. En la foto, un relé numérico.",
+  "incluye": "",
+  "fotos": [
+   "fotos/escolares/maqueta-rele.webp"
+  ],
+  "video": "",
+  "disponible": true,
+  "precioTexto": "Precio según el proyecto"
+ }
 ]
