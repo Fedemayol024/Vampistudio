@@ -1455,7 +1455,7 @@ function tenderHebra(anima) {
   const E = $('#escena'), c = $('#bus-inicio .caja'), g = $('#gata'), S = $('#hebra'); if (!c || !E.offsetWidth || !hebraLista && !anima) return;
   const e = E.getBoundingClientRect(), q = c.getBoundingClientRect(), k = g.offsetWidth / 1060, x0 = g.offsetLeft + 843 * k, y0 = g.offsetTop + 651 * k, x = q.left - e.left + 1.5, y = q.top - e.top + 1.5, w = q.width - 3, h = q.height - 3, R = h / 2, G = Math.max(3.6, 9.6 * k);
   const der = q.left - e.left > x0;   // en la compu el buscador queda al costado; en el celular, abajo
-  const xm = Math.min(x + w * .8, x + w - R - 4), a = (X, Y) => `A${R} ${R} 0 0 1 ${X} ${Y}`;
+  const xm = Math.min(x + w - R - 4, Math.max(x + w * .8, x0 + 240 * k)), a = (X, Y) => `A${R} ${R} 0 0 1 ${X} ${Y}`;
   const G0 = $('#globo'), yb = Math.min(y - 24, G0.offsetTop + G0.offsetHeight + 22);   // pasa por debajo del globito
   const d = der ? `M${x0} ${y0}C${x0 + 26 * k * 2} ${y0 - 34 * k} ${x - 60 * k - 14} ${y + h * .5 + 74 * k} ${x} ${y + R}${a(x + R, y)}H${x + w - R}${a(x + w - R, y + h)}H${x + R}${a(x, y + R)}`
     : `M${x0} ${y0}C${x0 + 64 * k} ${y0 - 6 * k} ${x0 + 34 * k} ${yb - 20} ${x0 + 120 * k} ${yb}S${xm} ${yb - 14} ${xm} ${y}H${x + w - R}${a(x + w - R, y + h)}H${x + R}${a(x + R, y)}H${xm}`;

@@ -13,7 +13,7 @@
    "fotos/hogar/dionysus-medidas.webp",
    "fotos/hogar/dionysus-marmol.webp"
   ],
-  "video": "fotos/hogar/dionysus.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -41,7 +41,7 @@
    "fotos/hogar/arbol-pino-manteca-y-tabaco.webp",
    "fotos/hogar/arbol-pino-rosa-y-blanco.webp"
   ],
-  "video": "fotos/hogar/arbol-pino.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -70,7 +70,7 @@
    "fotos/hogar/arbolito-espiral-verde-y-dorado.webp",
    "fotos/hogar/arbolito-espiral-negro-y-dorado.webp"
   ],
-  "video": "fotos/hogar/arbolito-espiral.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -99,7 +99,7 @@
    "fotos/hogar/arbolito-luz-verde.webp",
    "fotos/hogar/arbolito-luz-rosa.webp"
   ],
-  "video": "fotos/hogar/arbolito-luz.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -129,7 +129,7 @@
    "fotos/hogar/bandeja-redonda-blanco.webp",
    "fotos/hogar/bandeja-redonda-marmol.webp"
   ],
-  "video": "fotos/hogar/bandeja-redonda.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -159,7 +159,7 @@
    "fotos/hogar/bandejita-arbolada-tabaco.webp",
    "fotos/hogar/bandejita-arbolada-manteca.webp"
   ],
-  "video": "fotos/hogar/bandejita-arbolada.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -189,7 +189,7 @@
    "fotos/hogar/bandejita-japandi-tabaco.webp",
    "fotos/hogar/bandejita-japandi-negro.webp"
   ],
-  "video": "fotos/hogar/bandejita-japandi.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -219,7 +219,7 @@
    "fotos/hogar/bandeja-texturizada-marmol.webp",
    "fotos/hogar/bandeja-texturizada-rosa.webp"
   ],
-  "video": "fotos/hogar/bandeja-texturizada.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -249,7 +249,7 @@
    "fotos/hogar/portavelas-manteca.webp",
    "fotos/hogar/portavelas-negro.webp"
   ],
-  "video": "fotos/hogar/portavelas.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -279,7 +279,7 @@
    "fotos/religion/sagrada-familia-tabaco.webp",
    "fotos/religion/sagrada-familia-marmol.webp"
   ],
-  "video": "fotos/religion/sagrada-familia.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -309,7 +309,7 @@
    "fotos/religion/sagrada-familia-con-cuna-dorado.webp",
    "fotos/religion/sagrada-familia-con-cuna-tabaco.webp"
   ],
-  "video": "fotos/religion/sagrada-familia-con-cuna.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -338,14 +338,14 @@
    "fotos/tejido/hilador-de-patita-blanco-y-amarillo.webp",
    "fotos/tejido/hilador-de-patita-negro-y-rosa.webp"
   ],
-  "video": "fotos/tejido/hilador-de-patita.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
     "nombre": "Colores",
     "valores": [
      "Blanco y rosa #f3f0e8/#ee9fb6",
-     "Blanco y amarillo #f3c332",
+     "Blanco y amarillo #f3f0e8/#f3c332",
      "Negro y rosa #262626/#ee9fb6"
     ]
    }
@@ -366,7 +366,7 @@
    "fotos/tejido/hilador-sakura-rosa-y-amarillo.webp",
    "fotos/tejido/hilador-sakura-rojo-y-blanco.webp"
   ],
-  "video": "fotos/tejido/hilador-sakura.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -374,7 +374,7 @@
     "valores": [
      "Blanco y rosa #f3f0e8/#ee9fb6",
      "Rosa y amarillo #ee9fb6/#f3c332",
-     "Rojo y blanco #c42b28"
+     "Rojo y blanco #c42b28/#f3f0e8"
     ]
    }
   ]
@@ -394,7 +394,7 @@
    "fotos/tejido/hilador-de-corazones-rosa.webp",
    "fotos/tejido/hilador-de-corazones-rojo.webp"
   ],
-  "video": "fotos/tejido/hilador-de-corazones.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -422,7 +422,7 @@
    "fotos/tejido/ovillador-de-oveja-manteca.webp",
    "fotos/tejido/ovillador-de-oveja-gris.webp"
   ],
-  "video": "fotos/tejido/ovillador-de-oveja.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -451,7 +451,7 @@
    "fotos/tejido/tazon-de-hilo-verde-agua.webp",
    "fotos/tejido/tazon-de-hilo-tabaco.webp"
   ],
-  "video": "fotos/tejido/tazon-de-hilo.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -696,7 +696,7 @@
    "fotos/oficina/portalapices-azul-y-blanco.webp",
    "fotos/oficina/portalapices-rosa-y-blanco.webp"
   ],
-  "video": "fotos/oficina/portalapices.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -727,7 +727,7 @@
    "fotos/oficina/tachito-azul-y-blanco.webp",
    "fotos/oficina/tachito-rosa-y-blanco.webp"
   ],
-  "video": "fotos/oficina/tachito.mp4",
+  "video": "",
   "disponible": true,
   "opciones": [
    {
@@ -752,7 +752,7 @@
   "fotos": [
    "fotos/escolares/maquetas.webp"
   ],
-  "video": "fotos/escolares/maquetas.mp4",
+  "video": "",
   "disponible": true,
   "precioTexto": "Precio según el proyecto",
   "personalizar": "Qué maqueta necesitás y para cuándo"
